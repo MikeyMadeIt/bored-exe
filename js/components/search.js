@@ -47,7 +47,7 @@ export function initSearch() {
             (
               game,
             ) => `<a class="search-result" href="game.html?id=${encodeURIComponent(game.id)}">
-              <img src="assets/games/${escapeHtml(game.art)}.svg" alt="" loading="lazy"><span><strong>${escapeHtml(game.name)}</strong><small>${escapeHtml(game.category)} · ${escapeHtml(game.difficulty)} · coming soon</small></span>
+              <img src="assets/games/${escapeHtml(game.art)}.svg" alt="" loading="lazy"><span><strong>${escapeHtml(game.name)}</strong><small>${escapeHtml(game.category)} · ${escapeHtml(game.difficulty)} · ${game.playable ? "play now" : "coming soon"}</small></span>
             </a>`,
           )
           .join("")

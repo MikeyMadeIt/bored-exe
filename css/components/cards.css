@@ -26,7 +26,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 1.6 / 1;
+  aspect-ratio: 28 / 19;
   background: var(--surface-raised);
 }
 
@@ -50,7 +50,7 @@
   gap: var(--space-1);
   padding: 4px 8px;
   border: 1px solid #ffffff20;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: #171918e8;
   color: #e3dfd3;
   font-size: 10px;
@@ -61,6 +61,15 @@
   width: 13px;
   height: 13px;
   color: var(--accent);
+}
+
+.game-card-badge-ready {
+  border-color: #c9e77b55;
+  color: #e5f2c1;
+}
+
+.game-card-badge-ready [data-lucide] {
+  color: #c9e77b;
 }
 
 .game-card-body {
@@ -108,7 +117,7 @@
   justify-content: space-between;
   gap: var(--space-2);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .game-card-actions {
@@ -171,7 +180,7 @@
   align-items: center;
   padding: 2px 8px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   font-size: 10px;
   line-height: 1.2;

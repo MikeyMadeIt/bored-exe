@@ -7,9 +7,10 @@ export const games = [
     time: "2–5 min",
     description: "One more turn. One more little square. You know the deal.",
     instructions:
-      "Guide the snake, collect dots, and avoid the walls and your own tail.",
-    controls: "Arrow keys or WASD",
+      "Collect fruit to grow and score. Avoid the walls and your own tail.",
+    controls: "Arrow keys / WASD / swipe · Space to pause",
     art: "snake",
+    playable: true,
     featured: true,
     popular: true,
   },

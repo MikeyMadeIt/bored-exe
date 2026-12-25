@@ -19,6 +19,8 @@ Bored.exe uses quiet warm neutrals so the original local game artwork supplies m
 | `--accent-ink` | `#201b11` | `#fffdf8` | Text on main actions |
 | `--secondary` | `#d7886e` | `#a8523d` | Favorite state |
 | `--info` | `#87b8c6` | `#356c7b` | Informational state |
+| `--success` | `#9dc77a` | `#427449` | Successful outcomes |
+| `--warning` | `#d8ae62` | `#80530f` | Caution states |
 | `--danger` | `#cf7777` | `#a63e42` | Destructive action |
 
 Supporting tokens in `css/base/variables.css` cover navigation, inset controls, selected states, notifications, shadows, and the theme transition. Focus rings use the current accent at low opacity. Text colors are chosen for their pairing with their themed surfaces; borders are not used as text. The light button label on its primary accent is 5.0:1; the dark button label on its primary accent is 8.3:1.
@@ -48,13 +50,13 @@ All layout spacing follows the 4px scale: `--space-1` 4px, `--space-2` 8px, `--s
 | Small button | 32px high |
 | Navigation target | 44px minimum |
 | Icon button | 40px; 44px in the mobile header |
-| Game art | 1.6:1 card ratio |
+| Game art | 28:19 card ratio, matching the local SVG covers |
 | Search dialog | 600px maximum |
 | Confirmation dialog | 440px maximum |
 
 ## Radii and icons
 
-Use 6px (`--radius-sm`) for small labels, 10px (`--radius-md`) for controls, 14px (`--radius-lg`) for cards, 18px (`--radius-xl`) for feature panels and dialogs, and 999px only for filter chips. Buttons and inputs use 10px.
+Use 4px (`--radius-xs`) for tiny details, 6px (`--radius-sm`) for small labels, 8px (`--radius-md`) for controls, 12px (`--radius-lg`) for cards, 16px (`--radius-xl`) for larger panels, and 20px (`--radius-2xl`) for dialogs. `--radius-full` is reserved for filter chips. Buttons and inputs use 8px.
 
 Lucide is the only interface icon set. Icons use a 1.8px stroke: sidebar 19px, header/action buttons 18–19px, inline 14–16px, and empty-state feature icons 24px. Keep decorative icons secondary to their labels.
 
@@ -72,3 +74,5 @@ All controls retain keyboard focus outlines. Drawers and dialogs trap focus, clo
 - At 700px and below, hero and game detail layouts stack and catalog tools become vertical.
 - At 420px and below, small home grids stack while the full catalog keeps two columns where space permits.
 - At 360px and below, the mobile header tightens its brand and action spacing for 320px screens.
+
+Snake is laid out around a square board that scales to the content width. The on-screen D-pad and action buttons stay below the board, while the quick rules move below the controls on narrow screens. The Snake artwork uses a 28:19 cover ratio, matching the shared card image rule.

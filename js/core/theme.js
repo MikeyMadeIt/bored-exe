@@ -24,6 +24,7 @@ function applyTheme(theme, persist = true) {
   );
   if (persist) saveTheme(theme);
   updateButtons(theme);
+  document.dispatchEvent(new CustomEvent("theme:change", { detail: { theme } }));
 }
 
 export function resetTheme() {

@@ -30,6 +30,19 @@ export function saveTheme(theme) {
   return data.theme;
 }
 
+export const getSnakeBestScore = () => Math.max(0, Number(read().snakeBestScore) || 0);
+
+export function saveSnakeBestScore(score) {
+  const data = read();
+  data.snakeBestScore = Math.max(
+    0,
+    Number(data.snakeBestScore) || 0,
+    Number(score) || 0,
+  );
+  write(data);
+  return data.snakeBestScore;
+}
+
 export const getFavorites = () => read().favorites;
 
 export function toggleFavorite(id) {

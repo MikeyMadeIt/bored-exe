@@ -16,7 +16,7 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 
 - `index.html` — curated home, featured game, categories, and search
 - `explore.html` — searchable, filterable, sortable game catalog
-- `game.html?id=snake` — game information and an explicit coming-soon player state
+- `game.html?id=snake` — fully playable Snake; other game ids show their coming-soon preview
 - `favorites.html` — games saved in this browser
 - `settings.html` — local display preferences, theme choice, and confirmed data reset
 - `about.html` — project and scope
@@ -27,7 +27,7 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 ```text
 .
 ├── assets/branding/       # local Bored.exe mark
-├── assets/games/          # original local SVG game art
+├── assets/games/          # original local SVG game covers and game art
 ├── css/
 │   ├── base/              # reset, design tokens, typography
 │   ├── components/        # buttons, cards, forms, overlays
@@ -38,7 +38,7 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 ├── js/
 │   ├── components/        # cards, dialogs, search, notifications
 │   ├── core/              # shared navigation
-│   ├── games/             # game registry
+│   ├── games/             # game registry, Snake engine, and game module
 │   ├── pages/             # page-specific behavior
 │   └── services/          # localStorage
 ├── index.html, explore.html, game.html, favorites.html
@@ -49,9 +49,9 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 
 ## Current scope
 
-All 12 games have catalog metadata and local art. Their playable mechanics are not implemented. Search, category and difficulty filters, sorting, favorites, the mobile drawer, settings, notifications, the search overlay, and the data-reset confirmation are functional. Recently played remains a clearly labeled placeholder until games can run.
+All 12 games have catalog metadata and local art. Snake is playable with keyboard, swipe, and on-screen directional controls; the other 11 games remain clearly marked as coming soon. Search, category and difficulty filters, sorting, favorites, the mobile drawer, settings, notifications, the search overlay, and the data-reset confirmation are functional. Recently played remains a placeholder until more games can run.
 
-Favorites, display preferences, and the selected theme are stored in this browser’s localStorage. With no saved theme, the site follows the operating-system preference. The theme toggle uses a circular View Transition reveal when the browser supports it and changes immediately when it does not. IndexedDB is not needed for the current data. For architecture, palette, spacing, and motion details, see [docs/architecture.md](docs/architecture.md) and [docs/design-system.md](docs/design-system.md).
+Favorites, display preferences, the selected theme, and Snake’s best score are stored in this browser’s localStorage. With no saved theme, the site follows the operating-system preference. The theme toggle uses a circular View Transition reveal when the browser supports it and changes immediately when it does not. See [Snake controls and implementation](docs/snake.md), [architecture](docs/architecture.md), and [design-system details](docs/design-system.md).
 
 ## Deploy
 

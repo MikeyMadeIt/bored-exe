@@ -142,20 +142,6 @@
     min-width: 0;
   }
 
-  .detail-header {
-    align-items: flex-start;
-    flex-direction: column;
-    margin-top: var(--space-8);
-  }
-
-  .game-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .game-frame {
-    min-height: 300px;
-  }
-
   .page-intro {
     padding-top: var(--space-8);
   }
