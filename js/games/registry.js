@@ -55,7 +55,7 @@ export const games = [
     time: "3–10 min",
     description: "Slide the tiles. Merge the numbers. Lose track of time.",
     instructions: "Slide matching number tiles together to merge them. Reach 2048.",
-    controls: "Arrow keys / WASD / swipe / on-screen directions",
+    controls: "Swipe / arrow keys / WASD",
     art: "2048",
     playable: true,
     popular: true,

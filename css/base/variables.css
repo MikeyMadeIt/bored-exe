@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 :root {
   color-scheme: dark;
   --ink: #171918;
@@ -36,8 +34,8 @@
   --notice-text: #d9c89f;
   --favorite-bg: #352723;
   --favorite-border: #60443b;
-  --font-body: "Inter", sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

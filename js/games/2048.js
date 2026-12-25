@@ -32,10 +32,9 @@ const keys = {
 export function init2048(container, options = {}) {
   container.innerHTML = `<div class="logic-game game-2048" data-2048>
     <div class="logic-topline"><p class="logic-kicker">Puzzle / Slide and combine</p><button class="button button-secondary" data-new-game type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> New game</button></div>
-    <div class="logic-scoreline"><div class="logic-score"><span>Score</span><strong data-score>0</strong></div><div class="logic-score"><span>Best</span><strong data-best>0</strong></div><p data-status role="status" aria-live="polite">Use arrow keys or swipe</p></div>
+    <div class="logic-scoreline"><div class="logic-score"><span>Score</span><strong data-score>0</strong></div><div class="logic-score"><span>Best</span><strong data-best>0</strong></div><p data-status role="status" aria-live="polite">Swipe or use arrow keys / WASD</p></div>
     <div class="tiles-board" role="grid" aria-label="2048 board" tabindex="0" data-board></div>
-    <div class="tiles-mobile-controls" role="group" aria-label="Move tiles"><button class="icon-button" data-move="up" aria-label="Move up"><span data-lucide="arrow-up" aria-hidden="true"></span></button><button class="icon-button" data-move="left" aria-label="Move left"><span data-lucide="arrow-left" aria-hidden="true"></span></button><button class="icon-button" data-move="down" aria-label="Move down"><span data-lucide="arrow-down" aria-hidden="true"></span></button><button class="icon-button" data-move="right" aria-label="Move right"><span data-lucide="arrow-right" aria-hidden="true"></span></button></div>
-    <p class="logic-help">Join matching numbers to reach 2048. Every move adds a new tile.</p>
+    <p class="logic-help">Swipe or press arrow keys / WASD to join matching tiles. Every move adds a tile.</p>
     <div class="logic-result" data-result hidden><div class="logic-result-card"><p class="eyebrow" data-result-kicker></p><h2 data-result-title></h2><p data-result-copy></p><button class="button button-primary" type="button" data-result-action>Keep going</button></div></div>
   </div>`;
   const boardNode = container.querySelector("[data-board]");
@@ -68,7 +67,7 @@ export function init2048(container, options = {}) {
         ? "No moves left"
         : state.status === "won"
           ? "2048 reached"
-          : "Arrow keys, WASD, or swipe";
+          : "Swipe or arrow keys / WASD";
     resultNode.hidden = state.status !== "won" && state.status !== "over";
     if (!resultNode.hidden) {
       resultKicker.textContent = state.status === "won" ? "2048 reached" : "Round complete";
@@ -117,11 +116,6 @@ export function init2048(container, options = {}) {
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
   }
   function onClick(event) {
-    const moveButton = event.target.closest("[data-move]");
-    if (moveButton) {
-      move(moveButton.dataset.move);
-      boardNode.focus({ preventScroll: true });
-    }
     if (event.target.closest("[data-new-game]")) newGame();
     if (event.target.closest("[data-result-action]")) {
       if (resultAction.dataset.action === "continue") {

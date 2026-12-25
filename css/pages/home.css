@@ -65,6 +65,21 @@
   object-fit: cover;
 }
 
+.featured-art-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 600;
+}
+
+.featured-panel.featured-art-missing .featured-art-fallback {
+  display: flex;
+}
+
 .featured-topline {
   position: absolute;
   z-index: 1;

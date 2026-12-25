@@ -12,16 +12,12 @@ function favoriteButton() {
 }
 
 function snakePage() {
-  return `<header class="detail-header game-page-heading">
-    <div class="detail-header-copy">
-      <a class="game-back-link" href="explore.html"><span data-lucide="arrow-left" aria-hidden="true"></span> Explore</a>
-      <div class="eyebrow">Arcade · Playable</div>
-      <h1 class="page-title">Snake</h1>
-      <p class="detail-description">Collect the fruit. Mind the tail.</p>
-    </div>
-    ${favoriteButton()}
-  </header>
-  <div class="snake-layout">
+  return `<div class="play-mode">
+    <header class="play-mode-bar">
+      <a class="play-mode-exit" href="explore.html" aria-label="Exit Snake and return to Explore"><span data-lucide="arrow-left" aria-hidden="true"></span><span>Explore</span></a>
+      <div class="play-mode-heading"><span class="eyebrow">Arcade</span><h1>Snake</h1></div>
+      <div class="play-mode-actions">${favoriteButton()}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
+    </header>
     <section class="snake-game" data-snake-game aria-label="Snake game">
       <div class="snake-scorebar">
         <div class="snake-score"><span>Score</span><strong data-snake-score>00</strong></div>
@@ -42,29 +38,13 @@ function snakePage() {
         </div>
       </div>
       <div class="snake-controlbar">
-        <div class="snake-dpad" role="group" aria-label="Snake directional controls">
-          <button class="icon-button" type="button" data-snake-direction="up" aria-label="Steer up"><span data-lucide="arrow-up" aria-hidden="true"></span></button>
-          <button class="icon-button" type="button" data-snake-direction="left" aria-label="Steer left"><span data-lucide="arrow-left" aria-hidden="true"></span></button>
-          <span class="snake-dpad-center" aria-hidden="true"></span>
-          <button class="icon-button" type="button" data-snake-direction="right" aria-label="Steer right"><span data-lucide="arrow-right" aria-hidden="true"></span></button>
-          <button class="icon-button" type="button" data-snake-direction="down" aria-label="Steer down"><span data-lucide="arrow-down" aria-hidden="true"></span></button>
-        </div>
         <div class="snake-actions">
           <button class="button button-secondary" data-snake-pause type="button">Start</button>
           <button class="button button-quiet" data-snake-restart type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> Restart</button>
         </div>
       </div>
-      <p class="snake-key-hint"><span data-lucide="keyboard" aria-hidden="true"></span> Arrows or WASD to steer <span aria-hidden="true">·</span> Space to pause</p>
+      <p class="snake-key-hint">Swipe to steer · Arrow keys or WASD · Space to pause</p>
     </section>
-    <aside class="snake-guide">
-      <div>
-        <p class="eyebrow">Quick rules</p>
-        <h2>Stay hungry. Stay in bounds.</h2>
-        <p>Each fruit adds 10 points and one segment. The round ends if your head hits a wall or your own trail.</p>
-      </div>
-      <div class="snake-guide-note"><span data-lucide="trophy" aria-hidden="true"></span><p>Your best score is saved in this browser.</p></div>
-      <a class="text-link" href="explore.html">Back to all games <span data-lucide="arrow-right" aria-hidden="true"></span></a>
-    </aside>
   </div>`;
 }
 
@@ -86,23 +66,41 @@ function placeholderPage() {
 }
 
 function playablePage() {
-  return `<header class="detail-header game-page-heading">
-    <div class="detail-header-copy">
-      <a class="game-back-link" href="explore.html"><span data-lucide="arrow-left" aria-hidden="true"></span> Explore</a>
-      <div class="eyebrow">${game.category} · Playable</div>
-      <h1 class="page-title">${game.name}</h1>
-      <p class="detail-description">${game.description}</p>
-    </div>
-    ${favoriteButton()}
-  </header>
-  <div class="new-game-layout"><section class="new-game-main" data-game-mount aria-label="${game.name} game"></section><aside class="new-game-notes"><p class="eyebrow">How to play</p><h2>${game.name}</h2><p>${game.instructions}</p><div class="new-game-controls"><span>Controls</span><p>${game.controls}</p></div><a class="text-link" href="explore.html">Back to all games <span data-lucide="arrow-right" aria-hidden="true"></span></a></aside></div>`;
+  return `<div class="play-mode">
+    <header class="play-mode-bar">
+      <a class="play-mode-exit" href="explore.html" aria-label="Exit ${game.name} and return to Explore"><span data-lucide="arrow-left" aria-hidden="true"></span><span>Explore</span></a>
+      <div class="play-mode-heading"><span class="eyebrow">${game.category}</span><h1>${game.name}</h1></div>
+      <div class="play-mode-actions">${favoriteButton()}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
+    </header>
+    <section class="new-game-main" data-game-mount aria-label="${game.name} game"></section>
+  </div>`;
 }
 
 if (!game) {
   root.innerHTML = `<section class="empty-state page-intro"><div class="empty-state-icon"><span data-lucide="circle-help" aria-hidden="true"></span></div><h1 class="page-title">That game isn’t on the shelf.</h1><p>Try one of the games in the collection instead.</p><a class="button button-primary" href="explore.html">Browse games</a></section>`;
 } else {
+  if (game.playable) document.body.classList.add("is-play-mode");
   root.innerHTML =
     game.id === "snake" ? snakePage() : game.playable ? playablePage() : placeholderPage();
+}
+
+const fullscreenButton = root.querySelector("[data-fullscreen-toggle]");
+if (fullscreenButton) {
+  if (!document.documentElement.requestFullscreen) fullscreenButton.hidden = true;
+  fullscreenButton.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await root.querySelector(".play-mode")?.requestFullscreen();
+    } catch {
+      fullscreenButton.hidden = true;
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const active = document.fullscreenElement === root.querySelector(".play-mode");
+    fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
+    fullscreenButton.innerHTML = `<span data-lucide="${active ? "minimize" : "maximize"}" aria-hidden="true"></span>`;
+    window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
+  });
 }
 
 window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });

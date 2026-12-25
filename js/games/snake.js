@@ -310,18 +310,9 @@ export function initSnake(container, options = {}) {
     draw();
   }
 
-  function onDirectionClick(event) {
-    const button = event.target.closest("[data-snake-direction]");
-    if (button) {
-      queueDirection(state, button.dataset.snakeDirection);
-      focusBoard();
-    }
-  }
-
   overlayAction.addEventListener("click", togglePause);
   pauseButton.addEventListener("click", togglePause);
   restartButton.addEventListener("click", restart);
-  container.addEventListener("click", onDirectionClick);
   canvas.addEventListener("pointerdown", onPointerDown);
   canvas.addEventListener("pointerup", onPointerUp);
   canvas.addEventListener("pointercancel", onPointerCancel);
@@ -355,7 +346,6 @@ export function initSnake(container, options = {}) {
       overlayAction.removeEventListener("click", togglePause);
       pauseButton.removeEventListener("click", togglePause);
       restartButton.removeEventListener("click", restart);
-      container.removeEventListener("click", onDirectionClick);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerCancel);
