@@ -1,13 +1,5 @@
-import {
-  createSnakeState,
-  advanceSnake,
-  queueDirection,
-  GRID_SIZE,
-} from "./snake-engine.js";
-import {
-  getSnakeBestScore,
-  saveSnakeBestScore,
-} from "../services/storage.js";
+import { createSnakeState, advanceSnake, queueDirection, GRID_SIZE } from "./snake-engine.js";
+import { getSnakeBestScore, saveSnakeBestScore } from "../services/storage.js";
 
 const CELL = 30;
 const DIRECTIONS_BY_KEY = {
@@ -67,9 +59,7 @@ export function initSnake(container, options = {}) {
   }
 
   function color(name, fallback) {
-    return getComputedStyle(document.documentElement)
-      .getPropertyValue(name)
-      .trim() || fallback;
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
   }
 
   function draw() {
@@ -120,9 +110,7 @@ export function initSnake(container, options = {}) {
         segment.x * CELL + inset,
         segment.y * CELL + inset,
         CELL - inset * 2,
-        index === 0
-          ? palette.head
-          : palette.body,
+        index === 0 ? palette.head : palette.body,
       );
     });
 
@@ -157,10 +145,7 @@ export function initSnake(container, options = {}) {
           : state.status === "ready"
             ? "Start"
             : "Play again";
-    pauseButton.setAttribute(
-      "aria-label",
-      `${pauseButton.textContent} Snake game`,
-    );
+    pauseButton.setAttribute("aria-label", `${pauseButton.textContent} Snake game`);
     statusNode.textContent =
       state.status === "running"
         ? "Playing"
@@ -327,7 +312,10 @@ export function initSnake(container, options = {}) {
 
   function onDirectionClick(event) {
     const button = event.target.closest("[data-snake-direction]");
-    if (button) queueDirection(state, button.dataset.snakeDirection);
+    if (button) {
+      queueDirection(state, button.dataset.snakeDirection);
+      focusBoard();
+    }
   }
 
   overlayAction.addEventListener("click", togglePause);

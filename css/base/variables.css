@@ -77,6 +77,26 @@
   --snake-eye: #182019;
   --snake-overlay: #08100ecc;
   --snake-overlay-card: #202923;
+  --tile-board: #393b35;
+  --tile-empty: #4a4c45;
+  --tile-text: #32271c;
+  --tile-2: #d7ccb3;
+  --tile-4: #d0b382;
+  --tile-8: #d29868;
+  --tile-16: #c97f5d;
+  --tile-32: #bb6b51;
+  --tile-64: #a95b49;
+  --tile-128: #8b7660;
+  --tile-256: #78856e;
+  --tile-512: #668579;
+  --tile-1024: #76998c;
+  --tile-2048: #a1b583;
+  --reflex-ready: #343a36;
+  --reflex-wait: #31404a;
+  --reflex-go: #cf9161;
+  --reflex-go-text: #25231f;
+  --reflex-early: #774b43;
+  --reflex-early-text: #fffaf2;
   --duration-fast: 120ms;
   --duration-normal: 180ms;
   --duration-slow: 260ms;
@@ -138,6 +158,26 @@
   --snake-eye: #fffdf8;
   --snake-overlay: #edf1e6e6;
   --snake-overlay-card: #fffdf8;
+  --tile-board: #d8d3c9;
+  --tile-empty: #e8e4db;
+  --tile-text: #352b22;
+  --tile-2: #e5dcc6;
+  --tile-4: #e1cba3;
+  --tile-8: #e5b18c;
+  --tile-16: #d9987b;
+  --tile-32: #c97d67;
+  --tile-64: #b46c5c;
+  --tile-128: #a19476;
+  --tile-256: #8c9b7b;
+  --tile-512: #7d9d8e;
+  --tile-1024: #8da99a;
+  --tile-2048: #adc092;
+  --reflex-ready: #e7e5dd;
+  --reflex-wait: #d8e2e4;
+  --reflex-go: #9b6037;
+  --reflex-go-text: #fffaf2;
+  --reflex-early: #a34e46;
+  --reflex-early-text: #fffaf2;
 }
 
 body {

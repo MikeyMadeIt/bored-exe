@@ -4,16 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#171918" />
-    <meta
-      name="description"
-      content="Explore the Bored.exe collection of casual browser games."
-    />
+    <meta name="description" content="Explore the Bored.exe collection of casual browser games." />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link
-      rel="icon"
-      href="assets/branding/bored-mark.svg"
-      type="image/svg+xml"
-    />
+    <link rel="icon" href="assets/branding/bored-mark.svg" type="image/svg+xml" />
     <script src="js/core/theme-boot.js"></script>
     <link rel="stylesheet" href="css/main.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -25,10 +18,7 @@
       <header class="page-intro">
         <div class="eyebrow">The whole little collection</div>
         <h1 class="page-title">Explore games</h1>
-        <p>
-          Pick a category, follow a whim, or stare at the options until one
-          speaks to you.
-        </p>
+        <p>Pick a category, follow a whim, or stare at the options until one speaks to you.</p>
       </header>
       <section class="catalog-tools" aria-label="Game filters">
         <div
@@ -38,28 +28,96 @@
           aria-label="Filter games by category"
         ></div>
         <div class="catalog-tool-row">
-          <label class="search-field"
-            ><span data-lucide="search" aria-hidden="true">&#8203;</span
-            ><input
-              id="catalog-search"
-              type="search"
-              placeholder="Search names and descriptions"
-              aria-label="Search games"
-            /><button
-              id="clear-search"
-              class="icon-button clear-search"
+          <div class="catalog-search-row">
+            <label class="search-field">
+              <span data-lucide="search" aria-hidden="true"></span>
+              <input
+                id="catalog-search"
+                type="search"
+                placeholder="Search games"
+                aria-label="Search games"
+              />
+              <button
+                id="clear-search"
+                class="icon-button clear-search"
+                type="button"
+                aria-label="Clear search"
+              >
+                <span data-lucide="x" aria-hidden="true"></span>
+              </button>
+            </label>
+            <button
+              class="icon-button catalog-filter-open"
               type="button"
-              aria-label="Clear search"
+              data-filter-open
+              aria-label="Open game filters"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="catalog-filter-sheet"
             >
-              <span data-lucide="x" aria-hidden="true">&#8203;</span>
-            </button></label
-          >
+              <span data-lucide="sliders-horizontal" aria-hidden="true"></span
+              ><i data-filter-indicator hidden></i>
+            </button>
+          </div>
           <div class="catalog-tool-actions">
             <div id="difficulty-filter"></div>
             <div id="sort-games"></div>
           </div>
         </div>
       </section>
+      <div class="filter-sheet-backdrop" data-filter-backdrop hidden>
+        <section
+          class="filter-sheet"
+          id="catalog-filter-sheet"
+          data-filter-sheet
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="catalog-filter-title"
+          tabindex="-1"
+          hidden
+        >
+          <div class="filter-sheet-head">
+            <div>
+              <p class="eyebrow">Game shelf</p>
+              <h2 id="catalog-filter-title">Filters and sort</h2>
+            </div>
+            <button class="icon-button" type="button" data-filter-close aria-label="Close filters">
+              <span data-lucide="x" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="filter-sheet-fields">
+            <label class="select-field"
+              >Category<select data-mobile-category>
+                <option>All games</option>
+                <option>Arcade</option>
+                <option>Puzzle</option>
+                <option>Brain &amp; Reflex</option>
+              </select></label
+            >
+            <label class="select-field"
+              >Difficulty<select data-mobile-difficulty>
+                <option>Any difficulty</option>
+                <option>Easy</option>
+                <option>Medium</option>
+              </select></label
+            >
+            <label class="select-field"
+              >Sort by<select data-mobile-sort>
+                <option value="featured">Featured</option>
+                <option value="name">A to Z</option>
+                <option value="quick">Quickest round</option>
+                <option value="recent">Recently added</option>
+              </select></label
+            >
+          </div>
+          <div class="filter-sheet-actions">
+            <button class="button button-quiet" type="button" data-filter-clear>Clear all</button
+            ><button class="button button-primary" type="button" data-filter-apply>
+              Show games
+            </button>
+          </div>
+        </section>
+      </div>
       <p id="result-count" class="catalog-count" aria-live="polite"></p>
       <div id="catalog-grid" class="game-grid"></div>
       <section id="no-results" class="empty-state catalog-empty" hidden>
@@ -67,14 +125,8 @@
           <span data-lucide="search-x" aria-hidden="true">&#8203;</span>
         </div>
         <h2>No games found</h2>
-        <p>
-          Try another name, category, or difficulty and check the shelf again.
-        </p>
-        <button
-          class="button button-secondary"
-          type="button"
-          id="no-results-clear"
-        >
+        <p>Try another name, category, or difficulty and check the shelf again.</p>
+        <button class="button button-secondary" type="button" id="no-results-clear">
           Clear filters
         </button>
       </section>

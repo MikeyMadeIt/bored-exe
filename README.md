@@ -16,7 +16,9 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 
 - `index.html` — curated home, featured game, categories, and search
 - `explore.html` — searchable, filterable, sortable game catalog
-- `game.html?id=snake` — fully playable Snake; other game ids show their coming-soon preview
+- `game.html?id=snake` — playable Snake
+- `game.html?id=2048` — playable 2048
+- `game.html?id=reflex` — playable Reflex
 - `favorites.html` — games saved in this browser
 - `settings.html` — local display preferences, theme choice, and confirmed data reset
 - `about.html` — project and scope
@@ -26,7 +28,7 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 
 ```text
 .
-├── assets/branding/       # local Bored.exe mark
+├── assets/branding/       # browser favicon
 ├── assets/games/          # original local SVG game covers and game art
 ├── css/
 │   ├── base/              # reset, design tokens, typography
@@ -49,9 +51,9 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 
 ## Current scope
 
-All 12 games have catalog metadata and local art. Snake is playable with keyboard, swipe, and on-screen directional controls; the other 11 games remain clearly marked as coming soon. Search, category and difficulty filters, sorting, favorites, the mobile drawer, settings, notifications, the search overlay, and the data-reset confirmation are functional. Recently played remains a placeholder until more games can run.
+All 12 games have catalog metadata and distinct local art. Snake, 2048, and Reflex are playable; the other nine are clearly marked as coming soon. Search, category and difficulty filters, sorting (including recently added), favorites, the mobile filter sheet, drawer, settings, notifications, search overlay, and data-reset confirmation are functional. Recent-session history is not tracked yet.
 
-Favorites, display preferences, the selected theme, and Snake’s best score are stored in this browser’s localStorage. With no saved theme, the site follows the operating-system preference. The theme toggle uses a circular View Transition reveal when the browser supports it and changes immediately when it does not. See [Snake controls and implementation](docs/snake.md), [architecture](docs/architecture.md), and [design-system details](docs/design-system.md).
+Favorites, display preferences, the selected theme, Snake and 2048 best scores, and Reflex reaction records are stored in this browser’s localStorage. With no saved theme, the site follows the operating-system preference. The theme toggle uses a circular View Transition reveal when the browser supports it and changes immediately when it does not. See [Snake controls and implementation](docs/snake.md), [2048 and Reflex](docs/playable-games.md), [architecture](docs/architecture.md), and [design-system details](docs/design-system.md).
 
 ## Deploy
 

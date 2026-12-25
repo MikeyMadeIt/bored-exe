@@ -3,6 +3,8 @@ import { isFavorite } from "../services/storage.js";
 
 const game = getGame(new URLSearchParams(location.search).get("id"));
 const root = document.querySelector("#game-details");
+if (game) document.title = `${game.name} · bored.exe`;
+else document.title = "Game not found · bored.exe";
 
 function favoriteButton() {
   const saved = isFavorite(game.id);
@@ -83,24 +85,45 @@ function placeholderPage() {
   </div>`;
 }
 
+function playablePage() {
+  return `<header class="detail-header game-page-heading">
+    <div class="detail-header-copy">
+      <a class="game-back-link" href="explore.html"><span data-lucide="arrow-left" aria-hidden="true"></span> Explore</a>
+      <div class="eyebrow">${game.category} · Playable</div>
+      <h1 class="page-title">${game.name}</h1>
+      <p class="detail-description">${game.description}</p>
+    </div>
+    ${favoriteButton()}
+  </header>
+  <div class="new-game-layout"><section class="new-game-main" data-game-mount aria-label="${game.name} game"></section><aside class="new-game-notes"><p class="eyebrow">How to play</p><h2>${game.name}</h2><p>${game.instructions}</p><div class="new-game-controls"><span>Controls</span><p>${game.controls}</p></div><a class="text-link" href="explore.html">Back to all games <span data-lucide="arrow-right" aria-hidden="true"></span></a></aside></div>`;
+}
+
 if (!game) {
   root.innerHTML = `<section class="empty-state page-intro"><div class="empty-state-icon"><span data-lucide="circle-help" aria-hidden="true"></span></div><h1 class="page-title">That game isn’t on the shelf.</h1><p>Try one of the games in the collection instead.</p><a class="button button-primary" href="explore.html">Browse games</a></section>`;
 } else {
-  root.innerHTML = game.id === "snake" ? snakePage() : placeholderPage();
+  root.innerHTML =
+    game.id === "snake" ? snakePage() : game.playable ? playablePage() : placeholderPage();
 }
 
 window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
 
 const gameModules = {
   snake: () => import("../games/snake.js"),
+  2048: () => import("../games/2048.js"),
+  reflex: () => import("../games/reflex.js"),
 };
 
 if (game?.playable && gameModules[game.id]) {
-  const { initSnake } = await gameModules[game.id]();
-  const mount = root.querySelector("[data-snake-game]");
-  let snake = initSnake(mount);
-  window.addEventListener("pagehide", () => snake.destroy());
+  const module = await gameModules[game.id]();
+  const init = module.initSnake || module.init2048 || module.initReflex;
+  const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
+  let instance = init(mount);
+  if (game.id !== "snake") instance.start?.();
+  window.addEventListener("pagehide", () => instance.destroy());
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted) snake = initSnake(mount);
+    if (event.persisted) {
+      instance = init(mount);
+      if (game.id !== "snake") instance.start?.();
+    }
   });
 }

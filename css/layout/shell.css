@@ -31,17 +31,10 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
   width: fit-content;
-  font: 700 19px var(--font-display);
-  letter-spacing: -0.7px;
-}
-
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border-radius: var(--radius-md);
+  color: var(--text);
+  font: 600 20px / 1 var(--font-display);
+  letter-spacing: -0.9px;
 }
 
 .sidebar-search {
@@ -196,12 +189,6 @@
 .footer-row .brand {
   color: var(--text);
   font-size: 14px;
-}
-
-.footer-row .brand-mark {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-sm);
 }
 
 .footer-links {

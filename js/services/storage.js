@@ -34,13 +34,37 @@ export const getSnakeBestScore = () => Math.max(0, Number(read().snakeBestScore)
 
 export function saveSnakeBestScore(score) {
   const data = read();
-  data.snakeBestScore = Math.max(
-    0,
-    Number(data.snakeBestScore) || 0,
-    Number(score) || 0,
-  );
+  data.snakeBestScore = Math.max(0, Number(data.snakeBestScore) || 0, Number(score) || 0);
   write(data);
   return data.snakeBestScore;
+}
+
+export const get2048BestScore = () => Math.max(0, Number(read().best2048) || 0);
+
+export function save2048BestScore(score) {
+  const data = read();
+  data.best2048 = Math.max(0, Number(data.best2048) || 0, Number(score) || 0);
+  write(data);
+  return data.best2048;
+}
+
+export const getReflexRecords = () => {
+  const data = read();
+  return {
+    best: Math.max(0, Number(data.reflexBest) || 0),
+    total: Math.max(0, Number(data.reflexTotal) || 0),
+    count: Math.max(0, Number(data.reflexCount) || 0),
+  };
+};
+
+export function saveReflexResult(milliseconds) {
+  const data = read();
+  const result = Math.max(1, Math.round(Number(milliseconds) || 0));
+  data.reflexBest = data.reflexBest ? Math.min(data.reflexBest, result) : result;
+  data.reflexTotal = (Number(data.reflexTotal) || 0) + result;
+  data.reflexCount = (Number(data.reflexCount) || 0) + 1;
+  write(data);
+  return getReflexRecords();
 }
 
 export const getFavorites = () => read().favorites;

@@ -6,8 +6,7 @@ export const games = [
     difficulty: "Easy",
     time: "2–5 min",
     description: "One more turn. One more little square. You know the deal.",
-    instructions:
-      "Collect fruit to grow and score. Avoid the walls and your own tail.",
+    instructions: "Collect fruit to grow and score. Avoid the walls and your own tail.",
     controls: "Arrow keys / WASD / swipe · Space to pause",
     art: "snake",
     playable: true,
@@ -21,8 +20,7 @@ export const games = [
     difficulty: "Easy",
     time: "3–8 min",
     description: "A paddle, a ball, and a concerning amount of bricks.",
-    instructions:
-      "Bounce the ball into the bricks and keep it in play with your paddle.",
+    instructions: "Bounce the ball into the bricks and keep it in play with your paddle.",
     controls: "Arrow keys or mouse",
     art: "brick-breaker",
     popular: true,
@@ -34,8 +32,7 @@ export const games = [
     difficulty: "Medium",
     time: "3–6 min",
     description: "Hop between platforms. Try not to look down.",
-    instructions:
-      "Jump between floating platforms and see how high you can climb.",
+    instructions: "Jump between floating platforms and see how high you can climb.",
     controls: "Arrow keys or A / D",
     art: "skybound",
   },
@@ -46,8 +43,7 @@ export const games = [
     difficulty: "Medium",
     time: "2–5 min",
     description: "The sky is falling. Collect the shiny bits.",
-    instructions:
-      "Move across the screen and catch falling stars while avoiding hazards.",
+    instructions: "Move across the screen and catch falling stars while avoiding hazards.",
     controls: "Arrow keys",
     art: "starfall",
   },
@@ -58,10 +54,10 @@ export const games = [
     difficulty: "Easy",
     time: "3–10 min",
     description: "Slide the tiles. Merge the numbers. Lose track of time.",
-    instructions:
-      "Slide matching number tiles together to merge them. Reach 2048.",
-    controls: "Arrow keys or swipe",
+    instructions: "Slide matching number tiles together to merge them. Reach 2048.",
+    controls: "Arrow keys / WASD / swipe / on-screen directions",
     art: "2048",
+    playable: true,
     popular: true,
   },
   {
@@ -71,8 +67,7 @@ export const games = [
     difficulty: "Medium",
     time: "4–12 min",
     description: "A field of squares with deeply mixed intentions.",
-    instructions:
-      "Reveal safe squares and use number clues to flag every mine.",
+    instructions: "Reveal safe squares and use number clues to flag every mine.",
     controls: "Mouse or touch",
     art: "minesweeper",
   },
@@ -83,8 +78,7 @@ export const games = [
     difficulty: "Medium",
     time: "5–15 min",
     description: "Nine squares. A suspicious number of possibilities.",
-    instructions:
-      "Fill each row, column, and 3×3 box with the digits 1 through 9.",
+    instructions: "Fill each row, column, and 3×3 box with the digits 1 through 9.",
     controls: "Mouse or touch",
     art: "sudoku",
   },
@@ -95,8 +89,7 @@ export const games = [
     difficulty: "Easy",
     time: "2–6 min",
     description: "Find the words hiding in a jumble of letters.",
-    instructions:
-      "Spot and select as many hidden words as you can before time runs out.",
+    instructions: "Spot and select as many hidden words as you can before time runs out.",
     controls: "Mouse or touch",
     art: "word-hunt",
   },
@@ -110,6 +103,7 @@ export const games = [
     instructions: "Tap as soon as the signal changes. Early taps do not count.",
     controls: "Mouse or touch",
     art: "reflex",
+    playable: true,
     popular: true,
   },
   {
@@ -119,8 +113,7 @@ export const games = [
     difficulty: "Medium",
     time: "2–5 min",
     description: "Watch closely. Repeat the pattern. Keep your cool.",
-    instructions:
-      "Remember the shown sequence and replay it in the same order.",
+    instructions: "Remember the shown sequence and replay it in the same order.",
     controls: "Mouse or touch",
     art: "sequence",
   },
@@ -131,8 +124,7 @@ export const games = [
     difficulty: "Easy",
     time: "2–4 min",
     description: "Flip a few cards. Remember where everything went.",
-    instructions:
-      "Find all matching pairs by turning over two cards at a time.",
+    instructions: "Find all matching pairs by turning over two cards at a time.",
     controls: "Mouse or touch",
     art: "matchup",
   },

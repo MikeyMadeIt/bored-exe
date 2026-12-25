@@ -9,11 +9,7 @@
       content="A small shelf of casual browser games. Too bored? Run a game."
     />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link
-      rel="icon"
-      href="assets/branding/bored-mark.svg"
-      type="image/svg+xml"
-    />
+    <link rel="icon" href="assets/branding/bored-mark.svg" type="image/svg+xml" />
     <script src="js/core/theme-boot.js"></script>
     <link rel="stylesheet" href="css/main.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -25,25 +21,17 @@
       <section class="home-hero" aria-labelledby="hero-title">
         <div class="home-hero-copy">
           <div class="eyebrow">A tiny escape from the tab you should be in</div>
-          <h1 class="hero-title" id="hero-title">
-            Too bored?<br /><span>Run a game.</span>
-          </h1>
+          <h1 class="hero-title" id="hero-title">Too bored?<br /><span>Run a game.</span></h1>
           <p class="hero-copy">
-            Good little games for the gaps in your day. No downloads. No
-            sign-up. No “wait, where did my afternoon go?” (probably).
+            Good little games for the gaps in your day. No downloads. No sign-up. No “wait, where
+            did my afternoon go?” (probably).
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="explore.html"
-              ><span data-lucide="gamepad-2" aria-hidden="true">&#8203;</span>
-              Browse the shelf</a
+              ><span data-lucide="gamepad-2" aria-hidden="true">&#8203;</span> Browse the shelf</a
             >
-            <button
-              class="button button-secondary"
-              type="button"
-              data-search-open
-            >
-              <span data-lucide="search" aria-hidden="true">&#8203;</span> Find
-              a game
+            <button class="button button-secondary" type="button" data-search-open>
+              <span data-lucide="search" aria-hidden="true">&#8203;</span> Find a game
             </button>
           </div>
         </div>
@@ -54,13 +42,10 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">Crowd favorites</div>
-            <h2 class="section-title" id="popular-title">
-              A few to get you started
-            </h2>
+            <h2 class="section-title" id="popular-title">A few to get you started</h2>
           </div>
           <a class="text-link" href="explore.html"
-            >All games
-            <span data-lucide="arrow-right" aria-hidden="true">&#8203;</span></a
+            >All games <span data-lucide="arrow-right" aria-hidden="true">&#8203;</span></a
           >
         </div>
         <div id="popular-games" class="game-grid popular-grid"></div>
@@ -70,21 +55,15 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">Pick your flavor</div>
-            <h2 class="section-title" id="category-title">
-              Choose a corner of the shelf
-            </h2>
+            <h2 class="section-title" id="category-title">Choose a corner of the shelf</h2>
           </div>
         </div>
         <div class="game-grid category-grid">
-          <a
-            class="category-tile category-tile-arcade"
-            href="explore.html?category=Arcade"
+          <a class="category-tile category-tile-arcade" href="explore.html?category=Arcade"
             ><h3>Arcade</h3>
             <p>Quick rounds, big “again” energy</p></a
           >
-          <a
-            class="category-tile category-tile-puzzle"
-            href="explore.html?category=Puzzle"
+          <a class="category-tile category-tile-puzzle" href="explore.html?category=Puzzle"
             ><h3>Puzzle</h3>
             <p>Let that brain do its little thing</p></a
           >
@@ -104,38 +83,24 @@
             <h2 class="section-title" id="arcade-title">Arcade cabinet</h2>
           </div>
           <a class="text-link" href="explore.html?category=Arcade"
-            >See arcade games
-            <span data-lucide="arrow-right" aria-hidden="true">&#8203;</span></a
+            >See arcade games <span data-lucide="arrow-right" aria-hidden="true">&#8203;</span></a
           >
         </div>
         <div id="arcade-games" class="game-grid"></div>
       </section>
 
-      <section
-        class="home-section"
-        id="recently-played"
-        aria-labelledby="recent-title"
-      >
+      <section class="home-section" id="recently-played" aria-labelledby="recent-title">
         <div class="recent-strip">
           <div>
             <div class="eyebrow">Recently played</div>
-            <strong id="recent-title"
-              >Your recent games will show up here.</strong
-            >
-            <p>
-              Once playable games arrive, we’ll keep your latest sessions close
-              by.
-            </p>
+            <strong id="recent-title">Your recent games will show up here.</strong>
+            <p>Session history is not tracked yet.</p>
           </div>
           <div class="recent-actions">
-            <a
-              class="button button-secondary button-small"
-              href="favorites.html"
-              ><span data-lucide="heart" aria-hidden="true">&#8203;</span>
-              Favorites</a
+            <a class="button button-secondary button-small" href="favorites.html"
+              ><span data-lucide="heart" aria-hidden="true">&#8203;</span> Favorites</a
             ><a class="button button-secondary button-small" href="explore.html"
-              ><span data-lucide="compass" aria-hidden="true">&#8203;</span>
-              Explore</a
+              ><span data-lucide="compass" aria-hidden="true">&#8203;</span> Explore</a
             >
           </div>
         </div>
@@ -145,9 +110,7 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">Have a minute?</div>
-            <h2 class="section-title" id="home-search-title">
-              Find your next distraction
-            </h2>
+            <h2 class="section-title" id="home-search-title">Find your next distraction</h2>
           </div>
         </div>
         <div class="home-search">
@@ -158,13 +121,7 @@
               type="search"
               placeholder="Try “puzzle” or “Snake”"
               aria-label="Search games" /></label
-          ><button
-            id="home-search-go"
-            class="button button-primary"
-            type="button"
-          >
-            Search
-          </button>
+          ><button id="home-search-go" class="button button-primary" type="button">Search</button>
         </div>
       </section>
     </main>
