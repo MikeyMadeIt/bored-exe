@@ -1,48 +1,58 @@
 # Bored.exe
 
-**Too bored? Run a game.** A small, darkly playful home for instant browser games.
+**Too bored? Run a game.** A small indie-style shelf of casual browser games.
 
 ## Run locally
 
-This is a static HTML, CSS, and JavaScript project. Serve the folder locally so the browser can load its ES modules:
+Serve this folder so the browser can load ES modules:
 
 ```sh
 python -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>. No build step or package install is required. Bootstrap 5, Lucide icons, and the Space Grotesk / Inter fonts are loaded from their CDNs; the layout and game artwork are local.
+Then visit <http://localhost:8000>. There is no build step or install command. Google Fonts and Lucide load from CDNs; the artwork and application code are local. The site has no backend, accounts, or remote data storage.
 
 ## Pages
 
-- `index.html` — home, featured pick, popular games, categories, and search
-- `explore.html` — searchable and filterable catalog
-- `game.html?id=snake` — game details and clearly marked coming-soon player state
-- `favorites.html` — saved games, stored in this browser
-- `settings.html` — local display preferences and local-data reset
-- `about.html` — project notes
+- `index.html` — curated home, featured game, categories, and search
+- `explore.html` — searchable, filterable, sortable game catalog
+- `game.html?id=snake` — game information and an explicit coming-soon player state
+- `favorites.html` — games saved in this browser
+- `settings.html` — local display preferences and confirmed data reset
+- `about.html` — project and scope
 - `404.html` — not found page
 
 ## Project structure
 
 ```text
 .
+├── assets/branding/       # local Bored.exe mark
+├── assets/games/          # original local SVG game art
+├── css/
+│   ├── base/              # reset, design tokens, typography
+│   ├── components/        # buttons, cards, forms, overlays
+│   ├── layout/            # sidebar, shell, responsive behavior
+│   ├── pages/             # page-specific presentation
+│   └── main.css           # ordered imports
+├── docs/                  # architecture and design system
+├── js/
+│   ├── components/        # cards, dialogs, search, notifications
+│   ├── core/              # shared navigation
+│   ├── games/             # game registry
+│   ├── pages/             # page-specific behavior
+│   └── services/          # localStorage
 ├── index.html, explore.html, game.html, favorites.html
 ├── settings.html, about.html, 404.html
-├── assets/
-│   ├── css/               # tokens, components, responsive rules
-│   └── images/games/      # original local SVG game illustrations
-├── js/
-│   ├── app.js             # shared navigation, icons, preferences, card UI
-│   ├── data/games.js      # game registry
-│   ├── pages/             # page-specific behavior
-│   └── utils/storage.js   # localStorage helpers
-└── README.md
+├── manifest.webmanifest
+└── robots.txt
 ```
 
 ## Current scope
 
-All 12 catalog entries are registered with descriptions, categories, difficulty, instructions, controls, and estimated playtime. Their player screens are placeholders; no game mechanics are implemented yet. Favorites and display settings use localStorage only. IndexedDB can be introduced later if richer local game data needs it. There is no backend, account system, or game runtime in this initial foundation.
+All 12 games have catalog metadata and local art. Their playable mechanics are not implemented. Search, category and difficulty filters, sorting, favorites, the mobile drawer, settings, notifications, the search overlay, and the data-reset confirmation are functional. Recently played remains a clearly labeled placeholder until games can run.
+
+Favorites and display preferences are stored in this browser’s localStorage. IndexedDB is not needed for the current data. For architecture and palette details, see [docs/architecture.md](docs/architecture.md) and [docs/design-system.md](docs/design-system.md).
 
 ## Deploy
 
-The site is static and can be deployed to Vercel with the project root as the output directory. No build command is needed. `404.html` provides the not-found page.
+This is a static site. Deploy the project root to Vercel without a build command. `404.html` is included for not-found handling.

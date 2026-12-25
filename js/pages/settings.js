@@ -1,32 +1,41 @@
-import { getSettings, saveSettings, clearData } from "../utils/storage.js";
-import { refreshIcons } from "../app.js";
-const current = getSettings();
-for (const [id, key] of [
+import { confirmAction } from "../components/dialogs.js";
+import { notify } from "../components/notifications.js";
+import { clearData, getSettings, saveSettings } from "../services/storage.js";
+
+const settings = getSettings();
+const controls = [
   ["compact-cards", "compactCards"],
   ["reduce-motion", "reduceMotion"],
-]) {
+];
+
+for (const [id, key] of controls) {
   const input = document.querySelector(`#${id}`);
-  input.checked = Boolean(current[key]);
+  input.checked = Boolean(settings[key]);
   input.addEventListener("change", () => {
     saveSettings({ [key]: input.checked });
-    document.documentElement.dataset.compactCards = getSettings().compactCards
-      ? "true"
-      : "false";
+    document.documentElement.dataset.compactCards = String(
+      getSettings().compactCards,
+    );
     document.documentElement.classList.toggle(
       "reduce-motion",
       getSettings().reduceMotion,
     );
-    document.querySelector("#settings-status").textContent =
-      "Preference saved on this device.";
+    notify("Preference saved on this device");
   });
 }
-document.querySelector("#clear-data").addEventListener("click", () => {
+
+document.querySelector("#clear-data").addEventListener("click", async () => {
+  const confirmed = await confirmAction({
+    title: "Clear local data?",
+    message:
+      "This removes your saved favorites and display preferences from this browser. This action can’t be undone.",
+    confirmLabel: "Clear data",
+    danger: true,
+  });
+  if (!confirmed) return;
   clearData();
-  document.querySelector("#settings-status").textContent =
-    "Local favorites and preferences have been cleared.";
-  document.querySelector("#compact-cards").checked = false;
-  document.querySelector("#reduce-motion").checked = false;
+  for (const [id] of controls) document.querySelector(`#${id}`).checked = false;
   document.documentElement.dataset.compactCards = "false";
   document.documentElement.classList.remove("reduce-motion");
-  refreshIcons();
+  notify("Local favorites and preferences cleared");
 });

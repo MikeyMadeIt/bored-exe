@@ -1,0 +1,17 @@
+{
+  "name": "Bored.exe",
+  "short_name": "Bored.exe",
+  "description": "Too bored? Run a game.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171918",
+  "theme_color": "#171918",
+  "icons": [
+    {
+      "src": "assets/branding/bored-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

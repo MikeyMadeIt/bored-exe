@@ -1,0 +1,79 @@
+export function createDropdown(root, { label, options, value, onChange }) {
+  const id = `menu-${Math.random().toString(36).slice(2, 9)}`;
+  let selected = value;
+  root.classList.add("dropdown");
+  root.innerHTML = `<button class="dropdown-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="${id}"><span class="dropdown-label"></span><span class="dropdown-value"></span><span data-lucide="chevron-down" aria-hidden="true"></span></button><div class="dropdown-menu" id="${id}" role="menu" hidden></div>`;
+  const trigger = root.querySelector(".dropdown-trigger");
+  const menu = root.querySelector(".dropdown-menu");
+  const valueNode = root.querySelector(".dropdown-value");
+
+  function render() {
+    root.querySelector(".dropdown-label").textContent = label;
+    valueNode.textContent =
+      options.find((option) => option.value === selected)?.label || "";
+    menu.innerHTML = options
+      .map(
+        (option) =>
+          `<button class="dropdown-option" type="button" role="menuitemradio" aria-checked="${option.value === selected}" data-value="${option.value}">${option.label}<span data-lucide="check" aria-hidden="true"></span></button>`,
+      )
+      .join("");
+    window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
+  }
+
+  function close(returnFocus = false) {
+    menu.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    if (returnFocus) trigger.focus();
+  }
+
+  trigger.addEventListener("click", () => {
+    const opening = menu.hidden;
+    menu.hidden = !opening;
+    trigger.setAttribute("aria-expanded", String(opening));
+    if (opening)
+      menu.querySelector(`[data-value="${CSS.escape(selected)}"]`)?.focus();
+  });
+  menu.addEventListener("click", (event) => {
+    const option = event.target.closest("[data-value]");
+    if (!option) return;
+    selected = option.dataset.value;
+    render();
+    close(true);
+    onChange(selected);
+  });
+  menu.addEventListener("keydown", (event) => {
+    const choices = [...menu.querySelectorAll("[data-value]")];
+    const currentIndex = choices.indexOf(document.activeElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close(true);
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const offset = event.key === "ArrowDown" ? 1 : -1;
+      choices[
+        (currentIndex + offset + choices.length) % choices.length
+      ].focus();
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      (event.key === "Home" ? choices[0] : choices.at(-1)).focus();
+    } else if (event.key === "Tab") {
+      close();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!root.contains(event.target)) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) close(true);
+  });
+  render();
+  return {
+    get value() {
+      return selected;
+    },
+    setValue(nextValue) {
+      selected = nextValue;
+      render();
+    },
+  };
+}

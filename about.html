@@ -2,23 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#151719" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171918" />
     <meta
       name="description"
       content="About Bored.exe, a small home for casual browser games."
     />
-    <title>About — Bored.exe</title>
+    <link rel="manifest" href="manifest.webmanifest" />
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
+      rel="icon"
+      href="assets/branding/bored-mark.svg"
+      type="image/svg+xml"
     />
-    <link rel="stylesheet" href="assets/css/tokens.css" />
-    <link rel="stylesheet" href="assets/css/components.css" />
-    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="css/main.css" />
     <script src="https://unpkg.com/lucide@latest"></script>
+    <title>About — Bored.exe</title>
   </head>
-  <body>
+  <body data-page="about">
     <div data-site-header></div>
     <main id="main" class="container-site">
       <header class="page-intro">
@@ -40,20 +40,19 @@
         </p>
         <div class="about-grid">
           <div class="about-bit">
-            <span data-lucide="zap" style="color: var(--accent)">&#8203;</span
+            <span data-lucide="zap" aria-hidden="true">&#8203;</span
             ><strong>Instant by design</strong
             ><span>Browser games should be easy to get into.</span>
           </div>
           <div class="about-bit">
-            <span data-lucide="heart" style="color: var(--peach)">&#8203;</span
+            <span data-lucide="heart" aria-hidden="true">&#8203;</span
             ><strong>Small but thoughtful</strong
             ><span>A tidy collection with its own point of view.</span>
           </div>
           <div class="about-bit">
-            <span data-lucide="user-round-x" style="color: var(--blue)"
-              >&#8203;</span
+            <span data-lucide="user-round-x" aria-hidden="true">&#8203;</span
             ><strong>No account needed</strong
-            ><span>Your favorites stay in your browser.</span>
+            ><span>Your favorites stay in this browser.</span>
           </div>
         </div>
         <h2>Where things stand</h2>
@@ -61,9 +60,11 @@
           The current version is a foundation: 12 game listings, original local
           artwork, a searchable catalog, and local favorites. The game screens
           are honest placeholders while the actual games are being made.
+          Recently played history is not available until games can be played.
         </p>
-        <a class="btn-primary" href="explore.html"
-          ><span data-lucide="gamepad-2">&#8203;</span> Browse the collection</a
+        <a class="button button-primary" href="explore.html"
+          ><span data-lucide="gamepad-2" aria-hidden="true">&#8203;</span>
+          Browse the collection</a
         >
       </article>
     </main>

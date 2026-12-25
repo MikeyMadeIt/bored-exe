@@ -149,4 +149,5 @@ export const games = [
 ];
 
 export const categories = ["All games", "Arcade", "Puzzle", "Brain & Reflex"];
+export const difficulties = ["Any difficulty", "Easy", "Medium"];
 export const getGame = (id) => games.find((game) => game.id === id);

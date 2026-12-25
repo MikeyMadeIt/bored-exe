@@ -1,13 +1,17 @@
-import { games } from "../data/games.js";
-import { getFavorites } from "../utils/storage.js";
-import { renderCards } from "../app.js";
-const saved = games.filter((game) => getFavorites().includes(game.id));
+import { games } from "../games/registry.js";
+import { renderGameCards } from "../components/game-card.js";
+import { getFavorites } from "../services/storage.js";
+
+const empty = document.querySelector("#favorites-empty");
+const content = document.querySelector("#favorites-content");
 const grid = document.querySelector("#favorite-games");
-if (saved.length) {
-  renderCards(grid, saved);
-  document.querySelector("#favorites-empty").hidden = true;
-  document.querySelector("#favorites-content").hidden = false;
-} else {
-  document.querySelector("#favorites-empty").hidden = false;
-  document.querySelector("#favorites-content").hidden = true;
+
+function renderFavorites() {
+  const saved = games.filter((game) => getFavorites().includes(game.id));
+  empty.hidden = saved.length > 0;
+  content.hidden = saved.length === 0;
+  renderGameCards(grid, saved);
 }
+
+document.addEventListener("favorites:change", renderFavorites);
+renderFavorites();

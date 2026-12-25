@@ -1,23 +1,35 @@
-import { games } from "../data/games.js";
-import { renderCards } from "../app.js";
-renderCards(
-  document.querySelector("#featured-game"),
-  games.filter((g) => g.featured),
-);
-renderCards(
+import { games } from "../games/registry.js";
+import { renderGameCards } from "../components/game-card.js";
+
+const featured = games.find((game) => game.featured);
+const featureRoot = document.querySelector("#featured-game");
+if (featured && featureRoot) {
+  featureRoot.innerHTML = `<article class="featured-panel">
+    <img class="featured-art" src="assets/games/${featured.art}.svg" alt="Original ${featured.name} game artwork">
+    <div class="featured-topline"><span class="tag">Featured</span><span class="tag">${featured.category}</span></div>
+    <div class="featured-content"><div class="eyebrow">Your next tiny escape</div><h2>${featured.name}</h2><p>${featured.description}</p>
+      <a class="button button-primary" href="game.html?id=${featured.id}"><span data-lucide="play" aria-hidden="true"></span> Take a look</a>
+    </div>
+  </article>`;
+}
+renderGameCards(
   document.querySelector("#popular-games"),
-  games.filter((g) => g.popular),
+  games.filter((game) => game.popular),
 );
-renderCards(
+renderGameCards(
   document.querySelector("#arcade-games"),
-  games.filter((g) => g.category === "Arcade").slice(0, 3),
+  games.filter((game) => game.category === "Arcade").slice(0, 3),
 );
-const input = document.querySelector("#home-search");
-input?.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && input.value.trim())
-    location.href = `explore.html?q=${encodeURIComponent(input.value.trim())}`;
+window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
+
+const searchInput = document.querySelector("#home-search");
+const submitSearch = () => {
+  const query = searchInput?.value.trim();
+  if (query) location.href = `explore.html?q=${encodeURIComponent(query)}`;
+};
+searchInput?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") submitSearch();
 });
-document.querySelector("#home-search-go")?.addEventListener("click", () => {
-  if (input?.value.trim())
-    location.href = `explore.html?q=${encodeURIComponent(input.value.trim())}`;
-});
+document
+  .querySelector("#home-search-go")
+  ?.addEventListener("click", submitSearch);

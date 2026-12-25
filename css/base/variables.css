@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --ink: #171918;
+  --surface: #202321;
+  --surface-raised: #272b28;
+  --surface-soft: #1c1f1d;
+  --border: #353a36;
+  --border-strong: #4a514b;
+  --text: #ebe9e1;
+  --muted: #a5aaa3;
+  --accent: #d8ae62;
+  --accent-strong: #ebc878;
+  --accent-ink: #201b11;
+  --secondary: #d7886e;
+  --info: #87b8c6;
+  --danger: #cf7777;
+  --font-body: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --sidebar-width: 248px;
+  --content-width: 1120px;
+  --control-height: 44px;
+  --shadow-pop: 0 22px 80px #0009;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
