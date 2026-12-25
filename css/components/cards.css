@@ -11,9 +11,9 @@
   border-radius: var(--radius-lg);
   background: var(--surface);
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    transform var(--duration-normal) ease,
+    border-color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease;
 }
 
 .game-card:hover {
@@ -34,7 +34,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 220ms ease;
+  transition: transform var(--duration-enter) ease;
 }
 
 .game-card:hover .game-card-art img {
@@ -48,7 +48,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 5px 8px;
+  padding: 4px 8px;
   border: 1px solid #ffffff20;
   border-radius: 7px;
   background: #171918e8;
@@ -92,7 +92,7 @@
 
 .game-card-description {
   display: -webkit-box;
-  min-height: 39px;
+  min-height: 40px;
   overflow: hidden;
   margin: var(--space-2) 0 var(--space-3);
   color: var(--muted);
@@ -118,7 +118,7 @@
   gap: 0;
   margin-top: var(--space-3);
   padding-top: var(--space-3);
-  border-top: 1px solid #ffffff0b;
+  border-top: 1px solid var(--border);
 }
 
 .game-card-play {
@@ -149,14 +149,14 @@
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   background: transparent;
-  color: #aab0a8;
+  color: var(--muted);
   cursor: pointer;
 }
 
 .favorite-button:hover,
 .favorite-button[aria-pressed="true"] {
-  border-color: #60443b;
-  background: #352723;
+  border-color: var(--favorite-border);
+  background: var(--favorite-bg);
   color: var(--secondary);
 }
 
@@ -172,13 +172,13 @@
   padding: 2px 8px;
   border: 1px solid var(--border);
   border-radius: 7px;
-  color: #c3c6bf;
+  color: var(--muted);
   font-size: 10px;
   line-height: 1.2;
 }
 
 .tag-accent {
-  border-color: #695739;
+  border-color: var(--nav-active-border);
   color: var(--accent-strong);
 }
 
@@ -231,8 +231,8 @@
   border-radius: var(--radius-lg);
   background: var(--surface);
   transition:
-    border-color 150ms ease,
-    transform 150ms ease;
+    border-color var(--duration-normal) ease,
+    transform var(--duration-normal) ease;
 }
 
 .category-tile:hover {
@@ -253,15 +253,15 @@
 }
 
 .category-tile-arcade {
-  --tile-color: #867344;
+  --tile-color: var(--tile-arcade);
 }
 
 .category-tile-puzzle {
-  --tile-color: #6c6651;
+  --tile-color: var(--tile-puzzle);
 }
 
 .category-tile-reflex {
-  --tile-color: #526a6d;
+  --tile-color: var(--tile-reflex);
 }
 
 .category-tile h3,

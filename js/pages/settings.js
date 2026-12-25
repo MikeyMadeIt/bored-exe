@@ -1,6 +1,7 @@
 import { confirmAction } from "../components/dialogs.js";
 import { notify } from "../components/notifications.js";
 import { clearData, getSettings, saveSettings } from "../services/storage.js";
+import { resetTheme } from "../core/theme.js";
 
 const settings = getSettings();
 const controls = [
@@ -34,6 +35,7 @@ document.querySelector("#clear-data").addEventListener("click", async () => {
   });
   if (!confirmed) return;
   clearData();
+  resetTheme();
   for (const [id] of controls) document.querySelector(`#${id}`).checked = false;
   document.documentElement.dataset.compactCards = "false";
   document.documentElement.classList.remove("reduce-motion");

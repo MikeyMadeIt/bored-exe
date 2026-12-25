@@ -1,4 +1,5 @@
 import { initNavigation } from "./core/navigation.js";
+import { initTheme } from "./core/theme.js";
 import { initSearch } from "./components/search.js";
 import { notify } from "./components/notifications.js";
 import { getGame } from "./games/registry.js";
@@ -35,6 +36,7 @@ function initFavoriteActions() {
 }
 
 initNavigation();
+initTheme();
 initSearch();
 initFavoriteActions();
 applySettings();

@@ -1,45 +1,74 @@
 # Design system
 
-## Palette
+Bored.exe uses quiet warm neutrals so the original local game artwork supplies most of the color. Ochre is reserved for primary actions and focus; terracotta identifies saved games and destructive states. Dark is the default. The light palette keeps the same hierarchy with warm paper surfaces and darker accent text.
 
-The interface uses warm neutral surfaces so game artwork can carry the color. Ochre is the single primary action color; dusty terracotta appears only on secondary favorite and danger states.
+## Color tokens
 
-| Token              | Value     | Use                          |
-| ------------------ | --------- | ---------------------------- |
-| `--ink`            | `#171918` | Main canvas                  |
-| `--surface`        | `#202321` | Cards and panels             |
-| `--surface-raised` | `#272b28` | Hover and elevated surfaces  |
-| `--surface-soft`   | `#1c1f1d` | Quiet inset panels           |
-| `--border`         | `#353a36` | Default separation           |
-| `--border-strong`  | `#4a514b` | Active outlines and controls |
-| `--text`           | `#ebe9e1` | Primary text                 |
-| `--muted`          | `#a5aaa3` | Secondary text               |
-| `--accent`         | `#d8ae62` | Primary actions and emphasis |
-| `--accent-strong`  | `#ebc878` | Accent text on dark surfaces |
-| `--secondary`      | `#d7886e` | Favorite state               |
-| `--info`           | `#87b8c6` | Reserved information state   |
-| `--danger`         | `#cf7777` | Destructive actions          |
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--ink` | `#171918` | `#f3f1e9` | Page canvas |
+| `--surface` | `#202321` | `#fffdf8` | Cards and dialogs |
+| `--surface-raised` | `#272b28` | `#f0ede5` | Hover and inset controls |
+| `--surface-soft` | `#1c1f1d` | `#f8f6f0` | Quiet panels |
+| `--border` | `#353a36` | `#ded9ce` | Component boundaries |
+| `--border-strong` | `#4a514b` | `#bdb5a6` | Control outlines |
+| `--text` | `#ebe9e1` | `#292b26` | Primary text |
+| `--muted` | `#a5aaa3` | `#61665e` | Supporting text |
+| `--accent` | `#d8ae62` | `#986318` | Main actions |
+| `--accent-strong` | `#ebc878` | `#80530f` | Accent text on surfaces |
+| `--accent-ink` | `#201b11` | `#fffdf8` | Text on main actions |
+| `--secondary` | `#d7886e` | `#a8523d` | Favorite state |
+| `--info` | `#87b8c6` | `#356c7b` | Informational state |
+| `--danger` | `#cf7777` | `#a63e42` | Destructive action |
 
-The primary accent is intended for dark text. Accent text on dark surfaces uses the lighter `--accent-strong`. Main text and muted text are light enough to remain readable against the charcoal canvas. Borders are for grouping and should not be used as text.
-
-Relative luminance checks give `--text` on `--ink` 14.5:1, `--muted` on `--ink` 7.5:1, `--accent-strong` on `--ink` 11.0:1, and `--accent-ink` on `--accent` 8.3:1. These exceed WCAG AA text contrast for the listed pairings.
+Supporting tokens in `css/base/variables.css` cover navigation, inset controls, selected states, notifications, shadows, and the theme transition. Focus rings use the current accent at low opacity. Text colors are chosen for their pairing with their themed surfaces; borders are not used as text. The light button label on its primary accent is 5.0:1; the dark button label on its primary accent is 8.3:1.
 
 ## Typography
 
-- Display: Space Grotesk, for page and game titles.
-- Body: Inter, for paragraphs, controls, and metadata.
-- Eyebrows are small uppercase labels; use them sparingly to clarify hierarchy.
+- Space Grotesk: page, section, game, and card headings.
+- Inter: body copy, navigation, metadata, inputs, and buttons.
+- Display heading: 40–48px desktop; 40–48px mobile, with a shorter line length.
+- Page heading: 32px desktop, 28–32px mobile.
+- Section heading: 20–22px.
+- Card title: 16px.
+- Body: 14–15px; support copy: 12–14px; metadata: 11–12px.
+- Heading line heights stay compact (1.08–1.25); body copy uses 1.5–1.6.
 
-## Spacing and shape
+Use `max-width` for paragraphs and let text wrap naturally. The homepage tagline break is intentional; other copy should not use manual line breaks for layout.
 
-All spacing uses a 4px base scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, and 64px. Radii are 6px (small badges), 10px (controls), 14px (cards), 18px (large panels), and 999px (filter chips only).
+## Spacing and dimensions
 
-Buttons and inputs share a 44px standard height; small buttons use 34px. Navigation targets are at least 44px tall. The desktop sidebar is 248px wide. Content tops out at 1120px, and overlay panels top out at 600px for search and 440px for confirmations.
+All layout spacing follows the 4px scale: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px, `--space-5` 20px, `--space-6` 24px, `--space-8` 32px, `--space-10` 40px, `--space-12` 48px, `--space-16` 64px, and `--space-20` 80px. Use the nearest scale value for component spacing rather than introducing one-off values.
 
-## Interaction
+| Element | Standard |
+| --- | --- |
+| Desktop sidebar | 248px wide; 16px side padding |
+| Main content | 1120px maximum width; 32px desktop inset, 20px mobile gutter |
+| Standard button / input | 44px high |
+| Small button | 32px high |
+| Navigation target | 44px minimum |
+| Icon button | 40px; 44px in the mobile header |
+| Game art | 1.6:1 card ratio |
+| Search dialog | 600px maximum |
+| Confirmation dialog | 440px maximum |
 
-Use short transitions around 140–220ms. Hover is supplementary; labels and controls remain visible and usable without it. Both the operating-system reduced-motion preference and the saved setting reduce transitions and animations. Focus indicators use the primary accent with a 2px outline.
+## Radii and icons
+
+Use 6px (`--radius-sm`) for small labels, 10px (`--radius-md`) for controls, 14px (`--radius-lg`) for cards, 18px (`--radius-xl`) for feature panels and dialogs, and 999px only for filter chips. Buttons and inputs use 10px.
+
+Lucide is the only interface icon set. Icons use a 1.8px stroke: sidebar 19px, header/action buttons 18–19px, inline 14–16px, and empty-state feature icons 24px. Keep decorative icons secondary to their labels.
+
+## Motion and accessibility
+
+Motion tokens are 120ms fast, 180ms normal, 220ms enter, and 260ms slow. Use the standard easing token for drawer and theme reveal. Cards lift only slightly; buttons move by 1px on press. Dialogs scale in gently. No continuous background motion is used.
+
+The theme toggle stores `dark` or `light` in the shared `bored-exe` localStorage record. With no saved choice, a synchronous pre-style script reads the system preference on every page. The View Transition circular reveal is centered on the clicked toggle and expands to the farthest viewport corner. Browsers without View Transition support switch immediately. The system reduced-motion preference and the saved Reduce motion setting disable nonessential animation.
+
+All controls retain keyboard focus outlines. Drawers and dialogs trap focus, close with Escape, and restore focus to their trigger. Hover effects are supplementary and touch targets remain usable without hover.
 
 ## Layout breakpoints
 
-At 980px and below, the desktop sidebar gives way to a compact top bar and left-opening drawer. At 700px and below, the home hero and detail layouts stack and catalog controls use a vertical layout. At 420px, small home category and popular-game groupings become one column while the full catalog keeps two narrow library columns where space permits.
+- At 980px and below, the desktop sidebar is replaced by a compact top bar and left-opening drawer.
+- At 700px and below, hero and game detail layouts stack and catalog tools become vertical.
+- At 420px and below, small home grids stack while the full catalog keeps two columns where space permits.
+- At 360px and below, the mobile header tightens its brand and action spacing for 320px screens.

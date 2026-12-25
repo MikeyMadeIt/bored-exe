@@ -22,6 +22,9 @@ export function confirmAction({
     const cancelButton = backdrop.querySelector("[data-cancel]");
     const confirmButton = backdrop.querySelector("[data-confirm]");
     const previousFocus = document.activeElement;
+    const motionReduced =
+      document.documentElement.classList.contains("reduce-motion") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let complete = false;
 
     const finish = (confirmed) => {
@@ -33,7 +36,7 @@ export function confirmAction({
         document.body.classList.remove("overlay-open");
         previousFocus?.focus?.();
         resolve(confirmed);
-      }, 150);
+      }, motionReduced ? 0 : 120);
     };
     cancelButton.addEventListener("click", () => finish(false));
     confirmButton.addEventListener("click", () => finish(true));

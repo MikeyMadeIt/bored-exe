@@ -18,6 +18,18 @@ function write(data) {
 }
 
 export const getData = () => read();
+export const getTheme = () => {
+  const theme = read().theme;
+  return theme === "light" || theme === "dark" ? theme : null;
+};
+
+export function saveTheme(theme) {
+  const data = read();
+  data.theme = theme === "light" ? "light" : "dark";
+  write(data);
+  return data.theme;
+}
+
 export const getFavorites = () => read().favorites;
 
 export function toggleFavorite(id) {

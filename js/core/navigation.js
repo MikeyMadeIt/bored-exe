@@ -33,16 +33,16 @@ export function initNavigation() {
     <a class="brand" href="index.html"><img class="brand-mark" src="assets/branding/bored-mark.svg" alt=""> <span>Bored.exe</span></a>
     <button class="nav-link sidebar-search" type="button" data-search-open><span data-lucide="search" aria-hidden="true"></span><span>Search games</span><kbd>⌘ K</kbd></button>
     ${navGroups()}
-    <div class="sidebar-foot"><strong>Too bored? Run a game.</strong>Small breaks. Big replay energy.</div>
+    <div class="sidebar-foot-actions"><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span data-lucide="sun" aria-hidden="true"></span></button><span>Color theme</span></div><div class="sidebar-foot"><strong>Too bored? Run a game.</strong>Small breaks. Big replay energy.</div>
   </aside>
   <header class="mobile-header"><a class="brand" href="index.html"><img class="brand-mark" src="assets/branding/bored-mark.svg" alt=""><span>Bored.exe</span></a>
-    <div class="mobile-header-actions"><button class="icon-button" type="button" data-search-open aria-label="Search games"><span data-lucide="search" aria-hidden="true"></span></button><button class="icon-button" type="button" data-drawer-open aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-drawer"><span data-lucide="menu" aria-hidden="true"></span></button></div>
+    <div class="mobile-header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme"><span data-lucide="sun" aria-hidden="true"></span></button><button class="icon-button" type="button" data-search-open aria-label="Search games"><span data-lucide="search" aria-hidden="true"></span></button><button class="icon-button" type="button" data-drawer-open aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-drawer"><span data-lucide="menu" aria-hidden="true"></span></button></div>
   </header>
   <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
   <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true" inert>
     <div class="drawer-head"><a class="brand" href="index.html"><img class="brand-mark" src="assets/branding/bored-mark.svg" alt=""><span>Bored.exe</span></a><button class="icon-button" type="button" data-drawer-close aria-label="Close navigation"><span data-lucide="x" aria-hidden="true"></span></button></div>
     ${navGroups("drawer-nav")}
-    <div class="sidebar-foot"><strong>Take the scenic route.</strong>There’s no rush to be productive.</div>
+    <div class="sidebar-foot-actions"><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span data-lucide="sun" aria-hidden="true"></span></button><span>Color theme</span></div><div class="sidebar-foot"><strong>Take the scenic route.</strong>There’s no rush to be productive.</div>
   </aside>`;
   const footer = document.querySelector("[data-site-footer]");
   if (footer) {
@@ -55,6 +55,9 @@ export function initNavigation() {
   const openButton = root.querySelector("[data-drawer-open]");
   const closeButton = root.querySelector("[data-drawer-close]");
   let closeTimer;
+  const motionReduced = () =>
+    document.documentElement.classList.contains("reduce-motion") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const close = () => {
     if (drawer.getAttribute("aria-hidden") === "true") return;
     drawer.classList.remove("is-open");
@@ -67,7 +70,7 @@ export function initNavigation() {
       backdrop.hidden = true;
       drawer.hidden = true;
       openButton.focus();
-    }, 230);
+    }, motionReduced() ? 0 : 220);
   };
   const open = () => {
     window.clearTimeout(closeTimer);

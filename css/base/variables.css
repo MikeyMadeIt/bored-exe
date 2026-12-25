@@ -16,6 +16,24 @@
   --secondary: #d7886e;
   --info: #87b8c6;
   --danger: #cf7777;
+  --danger-hover: #e18b8b;
+  --danger-ink: #241414;
+  --canvas-inset: #191c1a;
+  --control: #1c1f1e;
+  --menu-surface: #252927;
+  --menu-hover: #35352c;
+  --sidebar: #191b1a;
+  --nav-text: #b0b4ad;
+  --nav-icon: #979d96;
+  --nav-active: #30291d;
+  --nav-active-border: #5a4d32;
+  --nav-active-text: #ebc878;
+  --focus-ring: #d8ae6224;
+  --notice-bg: #28251e;
+  --notice-border: #514832;
+  --notice-text: #d9c89f;
+  --favorite-bg: #352723;
+  --favorite-border: #60443b;
   --font-body: "Inter", sans-serif;
   --font-display: "Space Grotesk", sans-serif;
   --space-1: 4px;
@@ -28,6 +46,7 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
+  --space-20: 80px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -37,6 +56,64 @@
   --content-width: 1120px;
   --control-height: 44px;
   --shadow-pop: 0 22px 80px #0009;
+  --backdrop: #080909b8;
+  --control-hover-border: #747a72;
+  --toggle-track: #343936;
+  --toggle-active: #886b37;
+  --tile-arcade: #867344;
+  --tile-puzzle: #6c6651;
+  --tile-reflex: #526a6d;
+  --canvas-glow: #3a3a3033;
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 260ms;
+  --duration-enter: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #f3f1e9;
+  --surface: #fffdf8;
+  --surface-raised: #f0ede5;
+  --surface-soft: #f8f6f0;
+  --border: #ded9ce;
+  --border-strong: #bdb5a6;
+  --text: #292b26;
+  --muted: #61665e;
+  --accent: #986318;
+  --accent-strong: #80530f;
+  --accent-ink: #fffdf8;
+  --secondary: #a8523d;
+  --info: #356c7b;
+  --danger: #a63e42;
+  --danger-hover: #8f3035;
+  --danger-ink: #fffdf8;
+  --canvas-inset: #ebe8df;
+  --control: #fffdf8;
+  --menu-surface: #fffdf8;
+  --menu-hover: #f0ede5;
+  --sidebar: #ebe8df;
+  --nav-text: #4e554d;
+  --nav-icon: #687066;
+  --nav-active: #e7dcc2;
+  --nav-active-border: #cbb88e;
+  --nav-active-text: #65490f;
+  --focus-ring: #a16b1924;
+  --notice-bg: #f6f0df;
+  --notice-border: #dfd0a7;
+  --notice-text: #655329;
+  --favorite-bg: #f5e8e3;
+  --favorite-border: #d8b3a7;
+  --shadow-pop: 0 22px 80px #2b271b26;
+  --backdrop: #22251f75;
+  --control-hover-border: #aaa394;
+  --toggle-track: #d8d4ca;
+  --toggle-active: #986318;
+  --tile-arcade: #ab8741;
+  --tile-puzzle: #7e8067;
+  --tile-reflex: #668894;
+  --canvas-glow: #65572514;
 }
 
 body {

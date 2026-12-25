@@ -26,6 +26,6 @@ export function notify(message, type = "success") {
     toast.addEventListener("transitionend", () => toast.remove(), {
       once: true,
     });
-    window.setTimeout(() => toast.remove(), 250);
+    window.setTimeout(() => toast.remove(), 200);
   }, 2600);
 }

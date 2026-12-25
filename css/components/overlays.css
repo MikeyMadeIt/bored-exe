@@ -3,9 +3,9 @@
   position: fixed;
   z-index: 60;
   inset: 0;
-  background: #080909b8;
+  background: var(--backdrop);
   opacity: 0;
-  transition: opacity 180ms ease;
+  transition: opacity var(--duration-normal) ease;
 }
 
 .drawer-backdrop.is-open,
@@ -22,13 +22,13 @@
   flex-direction: column;
   padding: var(--space-5);
   border-right: 1px solid var(--border-strong);
-  background: #1a1d1b;
+  background: var(--sidebar);
   box-shadow: var(--shadow-pop);
   transform: translateX(-104%);
   visibility: hidden;
   transition:
-    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
-    visibility 0s linear 220ms;
+    transform var(--duration-enter) var(--ease-standard),
+    visibility 0s linear var(--duration-enter);
 }
 
 .mobile-drawer.is-open {
@@ -63,29 +63,29 @@
   display: grid;
   place-items: center;
   padding: var(--space-5);
-  background: #080909b8;
+  background: var(--backdrop);
   opacity: 0;
-  animation: backdrop-in 140ms ease forwards;
+  animation: backdrop-in var(--duration-fast) ease forwards;
 }
 
 .dialog-panel {
   width: min(100%, 440px);
-  max-height: min(680px, calc(100dvh - 40px));
+  max-height: min(680px, calc(100dvh - var(--space-10)));
   overflow: auto;
   padding: var(--space-6);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  background: #222523;
+  background: var(--surface);
   box-shadow: var(--shadow-pop);
-  animation: dialog-pop 170ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: dialog-pop var(--duration-enter) var(--ease-standard) forwards;
 }
 
 .dialog-backdrop.is-closing {
-  animation: backdrop-out 130ms ease forwards;
+  animation: backdrop-out var(--duration-fast) ease forwards;
 }
 
 .dialog-backdrop.is-closing .dialog-panel {
-  animation: dialog-pop-out 130ms ease forwards;
+  animation: dialog-pop-out var(--duration-fast) ease forwards;
 }
 
 .dialog-panel h2 {
@@ -121,8 +121,8 @@
 }
 
 .search-dialog-head .icon-button {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
 }
 
 .search-help {
@@ -207,15 +207,15 @@
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  background: #292d2a;
+  background: var(--surface-raised);
   box-shadow: 0 12px 30px #0005;
   color: var(--text);
   font-size: 12px;
   opacity: 0;
   transform: translateY(8px) scale(0.98);
   transition:
-    opacity 160ms ease,
-    transform 160ms ease;
+    opacity var(--duration-normal) ease,
+    transform var(--duration-normal) ease;
 }
 
 .toast.is-visible {
@@ -231,17 +231,39 @@
 
 .button-danger {
   background: var(--danger);
-  color: #1e1212;
+  color: var(--danger-ink);
 }
 
 .button-danger:hover {
-  background: #e18b8b;
-  color: #1e1212;
+  background: var(--danger-hover);
+  color: var(--danger-ink);
 }
 
 .drawer-open,
 .overlay-open {
   overflow: hidden;
+}
+
+::view-transition-group(root) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-standard);
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal var(--duration-slow) var(--ease-standard) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
+  }
 }
 
 :root[data-compact-cards="true"] .game-card-body {
@@ -268,6 +290,16 @@
   .mobile-drawer {
     transition-delay: 0s;
   }
+
+  ::view-transition-group(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+.reduce-motion ::view-transition-group(root),
+.reduce-motion ::view-transition-new(root) {
+  animation: none;
 }
 
 @keyframes dialog-pop {

@@ -18,7 +18,7 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 - `explore.html` — searchable, filterable, sortable game catalog
 - `game.html?id=snake` — game information and an explicit coming-soon player state
 - `favorites.html` — games saved in this browser
-- `settings.html` — local display preferences and confirmed data reset
+- `settings.html` — local display preferences, theme choice, and confirmed data reset
 - `about.html` — project and scope
 - `404.html` — not found page
 
@@ -51,7 +51,7 @@ Then visit <http://localhost:8000>. There is no build step or install command. G
 
 All 12 games have catalog metadata and local art. Their playable mechanics are not implemented. Search, category and difficulty filters, sorting, favorites, the mobile drawer, settings, notifications, the search overlay, and the data-reset confirmation are functional. Recently played remains a clearly labeled placeholder until games can run.
 
-Favorites and display preferences are stored in this browser’s localStorage. IndexedDB is not needed for the current data. For architecture and palette details, see [docs/architecture.md](docs/architecture.md) and [docs/design-system.md](docs/design-system.md).
+Favorites, display preferences, and the selected theme are stored in this browser’s localStorage. With no saved theme, the site follows the operating-system preference. The theme toggle uses a circular View Transition reveal when the browser supports it and changes immediately when it does not. IndexedDB is not needed for the current data. For architecture, palette, spacing, and motion details, see [docs/architecture.md](docs/architecture.md) and [docs/design-system.md](docs/design-system.md).
 
 ## Deploy
 

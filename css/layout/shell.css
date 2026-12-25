@@ -5,9 +5,10 @@
   display: flex;
   width: var(--sidebar-width);
   flex-direction: column;
+  overflow-y: auto;
   padding: var(--space-6) var(--space-4) var(--space-4);
   border-right: 1px solid var(--border);
-  background: #191b1a;
+  background: var(--sidebar);
 }
 
 .skip-link {
@@ -46,7 +47,7 @@
 .sidebar-search {
   width: 100%;
   margin-top: var(--space-6);
-  background: #202321;
+  background: var(--control);
   text-align: left;
 }
 
@@ -62,6 +63,8 @@
 .sidebar-content {
   display: grid;
   gap: var(--space-6);
+  min-height: 0;
+  overflow-y: auto;
   margin-top: var(--space-12);
 }
 
@@ -76,7 +79,7 @@
 
 .nav-label {
   margin: 0 0 var(--space-2) var(--space-3);
-  color: #818780;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -91,19 +94,19 @@
   padding: 0 var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
-  color: #b0b4ad;
+  color: var(--nav-text);
   font-size: 13px;
   font-weight: 500;
   transition:
-    color 150ms ease,
-    background 150ms ease,
-    border-color 150ms ease;
+    color var(--duration-normal) ease,
+    background var(--duration-normal) ease,
+    border-color var(--duration-normal) ease;
 }
 
 .nav-link [data-lucide] {
   width: 19px;
   height: 19px;
-  color: #979d96;
+  color: var(--nav-icon);
   stroke-width: 1.8;
 }
 
@@ -113,17 +116,32 @@
 }
 
 .nav-link[aria-current="page"] {
-  border-color: #5a4d32;
-  background: #30291d;
-  color: var(--accent-strong);
+  border-color: var(--nav-active-border);
+  background: var(--nav-active);
+  color: var(--nav-active-text);
 }
 
 .nav-link[aria-current="page"] [data-lucide] {
-  color: var(--accent-strong);
+  color: var(--nav-active-text);
+}
+
+.sidebar-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-2) 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sidebar-foot-actions .icon-button {
+  width: 36px;
+  height: 36px;
 }
 
 .sidebar-foot {
-  margin-top: auto;
+  margin-top: var(--space-3);
   padding: var(--space-4) var(--space-2) 0;
   border-top: 1px solid var(--border);
   color: var(--muted);
@@ -142,7 +160,7 @@
 }
 
 .container-site {
-  width: min(var(--content-width), calc(100vw - var(--sidebar-width) - 80px));
+  width: min(var(--content-width), calc(100vw - var(--sidebar-width) - var(--space-16)));
   margin-left: max(
     calc(var(--sidebar-width) + var(--space-8)),
     calc(
@@ -153,7 +171,7 @@
 }
 
 .site-footer {
-  width: min(var(--content-width), calc(100vw - var(--sidebar-width) - 80px));
+  width: min(var(--content-width), calc(100vw - var(--sidebar-width) - var(--space-16)));
   margin: var(--space-16) 0 0
     max(
       calc(var(--sidebar-width) + var(--space-8)),

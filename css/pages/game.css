@@ -50,7 +50,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(ellipse at 50% 45%, #3a3a3033, transparent 56%), #191c1a;
+    radial-gradient(ellipse at 50% 45%, var(--canvas-glow), transparent 56%), var(--canvas-inset);
   text-align: center;
 }
 

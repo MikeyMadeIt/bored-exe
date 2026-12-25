@@ -58,12 +58,15 @@ export function initSearch() {
     if (backdrop.hidden) return;
     backdrop.classList.add("is-closing");
     window.clearTimeout(closeTimer);
+    const motionReduced =
+      document.documentElement.classList.contains("reduce-motion") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     closeTimer = window.setTimeout(() => {
       backdrop.hidden = true;
       backdrop.classList.remove("is-closing");
       document.body.classList.remove("overlay-open");
       returnFocus?.focus?.();
-    }, 150);
+    }, motionReduced ? 0 : 120);
   };
   const open = () => {
     window.clearTimeout(closeTimer);
