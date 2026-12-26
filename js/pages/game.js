@@ -135,12 +135,28 @@ if (game?.playable && gameModules[game.id]) {
   const init = module[initializer];
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
   let instance = init(mount);
+  let statsObserver;
+  const observeStats = () => {
+    statsObserver?.disconnect();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    statsObserver = new MutationObserver((changes) => {
+      for (const change of changes) {
+        const node = change.target.nodeType === Node.TEXT_NODE ? change.target.parentElement : change.target;
+        if (!node?.matches?.("[data-score], [data-best], [data-time], [data-round], [data-moves], [data-found], [data-snake-score], [data-snake-best]")) continue;
+        node.classList.remove("stat-changed");
+        requestAnimationFrame(() => node.isConnected && node.classList.add("stat-changed"));
+      }
+    });
+    statsObserver.observe(mount, { subtree: true, childList: true, characterData: true });
+  };
+  observeStats();
   recordRecentlyPlayed(game.id);
   if (game.id === "2048") instance.start?.();
-  window.addEventListener("pagehide", () => instance.destroy());
+  window.addEventListener("pagehide", () => { statsObserver?.disconnect(); instance.destroy(); });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
       instance = init(mount);
+      observeStats();
       if (game.id !== "snake") instance.start?.();
     }
   });

@@ -249,6 +249,61 @@ body.is-play-mode #main.container-site {
 .connect-cell.disc-o { background: #f0d070; box-shadow: inset 0 2px 5px #806b3670; }
 .connect-cell.is-winning { outline: 3px solid #fff8d7; outline-offset: -3px; }
 
+/* Play mode is a viewport layout: compact controls above, game first, hints last. */
+body.is-play-mode #main.container-site { height: 100dvh; min-height: 100dvh; overflow-y: auto; }
+.play-mode { width: 100%; height: auto; min-height: 100%; gap: 6px; padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+.play-mode-bar { flex: 0 0 auto; min-height: 40px; padding-bottom: 4px; }
+.play-mode > .new-game-main,
+.play-mode > .snake-game { flex: 1 1 auto; min-height: 0; width: 100%; max-width: none; margin: 0; }
+.new-game-main { display: flex; flex-direction: column; }
+.logic-game { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; padding: 4px 0 0; border: 0; border-radius: 0; background: transparent; }
+.logic-topline { flex: 0 0 auto; }
+.logic-scoreline, .arcade-scoreline, .match-stats, .reflex-stats { flex: 0 0 auto; justify-content: flex-start; margin: 6px 0; }
+.logic-help { flex: 0 0 auto; margin: auto auto 0; padding-top: 7px; }
+.game-status { flex: 0 0 auto; margin: 4px 0; }
+.tiles-board { width: min(100%, 74dvh, 760px, calc(100dvh - 148px)); }
+.arcade-board { width: min(100%, 1000px, calc((100dvh - 155px) * 18 / 11)); }
+.reflex-pad { flex: 1 1 auto; min-height: 120px; max-height: none; }
+.mine-board { width: min(100%, 72dvh, 720px, calc(100dvh - 145px)); margin: 6px auto; }
+.sudoku-board { width: min(100%, 72dvh, 700px, calc(100dvh - 190px)); margin: 6px auto; }
+.word-layout { width: min(100%, 850px, calc(100dvh - 165px)); }
+.sequence-board { width: min(100%, 68dvh, 620px, calc(100dvh - 165px)); flex: 1 1 auto; min-height: 0; margin: 8px auto; }
+.sequence-pad { min-height: 0; }
+.match-board { width: min(100%, 72dvh, 720px, calc(100dvh - 165px)); margin: 6px auto; }
+.type-target { margin: auto 0 8px; }
+.mole-board { width: min(100%, 76dvh, 820px, calc(100dvh - 165px)); flex: 1 1 auto; min-height: 0; margin: 8px auto; }
+.mole-hole { min-height: 0; }
+.ttt-board { width: min(100%, 72dvh, 650px, calc(100dvh - 165px)); margin: 6px auto; }
+.connect-board { width: min(100%, 80dvh, 920px, calc(100dvh - 155px)); margin: 6px auto; }
+.snake-game { display: flex; flex-direction: column; padding: 6px 0 0; border: 0; background: transparent; }
+.snake-board-wrap { width: min(100%, 82dvh, calc(100dvh - 156px), 900px); max-height: 100%; }
+.snake-key-hint { margin-top: auto; padding-top: 6px; }
+.snake-scorebar { width: 100%; margin-bottom: 6px; }
+.snake-controlbar { margin-top: 6px; }
+.play-mode strong, .play-mode b { font-variant-numeric: tabular-nums; }
+.play-mode [data-score], .play-mode [data-best], .play-mode [data-time], .play-mode [data-round], .play-mode [data-moves], .play-mode [data-found] { display: inline-block; }
+.stat-changed { animation: stat-change 180ms ease-out; }
+@keyframes stat-change { 50% { opacity: .72; transform: scale(1.06); } }
+
+@media (max-width: 700px) {
+  .play-mode { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .logic-game { padding-top: 2px; }
+  .logic-help { font-size: 10px; }
+  .arcade-scoreline, .match-stats { gap: 12px; font-size: 10px; }
+  .arcade-board { width: min(100%, calc((100dvh - 162px) * 18 / 11)); }
+  .word-layout { width: 100%; }
+}
+@media (max-height: 560px) {
+  .play-mode { gap: 3px; padding-block: 4px; }
+  .play-mode-bar { min-height: 34px; }
+  .arcade-scoreline, .match-stats, .logic-scoreline { margin: 3px 0; }
+  .logic-help { padding-top: 3px; }
+  .snake-board-wrap { width: min(58dvh, 68vw, calc(100dvh - 106px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-changed { animation: none; }
+}
+
 @media (max-width: 900px) {
   .game-layout { grid-template-columns: 1fr; }
 }
