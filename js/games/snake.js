@@ -178,7 +178,7 @@ export function initSnake(container, options = {}) {
           : "Your tail made a very convincing shortcut.";
       overlayAction.textContent = "Play again";
       finalScore.hidden = false;
-      finalScore.textContent = `Final score · ${state.score}`;
+      finalScore.textContent = `Final score · ${state.score}   Best · ${state.bestScore}`;
     }
   }
 

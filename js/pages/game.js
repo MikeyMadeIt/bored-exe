@@ -19,29 +19,33 @@ function snakePage() {
       <div class="play-mode-actions">${favoriteButton(true)}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
     </header>
     <section class="snake-game" data-snake-game aria-label="Snake game">
-      <div class="snake-scorebar">
-        <div class="snake-score"><span>Score</span><strong data-snake-score>00</strong></div>
-        <span class="snake-state" data-snake-status role="status" aria-live="polite">Ready</span>
-        <div class="snake-score snake-best"><span>Best</span><strong data-snake-best>00</strong></div>
-      </div>
-      <div class="snake-board-wrap">
-        <canvas class="snake-board" role="img" aria-label="Snake game board. Use arrow keys or WASD to steer." aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D Space" tabindex="0"></canvas>
-        <div class="snake-overlay" data-snake-overlay>
-          <div class="snake-overlay-card">
-            <h2 data-snake-overlay-title></h2>
-            <p data-snake-overlay-copy></p>
-            <p class="snake-final-score" data-snake-final-score hidden></p>
-            <button class="button button-primary" data-snake-overlay-action type="button">Start game</button>
+      <div class="snake-zone-top">
+        <div class="snake-scorebar">
+          <div class="snake-score"><span>Score</span><strong data-snake-score>00</strong></div>
+          <span class="snake-state" data-snake-status role="status" aria-live="polite">Ready</span>
+          <div class="snake-score snake-best"><span>Best</span><strong data-snake-best>00</strong></div>
+        </div>
+        <div class="snake-controlbar">
+          <div class="snake-actions">
+            <button class="button button-secondary" data-snake-pause type="button">Start</button>
+            <button class="button button-quiet" data-snake-restart type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> Restart</button>
           </div>
         </div>
       </div>
-      <div class="snake-controlbar">
-        <div class="snake-actions">
-          <button class="button button-secondary" data-snake-pause type="button">Start</button>
-          <button class="button button-quiet" data-snake-restart type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> Restart</button>
+      <div class="snake-zone-stage">
+        <div class="snake-board-wrap">
+          <canvas class="snake-board" role="img" aria-label="Snake game board. Use arrow keys or WASD to steer." aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D Space" tabindex="0"></canvas>
+          <div class="snake-overlay" data-snake-overlay>
+            <div class="snake-overlay-card">
+              <h2 data-snake-overlay-title></h2>
+              <p data-snake-overlay-copy></p>
+              <p class="snake-final-score" data-snake-final-score hidden></p>
+              <button class="button button-primary" data-snake-overlay-action type="button">Start game</button>
+            </div>
+          </div>
         </div>
       </div>
-      <p class="snake-key-hint">Swipe to steer · Arrow keys or WASD · Space to pause</p>
+      <div class="snake-zone-bottom"><p class="snake-key-hint">Swipe to steer · Arrow keys or WASD · Space to pause</p></div>
     </section>
   </div>`;
 }
@@ -70,8 +74,32 @@ function playablePage() {
       <div class="play-mode-heading"><span class="eyebrow">${game.category}</span><h1>${game.name}</h1></div>
       <div class="play-mode-actions">${favoriteButton(true)}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
     </header>
-    <section class="new-game-main" data-game-mount aria-label="${game.name} game"></section>
+    <section class="game-player" data-game-mount aria-label="${game.name} game"></section>
   </div>`;
+}
+
+function arrangeGameZones(mount) {
+  const gameRoot = mount.querySelector(":scope > .logic-game");
+  if (!gameRoot || gameRoot.querySelector(":scope > .game-zone-top")) return;
+  const top = document.createElement("div");
+  const stage = document.createElement("div");
+  const bottom = document.createElement("div");
+  top.className = "game-zone-top";
+  stage.className = "game-zone-stage";
+  bottom.className = "game-zone-bottom";
+  const nodes = [...gameRoot.children];
+  const stats = nodes.filter((node) => node.matches(".logic-scoreline, .arcade-scoreline, .match-stats, .reflex-stats"));
+  const controls = nodes.filter((node) => node.matches(".logic-topline"));
+  const statuses = nodes.filter((node) => node.matches(".game-status"));
+  const help = nodes.filter((node) => node.matches(".logic-help"));
+  for (const node of stats) top.append(node);
+  for (const node of controls) top.append(node);
+  for (const node of statuses) top.append(node);
+  for (const node of nodes) {
+    if (![...stats, ...controls, ...statuses, ...help].includes(node)) stage.append(node);
+  }
+  for (const node of help) bottom.append(node);
+  gameRoot.append(top, stage, bottom);
 }
 
 if (!game) {
@@ -135,6 +163,7 @@ if (game?.playable && gameModules[game.id]) {
   const init = module[initializer];
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
   let instance = init(mount);
+  if (game.id !== "snake") arrangeGameZones(mount);
   let statsObserver;
   let statValues = new WeakMap();
   const observeStats = () => {
@@ -161,6 +190,7 @@ if (game?.playable && gameModules[game.id]) {
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
       instance = init(mount);
+      if (game.id !== "snake") arrangeGameZones(mount);
       observeStats();
       if (game.id !== "snake") instance.start?.();
     }
