@@ -35,6 +35,7 @@ export const games = [
     instructions: "Jump between floating platforms and see how high you can climb.",
     controls: "Arrow keys or A / D",
     art: "skybound",
+    popular: true,
   },
   {
     id: "starfall",

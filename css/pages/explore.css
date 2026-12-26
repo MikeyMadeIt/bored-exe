@@ -11,7 +11,7 @@
 }
 
 .catalog-search-row .search-field { min-width: 0; flex: 1; }
-.catalog-filter-open { position: relative; }
+.catalog-filter-open { position: relative; width: var(--control-height); height: var(--control-height); }
 .catalog-filter-open > [data-lucide] { width: 18px; height: 18px; }
 .catalog-filter-open i {
   position: absolute;
@@ -33,7 +33,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: var(--space-5);
   background: var(--backdrop);
   transition: background-color 140ms ease;
 }
@@ -46,7 +46,7 @@
   width: min(100%, 420px);
   max-height: min(680px, calc(100dvh - 40px));
   overflow: visible;
-  padding: 20px;
+  padding: var(--space-5);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -64,18 +64,18 @@
   gap: 10px;
 }
 
-.filter-sheet-head { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.filter-sheet-head { padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
 .filter-sheet-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
 .filter-sheet-head .eyebrow { color: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
-.filter-sheet-head .icon-button { width: 36px; height: 36px; }
-.filter-sheet-fields { display: grid; gap: 10px; padding: 16px 0; }
+.filter-sheet-head .icon-button { width: 40px; height: 40px; }
+.filter-sheet-fields { display: grid; gap: var(--space-2); padding: var(--space-4) 0; }
 .filter-sheet-fields .dropdown { width: 100%; min-width: 0; }
 .filter-sheet-fields .dropdown-menu { width: 100%; max-height: min(40dvh, 240px); overflow-y: auto; }
 .filter-sheet-fields .dropdown-trigger { min-height: 46px; border-radius: var(--radius-sm); }
 .filter-sheet-fields .dropdown-label { min-width: 70px; color: var(--muted); font-size: 12px; }
 .filter-sheet-fields .dropdown-value { margin-left: auto; color: var(--text); font-size: 13px; }
 .filter-sheet-fields .dropdown-trigger > [data-lucide] { margin-left: 4px; }
-.filter-sheet-actions { justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); }
+.filter-sheet-actions { justify-content: space-between; padding-top: var(--space-3); border-top: 1px solid var(--border); }
 .filter-sheet-actions-end { justify-content: flex-end; }
 .filter-sheet-actions .button { min-height: 40px; font-size: 12px; }
 

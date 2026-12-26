@@ -1,4 +1,5 @@
 import { categories, games } from "../games/registry.js";
+import { filterAndSortGames } from "../games/catalog.js";
 import { renderGameCards } from "../components/game-card.js";
 import { createDropdown } from "../components/dropdowns.js";
 
@@ -54,22 +55,12 @@ const sortMenu = createDropdown(document.querySelector("#filter-sort"), {
 });
 
 function update() {
-  const query = search.value.trim().toLowerCase();
-  const matches = games
-    .filter((game) =>
-      (category === "All games" || game.category === category) &&
-      (difficultyValue === "Any difficulty" || game.difficulty === difficultyValue) &&
-      (!query || `${game.name} ${game.category} ${game.description}`.toLowerCase().includes(query)),
-    )
-    .sort((first, second) => {
-      if (sortValue === "name") return first.name.localeCompare(second.name);
-      if (sortValue === "quick") return Number.parseInt(first.time) - Number.parseInt(second.time);
-      if (sortValue === "recent") return games.indexOf(second) - games.indexOf(first);
-      return (
-        Number(Boolean(second.popular || second.featured)) -
-        Number(Boolean(first.popular || first.featured))
-      );
-    });
+  const matches = filterAndSortGames(games, {
+    query: search.value,
+    category,
+    difficulty: difficultyValue,
+    sort: sortValue,
+  });
 
   renderGameCards(grid, matches);
   document.querySelector("#result-count").textContent =

@@ -17,7 +17,7 @@ body {
 
 .page-title {
   margin: 6px 0 10px;
-  font: 650 clamp(30px, 3.2vw, 40px) / 1.12 var(--font-display);
+  font: 650 clamp(28px, 2.8vw, 36px) / 1.12 var(--font-display);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -42,7 +42,7 @@ body {
   font-size: 13px;
 }
 
-.page-intro { padding: var(--space-10) 0 var(--space-5); }
+.page-intro { padding: var(--space-8) 0 var(--space-4); }
 .page-intro p { max-width: 600px; }
 .text-link { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-size: 13px; font-weight: 620; white-space: nowrap; }
 .text-link:hover { color: var(--accent); }

@@ -22,7 +22,7 @@ A system sans-serif stack keeps all interface copy consistent; a system monospac
 ## Layout and controls
 
 - Main content caps at 1220px, with a 248px desktop sidebar and a safe-area-aware mobile header below 980px.
-- The catalog uses an auto-filling grid: four columns at normal desktop widths, two on narrow screens and tablets, and one at the smallest phone widths.
+- The catalog uses an auto-filling grid: four columns at normal desktop widths and two columns at tablet and mobile widths, including 320px.
 - Explore uses a full-width search row and a custom filter dialog. Category, difficulty, and sort changes are staged until Apply; Clear, Cancel, outside click, and Escape are supported.
 - Play mode hides site navigation and uses separate board arrangements for Snake, 2048, and Reflex. Snake and 2048 support keyboard and swipe input; Reflex uses its large touch target.
 - Controls remain at least 40px, mobile navigation targets at least 40px, and focus remains visible in both themes.
