@@ -31,7 +31,7 @@ const keys = {
 
 export function init2048(container, options = {}) {
   container.innerHTML = `<div class="logic-game game-2048" data-2048>
-    <div class="logic-topline"><p class="logic-kicker">Puzzle / Slide and combine</p><button class="button button-secondary" data-new-game type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> New game</button></div>
+    <div class="logic-topline"><p class="logic-kicker">Puzzle / Slide and combine</p><div class="arcade-actions"><button class="button button-quiet" data-pause type="button">Pause</button><button class="button button-secondary" data-new-game type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> New game</button></div></div>
     <div class="logic-scoreline"><div class="logic-score"><span>Score</span><strong data-score>0</strong></div><div class="logic-score"><span>Best</span><strong data-best>0</strong></div><p data-status role="status" aria-live="polite">Swipe or use arrow keys / WASD</p></div>
     <div class="tiles-board" role="grid" aria-label="2048 board" tabindex="0" data-board></div>
     <p class="logic-help">Swipe or press arrow keys / WASD to join matching tiles. Every move adds a tile.</p>
@@ -65,17 +65,21 @@ export function init2048(container, options = {}) {
     statusNode.textContent =
       state.status === "over"
         ? "No moves left"
+        : state.status === "paused"
+          ? "Paused"
         : state.status === "won"
           ? "2048 reached"
           : "Swipe or arrow keys / WASD";
-    resultNode.hidden = state.status !== "won" && state.status !== "over";
+    resultNode.hidden = state.status !== "won" && state.status !== "over" && state.status !== "paused";
     if (!resultNode.hidden) {
-      resultKicker.textContent = state.status === "won" ? "2048 reached" : "Round complete";
-      resultTitle.textContent = state.status === "won" ? "You made it." : "No moves left.";
-      resultCopy.textContent = `Final score · ${state.score}`;
-      resultAction.textContent = state.status === "won" ? "Keep going" : "New game";
-      resultAction.dataset.action = state.status === "won" ? "continue" : "new";
+      resultKicker.textContent = state.status === "won" ? "2048 reached" : state.status === "paused" ? "Take a breath" : "Round complete";
+      resultTitle.textContent = state.status === "won" ? "You made it." : state.status === "paused" ? "Paused." : "No moves left.";
+      resultCopy.textContent = state.status === "paused" ? `Current score · ${state.score}` : `Final score · ${state.score}`;
+      resultAction.textContent = state.status === "won" ? "Keep going" : state.status === "paused" ? "Resume" : "New game";
+      resultAction.dataset.action = state.status === "won" ? "continue" : state.status === "paused" ? "resume" : "new";
     }
+    container.querySelector("[data-pause]").textContent = state.status === "paused" ? "Resume" : "Pause";
+    container.querySelector("[data-pause]").disabled = state.status === "won" || state.status === "over";
   }
 
   function newGame() {
@@ -86,6 +90,7 @@ export function init2048(container, options = {}) {
 
   function move(direction) {
     if (destroyed) return;
+    if (state.status === "paused") return;
     if (state.won && !state.keepPlaying) return;
     const result = move2048(state, direction, options.random);
     if (!result.moved) return;
@@ -95,6 +100,13 @@ export function init2048(container, options = {}) {
 
   function onKeyDown(event) {
     if (event.target.closest?.("input, textarea, select, button, a")) return;
+    if (event.code === "Space" && !event.repeat) {
+      event.preventDefault();
+      if (state.status === "playing") state.status = "paused";
+      else if (state.status === "paused") state.status = "playing";
+      render();
+      return;
+    }
     const direction = keys[event.key];
     if (!direction) return;
     event.preventDefault();
@@ -117,12 +129,20 @@ export function init2048(container, options = {}) {
   }
   function onClick(event) {
     if (event.target.closest("[data-new-game]")) newGame();
+    if (event.target.closest("[data-pause]")) {
+      if (state.status === "won" || state.status === "over") return;
+      state.status = state.status === "paused" ? "playing" : "paused";
+      render();
+    }
     if (event.target.closest("[data-result-action]")) {
       if (resultAction.dataset.action === "continue") {
         state.keepPlaying = true;
         state.status = "playing";
         resultNode.hidden = true;
         statusNode.textContent = "Keep going";
+      } else if (resultAction.dataset.action === "resume") {
+        state.status = "playing";
+        render();
       } else newGame();
     }
   }

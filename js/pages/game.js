@@ -107,15 +107,36 @@ const gameModules = {
   snake: () => import("../games/snake.js"),
   2048: () => import("../games/2048.js"),
   reflex: () => import("../games/reflex.js"),
+  "brick-breaker": () => import("../games/arcade.js"),
+  skybound: () => import("../games/arcade.js"),
+  starfall: () => import("../games/arcade.js"),
+  pong: () => import("../games/arcade.js"),
+  "whack-a-mole": () => import("../games/arcade.js"),
+  minesweeper: () => import("../games/puzzles.js"),
+  sudoku: () => import("../games/puzzles.js"),
+  "word-hunt": () => import("../games/puzzles.js"),
+  sequence: () => import("../games/memory.js"),
+  matchup: () => import("../games/memory.js"),
+  typerush: () => import("../games/memory.js"),
+  "tic-tac-toe": () => import("../games/strategy.js"),
+  "connect-four": () => import("../games/strategy.js"),
 };
 
 if (game?.playable && gameModules[game.id]) {
   const module = await gameModules[game.id]();
-  const init = module.initSnake || module.init2048 || module.initReflex;
+  const initializer = {
+    snake: "initSnake", 2048: "init2048", reflex: "initReflex",
+    "brick-breaker": "initBrickBreaker", skybound: "initSkybound", starfall: "initStarfall",
+    pong: "initPong", "whack-a-mole": "initWhackAMole",
+    minesweeper: "initMinesweeper", sudoku: "initSudoku", "word-hunt": "initWordHunt",
+    sequence: "initSequence", matchup: "initMatchup", typerush: "initTypeRush",
+    "tic-tac-toe": "initTicTacToe", "connect-four": "initConnectFour",
+  }[game.id];
+  const init = module[initializer];
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
   let instance = init(mount);
   recordRecentlyPlayed(game.id);
-  if (game.id !== "snake") instance.start?.();
+  if (game.id === "2048") instance.start?.();
   window.addEventListener("pagehide", () => instance.destroy());
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {

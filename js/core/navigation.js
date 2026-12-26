@@ -3,6 +3,7 @@ const categories = [
   ["Arcade", "gamepad-2"],
   ["Puzzle", "blocks"],
   ["Brain & Reflex", "brain"],
+  ["Strategy", "target"],
 ];
 
 const item = (label, href, icon, active = currentPage === href) =>

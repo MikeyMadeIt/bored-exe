@@ -29,7 +29,7 @@ document.querySelector("#clear-data").addEventListener("click", async () => {
   const confirmed = await confirmAction({
     title: "Clear local data?",
     message:
-      "This removes your saved favorites, recent games, and display preferences from this browser. This action can’t be undone.",
+      "This removes your favorites, recent games, game records, and display preferences from this browser. This action can’t be undone.",
     confirmLabel: "Clear data",
     danger: true,
   });
@@ -39,5 +39,5 @@ document.querySelector("#clear-data").addEventListener("click", async () => {
   for (const [id] of controls) document.querySelector(`#${id}`).checked = false;
   document.documentElement.dataset.compactCards = "false";
   document.documentElement.classList.remove("reduce-motion");
-  notify("Local favorites, recent games, and preferences cleared");
+  notify("Local favorites, recent games, records, and preferences cleared");
 });

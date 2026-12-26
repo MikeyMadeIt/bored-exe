@@ -24,6 +24,7 @@ export const games = [
     controls: "Arrow keys or mouse",
     art: "brick-breaker",
     popular: true,
+    playable: true,
   },
   {
     id: "skybound",
@@ -36,6 +37,7 @@ export const games = [
     controls: "Arrow keys or A / D",
     art: "skybound",
     popular: true,
+    playable: true,
   },
   {
     id: "starfall",
@@ -47,6 +49,7 @@ export const games = [
     instructions: "Move across the screen and catch falling stars while avoiding hazards.",
     controls: "Arrow keys",
     art: "starfall",
+    playable: true,
   },
   {
     id: "2048",
@@ -71,6 +74,7 @@ export const games = [
     instructions: "Reveal safe squares and use number clues to flag every mine.",
     controls: "Mouse or touch",
     art: "minesweeper",
+    playable: true,
   },
   {
     id: "sudoku",
@@ -82,6 +86,7 @@ export const games = [
     instructions: "Fill each row, column, and 3×3 box with the digits 1 through 9.",
     controls: "Mouse or touch",
     art: "sudoku",
+    playable: true,
   },
   {
     id: "word-hunt",
@@ -93,6 +98,7 @@ export const games = [
     instructions: "Spot and select as many hidden words as you can before time runs out.",
     controls: "Mouse or touch",
     art: "word-hunt",
+    playable: true,
   },
   {
     id: "reflex",
@@ -117,6 +123,7 @@ export const games = [
     instructions: "Remember the shown sequence and replay it in the same order.",
     controls: "Mouse or touch",
     art: "sequence",
+    playable: true,
   },
   {
     id: "matchup",
@@ -128,6 +135,7 @@ export const games = [
     instructions: "Find all matching pairs by turning over two cards at a time.",
     controls: "Mouse or touch",
     art: "matchup",
+    playable: true,
   },
   {
     id: "typerush",
@@ -139,9 +147,62 @@ export const games = [
     instructions: "Type the displayed words accurately before they disappear.",
     controls: "Keyboard",
     art: "typerush",
+    playable: true,
+  },
+  {
+    id: "pong",
+    name: "Pong",
+    category: "Arcade",
+    difficulty: "Easy",
+    time: "2–5 min",
+    description: "A clean little rally against a computer that learns to keep up.",
+    instructions: "Move your paddle to return the ball. First to seven points wins.",
+    controls: "W / S or ↑ / ↓ · drag or move on touch",
+    art: "pong",
+    playable: true,
+    popular: true,
+  },
+  {
+    id: "tic-tac-toe",
+    name: "Tic-Tac-Toe",
+    category: "Strategy",
+    difficulty: "Easy",
+    time: "1–3 min",
+    description: "A tiny strategy classic, against a friend or a perfect computer.",
+    instructions: "Take turns marking three squares in a row, column, or diagonal.",
+    controls: "Mouse or touch · choose a mode and difficulty",
+    art: "tic-tac-toe",
+    playable: true,
+    popular: true,
+  },
+  {
+    id: "connect-four",
+    name: "Connect Four",
+    category: "Strategy",
+    difficulty: "Medium",
+    time: "3–8 min",
+    description: "Drop a disc, block a line, and make four before your rival.",
+    instructions: "Drop discs into columns. Connect four horizontally, vertically, or diagonally.",
+    controls: "Mouse or touch · choose a mode and difficulty",
+    art: "connect-four",
+    playable: true,
+    popular: true,
+  },
+  {
+    id: "whack-a-mole",
+    name: "Whack-a-Mole",
+    category: "Arcade",
+    difficulty: "Easy",
+    time: "1 min",
+    description: "Catch the quick ones before they duck back underground.",
+    instructions: "Tap moles for points. Gold moles are worth more; avoid the crab.",
+    controls: "Mouse or touch · Space to pause",
+    art: "whack-a-mole",
+    playable: true,
+    popular: true,
   },
 ];
 
-export const categories = ["All games", "Arcade", "Puzzle", "Brain & Reflex"];
+export const categories = ["All games", "Arcade", "Puzzle", "Brain & Reflex", "Strategy"];
 export const difficulties = ["Any difficulty", "Easy", "Medium"];
 export const getGame = (id) => games.find((game) => game.id === id);

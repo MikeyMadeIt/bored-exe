@@ -8,8 +8,8 @@ Bored.exe is a static, conventional multi-page site. Each HTML page is a documen
 - `js/core/navigation.js` builds the shared desktop sidebar, mobile header, footer, and mobile drawer behavior.
 - `js/core/theme-boot.js` applies the saved or system theme synchronously before styles are loaded; `js/core/theme.js` synchronizes accessible theme controls and the button-origin View Transition.
 - `js/components/` contains the shared game card, custom confirmation dialog, search overlay, and toast notification.
-- `js/games/registry.js` is the source of truth for the 12 game listings.
-- `js/games/` holds the catalog registry and separate game engines/presenters. Snake keeps deterministic grid movement and collision logic in `snake-engine.js`; `2048-engine.js` owns 4×4 merging and game-state checks; `2048.js` and `reflex.js` render their games and own input/lifecycle behavior.
+- `js/games/registry.js` is the source of truth for the 16 game listings.
+- `js/games/` holds the catalog registry and modular game presenters/engines. Snake and 2048 retain dedicated engines; `engines.js` contains tested Tic-Tac-Toe, Connect Four, and Minesweeper rules; `arcade.js`, `puzzles.js`, `memory.js`, and `strategy.js` own their game-specific input and lifecycle behavior.
 - `js/pages/` contains only page-specific rendering and behavior.
 - `js/services/storage.js` owns localStorage reads and writes for favorites, display settings, the selected theme, Snake/2048 best scores, and Reflex records.
 - `assets/branding/` contains the browser favicon; the shared header/sidebar brand is the text `bored.exe`. `assets/games/` contains distinct local game covers.
@@ -18,7 +18,7 @@ The mobile drawer and search/confirmation overlays are created by shared modules
 
 ## Persistence and current scope
 
-Favorites, display preferences, an optional theme choice, Snake/2048 best scores, and Reflex reaction records are stored in one `bored-exe` localStorage record. If no theme has been chosen, each page follows the operating-system color preference. Clearing local data removes the saved theme and records as well. No account or remote data exists. Snake, 2048, and Reflex are playable; nine registry entries remain explicit previews. Recent-session history is not tracked.
+Favorites, recent-play history, display preferences, an optional theme choice, and game records are stored in one `bored-exe` localStorage record. If no theme has been chosen, each page follows the operating-system color preference. Clearing local data removes the saved theme and records as well. No account or remote data exists. All 16 registry entries route to playable game modules.
 
 ## External assets
 

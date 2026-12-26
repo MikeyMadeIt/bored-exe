@@ -87,6 +87,20 @@ export function saveReflexResult(milliseconds) {
   return getReflexRecords();
 }
 
+export function getGameBestScore(id) {
+  const value = read().gameRecords?.[id];
+  return Math.max(0, Number(value) || 0);
+}
+
+export function saveGameBestScore(id, score) {
+  if (typeof id !== "string" || !id) return 0;
+  const data = read();
+  data.gameRecords = { ...(data.gameRecords || {}) };
+  data.gameRecords[id] = Math.max(0, Number(data.gameRecords[id]) || 0, Number(score) || 0);
+  write(data);
+  return data.gameRecords[id];
+}
+
 export const getFavorites = () => {
   const favorites = read().favorites;
   return Array.isArray(favorites)
