@@ -69,6 +69,7 @@ export function move2048(state, direction, random = Math.random) {
     state.won = true;
     state.status = "won";
   } else if (!canMove(state.board)) state.status = "over";
+  else state.status = "playing";
   return { moved: true, gained, won: state.status === "won", over: state.status === "over" };
 }
 

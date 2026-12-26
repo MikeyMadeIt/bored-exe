@@ -136,13 +136,18 @@ if (game?.playable && gameModules[game.id]) {
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
   let instance = init(mount);
   let statsObserver;
+  let statValues = new WeakMap();
   const observeStats = () => {
     statsObserver?.disconnect();
+    statValues = new WeakMap();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const statSelector = "[data-score], [data-best], [data-time], [data-round], [data-moves], [data-found], [data-attempts], [data-pairs], [data-level], [data-lives], [data-wpm], [data-accuracy], [data-errors], [data-mines], [data-snake-score], [data-snake-best]";
+    mount.querySelectorAll(statSelector).forEach((node) => statValues.set(node, node.textContent));
     statsObserver = new MutationObserver((changes) => {
       for (const change of changes) {
         const node = change.target.nodeType === Node.TEXT_NODE ? change.target.parentElement : change.target;
-        if (!node?.matches?.("[data-score], [data-best], [data-time], [data-round], [data-moves], [data-found], [data-snake-score], [data-snake-best]")) continue;
+        if (!node?.matches?.(statSelector) || !node.isConnected || statValues.get(node) === node.textContent) continue;
+        statValues.set(node, node.textContent);
         node.classList.remove("stat-changed");
         requestAnimationFrame(() => node.isConnected && node.classList.add("stat-changed"));
       }

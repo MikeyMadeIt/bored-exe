@@ -30,7 +30,7 @@ const keys = {
 };
 
 export function init2048(container, options = {}) {
-  container.innerHTML = `<div class="logic-game game-2048" data-2048>
+  container.innerHTML = `<div class="logic-game game-2048" data-2048 data-game="2048">
     <div class="logic-topline"><p class="logic-kicker">Puzzle / Slide and combine</p><div class="arcade-actions"><button class="button button-quiet" data-pause type="button">Pause</button><button class="button button-secondary" data-new-game type="button"><span data-lucide="rotate-ccw" aria-hidden="true"></span> New game</button></div></div>
     <div class="logic-scoreline"><div class="logic-score"><span>Score</span><strong data-score>0</strong></div><div class="logic-score"><span>Best</span><strong data-best>0</strong></div><p data-status role="status" aria-live="polite">Swipe or use arrow keys / WASD</p></div>
     <div class="tiles-board" role="grid" aria-label="2048 board" tabindex="0" data-board></div>
@@ -92,6 +92,7 @@ export function init2048(container, options = {}) {
     if (destroyed) return;
     if (state.status === "paused") return;
     if (state.won && !state.keepPlaying) return;
+    if (state.won && state.keepPlaying) state.status = "playing";
     const result = move2048(state, direction, options.random);
     if (!result.moved) return;
     state.best = save2048BestScore(state.best);
@@ -127,6 +128,12 @@ export function init2048(container, options = {}) {
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
   }
+  function onVisibility() {
+    if (document.hidden && state.status === "playing") {
+      state.status = "paused";
+      render();
+    }
+  }
   function onClick(event) {
     if (event.target.closest("[data-new-game]")) newGame();
     if (event.target.closest("[data-pause]")) {
@@ -152,6 +159,7 @@ export function init2048(container, options = {}) {
   boardNode.addEventListener("pointerdown", onPointerDown);
   boardNode.addEventListener("pointerup", onPointerUp);
   boardNode.addEventListener("pointercancel", onPointerCancel);
+  document.addEventListener("visibilitychange", onVisibility);
   render();
   window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
 
@@ -175,6 +183,7 @@ export function init2048(container, options = {}) {
       boardNode.removeEventListener("pointerdown", onPointerDown);
       boardNode.removeEventListener("pointerup", onPointerUp);
       boardNode.removeEventListener("pointercancel", onPointerCancel);
+      document.removeEventListener("visibilitychange", onVisibility);
     },
   };
 }

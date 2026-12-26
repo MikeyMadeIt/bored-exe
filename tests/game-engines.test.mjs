@@ -17,6 +17,7 @@ import {
   TIC_TAC_TOE_LINES,
 } from "../js/games/engines.js";
 import { createPongState, stepPongState } from "../js/games/arcade.js";
+import { countSudokuSolutions, createWordHuntRound, generateMatchupDeck, generateSudokuPuzzle, WORD_BANK } from "../js/games/content.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -101,4 +102,37 @@ test("Pong paddle contact reverses ball direction instead of missing the paddle"
   stepPongState(state, 0.04, new Set(), { setScore() {}, end() { ended = true; } });
   assert.ok(state.vx > 0);
   assert.equal(ended, false);
+});
+
+test("Word Hunt creates a valid five-letter grid and avoids recently used words", () => {
+  const first = createWordHuntRound({ recent: WORD_BANK.slice(0, 12) });
+  assert.equal(first.words.length, 5);
+  assert.ok(first.words.every((word) => word.length === 5 && !WORD_BANK.slice(0, 12).includes(word)));
+  for (const [wordIndex, path] of first.placements.entries()) {
+    assert.equal(path.map((cell) => first.cells[cell]).join(""), first.words[wordIndex]);
+  }
+  assert.equal(first.cells.length, 81);
+});
+
+test("generated Sudoku rounds have valid solutions and difficulty-sized clue sets", () => {
+  const random = () => Math.random();
+  for (const difficulty of ["easy", "medium", "hard"]) {
+    const { puzzle, solution, blanks } = generateSudokuPuzzle({ difficulty, random });
+    assert.equal(solution.length, 81);
+    for (let row = 0; row < 9; row += 1) assert.deepEqual(new Set(solution.slice(row * 9, row * 9 + 9)), new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    for (let column = 0; column < 9; column += 1) assert.deepEqual(new Set(solution.filter((_, index) => index % 9 === column)), new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    assert.ok(puzzle.every((number, index) => !number || number === solution[index]));
+    assert.ok(blanks >= ({ easy: 34, medium: 44, hard: 50 })[difficulty]);
+    assert.equal(countSudokuSolutions(puzzle), 1);
+  }
+});
+
+test("Matchup decks contain eight pairs and avoid the previous arrangement", () => {
+  const icons = Array.from({ length: 16 }, (_, index) => `icon-${index}`);
+  const first = generateMatchupDeck({ icons });
+  const second = generateMatchupDeck({ icons, previous: first.join("|") });
+  assert.equal(first.length, 16);
+  assert.equal(new Set(first).size, 8);
+  assert.ok([...new Set(first)].every((icon) => first.filter((value) => value === icon).length === 2));
+  assert.notEqual(second.join("|"), first.join("|"));
 });

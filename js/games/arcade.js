@@ -5,7 +5,7 @@ const HEIGHT = 440;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 function createCanvasGame(root, id, title, instructions, makeState, step, draw, input = {}) {
-  root.innerHTML = `<div class="logic-game arcade-game"><div class="logic-topline"><p class="logic-kicker">${title}</p><div class="arcade-actions"><button class="button button-secondary" data-start type="button">Start</button><button class="button button-quiet" data-reset type="button">Restart</button></div></div>
+  root.innerHTML = `<div class="logic-game arcade-game" data-game="${id}"><div class="logic-topline"><p class="logic-kicker">${title}</p><div class="arcade-actions"><button class="button button-secondary" data-start type="button">Start</button><button class="button button-quiet" data-reset type="button">Restart</button></div></div>
     <div class="arcade-scoreline"><span>Score <b data-score>0</b></span><span>Best <b data-best>0</b></span><span data-status role="status" aria-live="polite">Ready</span></div>
     <div class="arcade-board"><canvas width="720" height="440" tabindex="0" aria-label="${title} game board"></canvas><div class="arcade-overlay"><div><strong data-overlay-title>${title}</strong><p data-overlay-copy>${instructions}</p><button class="button button-primary" data-overlay-action type="button">Start game</button></div></div></div>
     <p class="logic-help">${instructions}</p></div>`;
@@ -99,7 +99,7 @@ function createCanvasGame(root, id, title, instructions, makeState, step, draw, 
   return { start, pause, restart: reset, getResult: () => ({ ...state }), destroy() { destroyed = true; stopLoop(); root.removeEventListener("click", onClick); document.removeEventListener("keydown", onKeyDown); document.removeEventListener("keyup", onKeyUp); document.removeEventListener("visibilitychange", onVisibility); canvas.removeEventListener("pointermove", onPointerMove); window.removeEventListener("resize", onResize); document.removeEventListener("theme:change", render); } };
 }
 
-export function createPongState() { return { status: "ready", score: 0, player: 186, cpu: 186, x: 360, y: 220, vx: 290, vy: 180, left: 0, right: 0, speed: 1 }; }
+export function createPongState(random = Math.random) { const vertical = (random() - .5) * 320; return { status: "ready", score: 0, player: 186, cpu: 186, x: 360, y: 220, vx: (random() < .5 ? -1 : 1) * 290, vy: Math.abs(vertical) < 80 ? (vertical < 0 ? -80 : 80) : vertical, left: 0, right: 0, speed: 1 }; }
 function drawPong(ctx, s) {
   ctx.fillStyle = "#101612"; ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.strokeStyle = "#3a493b"; ctx.setLineDash([8, 12]); ctx.beginPath(); ctx.moveTo(360, 0); ctx.lineTo(360, HEIGHT); ctx.stroke(); ctx.setLineDash([]);
@@ -128,10 +128,21 @@ export function stepPongState(s, dt, keys, api) {
     api.setScore(s.left);
   }
 }
-export function initPong(root) { return createCanvasGame(root, "pong", "Pong", "First to seven. Move with W / S or ↑ / ↓, or guide the paddle on touch.", createPongState, stepPongState, drawPong, { keys: ["ArrowUp", "ArrowDown", "w", "s"], pointer: true }); }
+export function initPong(root, options = {}) { return createCanvasGame(root, "pong", "Pong", "First to seven. Move with W / S or ↑ / ↓, or guide the paddle on touch.", () => createPongState(options.random || Math.random), stepPongState, drawPong, { keys: ["ArrowUp", "ArrowDown", "w", "s"], pointer: true }); }
 
+function makeBricks(level = 1) {
+  const layouts = [
+    ["111111111", "111111111", "111111111", "111111111", "111111111"],
+    ["101010101", "010101010", "101010101", "010101010", "101010101"],
+    ["000010000", "000111000", "001111100", "011111110", "111111111"],
+    ["111111111", "100000001", "110000011", "111000111", "111111111"],
+  ];
+  const layout = layouts[Math.floor(Math.random() * layouts.length)];
+  const palette = ["#c8ed73", "#8fc8ee", "#ffa16e", "#d7b78d", "#93c79b"];
+  return Array.from({ length: 5 }, (_, row) => Array.from({ length: 9 }, (_, column) => ({ x: 45 + column * 70, y: 44 + row * 28, live: layout[row][column] === "1", color: palette[(row + level + Math.floor(Math.random() * 3)) % palette.length] })));
+}
 function brickState() {
-  const bricks = Array.from({ length: 5 }, (_, row) => Array.from({ length: 9 }, (_, column) => ({ x: 45 + column * 70, y: 44 + row * 28, live: true, color: ["#c8ed73", "#8fc8ee", "#ffa16e", "#d7b78d", "#93c79b"][row] })));
+  const bricks = makeBricks();
   return { status: "ready", score: 0, level: 1, lives: 3, paddle: 310, x: 360, y: 350, vx: 180, vy: -220, bricks };
 }
 function drawBricks(ctx, s) {
@@ -160,14 +171,14 @@ function stepBricks(s, dt, keys, api) {
   }
   if (s.bricks.every((row) => row.every((brick) => !brick.live))) {
     s.level += 1;
-    s.bricks = Array.from({ length: 5 }, (_, row) => Array.from({ length: 9 }, (_, column) => ({ x: 45 + column * 70, y: 44 + row * 28, live: true, color: ["#c8ed73", "#8fc8ee", "#ffa16e", "#d7b78d", "#93c79b"][(row + s.level) % 5] })));
+    s.bricks = makeBricks(s.level);
     s.vx *= 1.12; s.vy *= 1.12;
   }
 }
 export function initBrickBreaker(root) { return createCanvasGame(root, "brick-breaker", "Brick Breaker", "Clear every brick. Move with ← / →, A / D, or drag the paddle.", brickState, stepBricks, drawBricks, { keys: ["ArrowLeft", "ArrowRight", "a", "d"], pointer: true }); }
 
-function skyState() {
-  const platforms = [{ x: 260, y: 385, w: 120 }, { x: 110, y: 300, w: 100 }, { x: 430, y: 220, w: 100 }, { x: 250, y: 140, w: 100 }, { x: 85, y: 60, w: 100 }];
+function skyState(random = Math.random) {
+  const platforms = [{ x: 260, y: 385, w: 120 }, { x: 100 + random() * 120, y: 300, w: 100 }, { x: 330 + random() * 100, y: 220, w: 100 }, { x: 180 + random() * 120, y: 140, w: 100 }, { x: 55 + random() * 115, y: 60, w: 100 }];
   return { status: "ready", score: 0, x: 345, y: 350, vy: -270, camera: 0, platforms, nextY: -20 };
 }
 function drawSky(ctx, s) {
@@ -189,7 +200,7 @@ function stepSky(s, dt, keys, api) {
   s.platforms = s.platforms.filter((p) => p.y - s.camera < HEIGHT + 100);
   if (s.y - s.camera > HEIGHT + 40) api.end("The platforms got away.", `Height reached · ${s.score}`);
 }
-export function initSkybound(root) { return createCanvasGame(root, "skybound", "Skybound", "Keep bouncing upward. Steer with ← / →, A / D, or touch the screen.", skyState, stepSky, drawSky, { keys: ["ArrowLeft", "ArrowRight", "a", "d"], pointer: true }); }
+export function initSkybound(root, options = {}) { return createCanvasGame(root, "skybound", "Skybound", "Keep bouncing upward. Steer with ← / →, A / D, or touch the screen.", () => skyState(options.random || Math.random), stepSky, drawSky, { keys: ["ArrowLeft", "ArrowRight", "a", "d"], pointer: true }); }
 
 function starState() { return { status: "ready", score: 0, lives: 3, x: 330, objects: [], spawn: 0, elapsed: 0 }; }
 function drawStars(ctx, s) {
@@ -219,23 +230,24 @@ function stepStars(s, dt, keys, api) {
 }
 export function initStarfall(root) { return createCanvasGame(root, "starfall", "Starfall", "Catch stars, grab gold for five points, and dodge coral bombs. Move with ← / → or touch.", starState, stepStars, drawStars, { keys: ["ArrowLeft", "ArrowRight", "a", "d"], pointer: true }); }
 
-export function initWhackAMole(root) {
+export function initWhackAMole(root, options = {}) {
   root.innerHTML = `<div class="logic-game mole-game"><div class="logic-topline"><p class="logic-kicker">Thirty-second garden dash</p><div class="arcade-actions"><button class="button button-secondary" data-start type="button">Start</button><button class="button button-quiet" data-reset type="button">Restart</button></div></div>
     <div class="arcade-scoreline"><span>Score <b data-score>0</b></span><span>Best <b data-best>0</b></span><span>Time <b data-time>30</b></span></div><p class="game-status" data-status role="status" aria-live="polite">Tap start when you’re ready.</p><div class="mole-board" role="group" aria-label="Nine mole holes"></div><p class="logic-help">Moles +1 · gold moles +3 · crab −2. Space pauses the round.</p></div>`;
   const board = root.querySelector(".mole-board");
   board.innerHTML = Array.from({ length: 9 }, (_, i) => `<button class="mole-hole" type="button" data-hole="${i}" aria-label="Empty hole"><span></span></button>`).join("");
   const scoreNode = root.querySelector("[data-score]"); const timeNode = root.querySelector("[data-time]"); const status = root.querySelector("[data-status]");
-  let score = 0; let time = 30; let active = false; let paused = false; let current = -1; let kind = "mole"; let tick = 0; let spawnTimer = 0; let destroyed = false;
+  let score = 0; let time = 30; let active = false; let paused = false; let current = -1; let lastHole = -1; let kind = "mole"; let tick = 0; let spawnTimer = 0; let destroyed = false; const random = options.random || Math.random;
   let best = getGameBestScore("whack-a-mole"); root.querySelector("[data-best]").textContent = best;
   function clearTimers() { clearInterval(tick); clearTimeout(spawnTimer); tick = 0; spawnTimer = 0; }
   function show() { board.querySelectorAll(".mole-hole").forEach((hole, i) => { hole.classList.toggle("has-mole", i === current); hole.classList.toggle("is-gold", i === current && kind === "gold"); hole.classList.toggle("is-crab", i === current && kind === "crab"); hole.setAttribute("aria-label", i === current ? `${kind} in hole ${i + 1}` : `Empty hole ${i + 1}`); }); }
   function finish() { active = false; paused = false; clearTimers(); current = -1; show(); best = saveGameBestScore("whack-a-mole", Math.max(score, best)); root.querySelector("[data-best]").textContent = best; status.textContent = `Time. Final score · ${score}`; }
-  function spawn() { if (!active || paused || destroyed) return; current = Math.floor(Math.random() * 9); kind = Math.random() < .14 ? "crab" : Math.random() < .2 ? "gold" : "mole"; show(); spawnTimer = window.setTimeout(() => { current = -1; show(); spawnTimer = window.setTimeout(spawn, Math.max(180, 680 - score * 8)); }, Math.max(450, 940 - score * 9)); }
+  function spawn() { if (!active || paused || destroyed) return; const choices = Array.from({ length: 9 }, (_, index) => index).filter((index) => index !== lastHole); current = choices[Math.floor(random() * choices.length)]; lastHole = current; kind = random() < .14 ? "crab" : random() < .2 ? "gold" : "mole"; show(); spawnTimer = window.setTimeout(() => { current = -1; show(); spawnTimer = window.setTimeout(spawn, Math.max(180, 680 - score * 8)); }, Math.max(450, 940 - score * 9)); }
   function start() { if (active) { paused = !paused; status.textContent = paused ? "Paused. Take your time." : "Go go go!"; if (paused) { clearTimers(); } else { tick = window.setInterval(second, 1000); spawn(); } return; } score = 0; time = 30; active = true; paused = false; scoreNode.textContent = "0"; timeNode.textContent = "30"; status.textContent = "Go go go!"; tick = window.setInterval(second, 1000); spawn(); }
   function second() { if (!active || paused) return; time -= 1; timeNode.textContent = time; if (time <= 0) finish(); }
   function reset() { clearTimers(); active = false; paused = false; score = 0; time = 30; current = -1; scoreNode.textContent = "0"; timeNode.textContent = "30"; status.textContent = "Tap start when you’re ready."; show(); }
   function click(event) { if (event.target.closest("[data-reset]")) return reset(); if (event.target.closest("[data-start]")) return start(); const hole = event.target.closest("[data-hole]"); if (!hole || !active || paused || Number(hole.dataset.hole) !== current) return; score = Math.max(0, score + (kind === "crab" ? -2 : kind === "gold" ? 3 : 1)); scoreNode.textContent = score; current = -1; show(); clearTimeout(spawnTimer); spawnTimer = window.setTimeout(spawn, Math.max(150, 360 - score * 4)); }
   function key(event) { if (event.code === "Space" && !event.repeat && !event.target.closest?.("button, input, select, a")) { event.preventDefault(); start(); } }
-  root.addEventListener("click", click); document.addEventListener("keydown", key); reset();
-  return { start, pause() { if (active && !paused) start(); }, restart: reset, getResult: () => ({ score, time, active, paused }), destroy() { destroyed = true; clearTimers(); root.removeEventListener("click", click); document.removeEventListener("keydown", key); } };
+  function onVisibility() { if (document.hidden && active && !paused) start(); }
+  root.addEventListener("click", click); document.addEventListener("keydown", key); document.addEventListener("visibilitychange", onVisibility); reset();
+  return { start, pause() { if (active && !paused) start(); }, restart: reset, getResult: () => ({ score, time, active, paused }), destroy() { destroyed = true; clearTimers(); root.removeEventListener("click", click); document.removeEventListener("keydown", key); document.removeEventListener("visibilitychange", onVisibility); } };
 }
