@@ -20,9 +20,10 @@
 .sidebar-foot { margin-top: 12px; padding: 15px 8px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
 .sidebar-foot strong { display: block; margin-bottom: 4px; color: var(--text); font: 650 12px var(--font-display); }
 .mobile-header { display: none; }
-.container-site { width: min(var(--content-width), calc(100vw - var(--sidebar-width) - 64px)); margin-left: max(calc(var(--sidebar-width) + 32px), calc(var(--sidebar-width) + (100vw - var(--sidebar-width) - var(--content-width)) / 2)); }
-.site-footer { width: min(var(--content-width), calc(100vw - var(--sidebar-width) - 64px)); margin: 56px 0 0 max(calc(var(--sidebar-width) + 32px), calc(var(--sidebar-width) + (100vw - var(--sidebar-width) - var(--content-width)) / 2)); padding: 18px 0 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+.container-site, .site-footer { width: min(var(--content-width), calc(100vw - var(--sidebar-width) - 64px)); margin-right: auto; margin-left: max(calc(var(--sidebar-width) + 32px), calc(var(--sidebar-width) + (100vw - var(--sidebar-width) - var(--content-width)) / 2)); }
+.container-site { padding-top: var(--space-5); }
+.site-footer { margin-top: var(--section-gap); padding: 16px 0 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .footer-row .brand { color: var(--text); font-size: 14px; }
-.footer-links { display: flex; gap: 16px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; white-space: nowrap; }
 .footer-links a:hover { color: var(--accent); }

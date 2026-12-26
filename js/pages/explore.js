@@ -20,6 +20,25 @@ let draftDifficulty = difficultyValue;
 let draftSort = sortValue;
 let returnFocus = null;
 let closeTimer = null;
+const mobileSheet = () => window.matchMedia("(max-width: 700px)").matches;
+
+function placeFilters() {
+  if (filterBackdrop.hidden || mobileSheet()) return;
+  const anchor = filterOpen.getBoundingClientRect();
+  const gap = 8;
+  const edge = 12;
+  const width = Math.min(420, window.innerWidth - edge * 2);
+  filterSheet.style.width = `${width}px`;
+  const height = filterSheet.getBoundingClientRect().height;
+  const below = window.innerHeight - anchor.bottom - edge;
+  const above = anchor.top - edge;
+  const top = below >= Math.min(height, 360) || below >= above
+    ? Math.min(anchor.bottom + gap, window.innerHeight - height - edge)
+    : Math.max(edge, anchor.top - height - gap);
+  const left = Math.max(edge, Math.min(anchor.right - width, window.innerWidth - width - edge));
+  filterSheet.style.left = `${left}px`;
+  filterSheet.style.top = `${top}px`;
+}
 
 const categoryMenu = createDropdown(document.querySelector("#filter-category"), {
   label: "Category",
@@ -100,7 +119,10 @@ function closeFilters() {
     filterSheet.classList.remove("is-closing");
     filterBackdrop.classList.remove("is-closing");
     closeTimer = null;
-    returnFocus?.focus?.();
+    filterSheet.style.removeProperty("left");
+    filterSheet.style.removeProperty("top");
+    filterSheet.style.removeProperty("width");
+    returnFocus?.focus?.({ preventScroll: true });
   }, document.documentElement.classList.contains("reduce-motion") ? 0 : 140);
 }
 
@@ -113,9 +135,10 @@ function openFilters() {
   setDraftToApplied();
   filterBackdrop.hidden = false;
   filterSheet.hidden = false;
-  document.body.classList.add("overlay-open");
+  document.body.classList.toggle("overlay-open", mobileSheet());
   filterOpen.setAttribute("aria-expanded", "true");
-  document.querySelector("#filter-category .dropdown-trigger").focus();
+  placeFilters();
+  document.querySelector("#filter-category .dropdown-trigger").focus({ preventScroll: true });
 }
 
 filterOpen.addEventListener("click", openFilters);
@@ -142,6 +165,24 @@ filterBackdrop.addEventListener("click", (event) => {
   sortValue = draftSort;
   update();
   closeFilters();
+});
+
+document.addEventListener("pointerdown", (event) => {
+  if (filterBackdrop.hidden || mobileSheet()) return;
+  if (filterSheet.contains(event.target) || filterOpen.contains(event.target)) return;
+  closeFilters();
+});
+window.addEventListener("resize", placeFilters, { passive: true });
+window.addEventListener("scroll", placeFilters, { passive: true, capture: true });
+window.matchMedia("(max-width: 700px)").addEventListener?.("change", () => {
+  if (filterBackdrop.hidden) return;
+  const useSheet = mobileSheet();
+  document.body.classList.toggle("overlay-open", useSheet);
+  if (useSheet) {
+    filterSheet.style.removeProperty("left");
+    filterSheet.style.removeProperty("top");
+    filterSheet.style.removeProperty("width");
+  } else placeFilters();
 });
 
 document.addEventListener("keydown", (event) => {

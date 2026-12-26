@@ -109,6 +109,7 @@
   background: var(--menu-surface);
   box-shadow: var(--shadow-pop);
 }
+.dropdown-menu.is-viewport-menu { position: fixed; z-index: 80; width: auto; max-height: calc(100dvh - 24px); overflow-y: auto; }
 
 .dropdown-option {
   display: flex;

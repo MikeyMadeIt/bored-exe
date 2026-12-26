@@ -7,6 +7,35 @@ export function createDropdown(root, { label, options, value, onChange }) {
   const menu = root.querySelector(".dropdown-menu");
   const valueNode = root.querySelector(".dropdown-value");
 
+  function placeMenu() {
+    if (menu.hidden || !menu.classList.contains("is-viewport-menu")) return;
+    const triggerRect = trigger.getBoundingClientRect();
+    const edge = 12;
+    const width = Math.min(Math.max(triggerRect.width, 190), window.innerWidth - edge * 2);
+    menu.style.width = `${width}px`;
+    menu.style.maxHeight = `${Math.max(96, window.innerHeight - edge * 2)}px`;
+    const height = menu.getBoundingClientRect().height;
+    const below = window.innerHeight - triggerRect.bottom - edge;
+    const above = triggerRect.top - edge;
+    const top = below >= Math.min(height, 160) || below >= above
+      ? Math.min(triggerRect.bottom + 4, window.innerHeight - height - edge)
+      : Math.max(edge, triggerRect.top - height - 4);
+    const left = Math.max(edge, Math.min(triggerRect.left, window.innerWidth - width - edge));
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
+  }
+
+  function close(returnFocus = false) {
+    menu.hidden = true;
+    menu.classList.remove("is-viewport-menu");
+    menu.style.removeProperty("width");
+    menu.style.removeProperty("max-height");
+    menu.style.removeProperty("left");
+    menu.style.removeProperty("top");
+    trigger.setAttribute("aria-expanded", "false");
+    if (returnFocus) trigger.focus({ preventScroll: true });
+  }
+
   function render() {
     root.querySelector(".dropdown-label").textContent = label;
     valueNode.textContent =
@@ -20,18 +49,15 @@ export function createDropdown(root, { label, options, value, onChange }) {
     window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
   }
 
-  function close(returnFocus = false) {
-    menu.hidden = true;
-    trigger.setAttribute("aria-expanded", "false");
-    if (returnFocus) trigger.focus();
-  }
-
   trigger.addEventListener("click", () => {
     const opening = menu.hidden;
     menu.hidden = !opening;
     trigger.setAttribute("aria-expanded", String(opening));
-    if (opening)
-      menu.querySelector(`[data-value="${CSS.escape(selected)}"]`)?.focus();
+    if (opening) {
+      menu.classList.add("is-viewport-menu");
+      placeMenu();
+      menu.querySelector(`[data-value="${CSS.escape(selected)}"]`)?.focus({ preventScroll: true });
+    } else close();
   });
   menu.addEventListener("click", (event) => {
     const option = event.target.closest("[data-value]");
@@ -67,6 +93,8 @@ export function createDropdown(root, { label, options, value, onChange }) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !menu.hidden) close(true);
   });
+  window.addEventListener("resize", placeMenu, { passive: true });
+  window.addEventListener("scroll", placeMenu, { passive: true, capture: true });
   render();
   return {
     get value() {

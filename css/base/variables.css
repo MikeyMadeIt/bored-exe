@@ -59,6 +59,8 @@
   --radius-full: 999px;
   --sidebar-width: 248px;
   --content-width: 1220px;
+  --page-gutter: clamp(16px, 3vw, 36px);
+  --section-gap: clamp(26px, 3vw, 36px);
   --control-height: 44px;
   --shadow-pop: 0 18px 48px #0008;
   --backdrop: #050705c9;

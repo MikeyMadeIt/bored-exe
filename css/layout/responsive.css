@@ -4,9 +4,9 @@
   .mobile-header-actions { display: flex; gap: 5px; }
   .mobile-header .brand { font-size: 18px; }
   .mobile-header .icon-button { width: 42px; height: 42px; }
-  .container-site, .site-footer { width: min(var(--content-width), calc(100% - 44px - env(safe-area-inset-left) - env(safe-area-inset-right))); margin-right: auto; margin-left: auto; }
-  .container-site { padding-top: 3px; }
-  .site-footer { margin-top: 40px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .container-site, .site-footer { width: min(var(--content-width), calc(100% - var(--page-gutter) - var(--page-gutter) - env(safe-area-inset-left) - env(safe-area-inset-right))); margin-right: auto; margin-left: auto; }
+  .container-site { padding-top: var(--space-2); }
+  .site-footer { margin-top: var(--section-gap); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 700px) {
   .section-head { align-items: center; gap: 12px; }
@@ -14,9 +14,9 @@
   .dialog-panel { padding: 20px; }
 }
 @media (max-width: 420px) {
-  .container-site, .site-footer { width: calc(100% - 30px - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .container-site, .site-footer { width: calc(100% - var(--page-gutter) - var(--page-gutter) - env(safe-area-inset-left) - env(safe-area-inset-right)); }
   .mobile-header { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
   .mobile-header-actions { gap: 2px; }
   .mobile-header .icon-button { width: 40px; height: 40px; }
-  .footer-row { align-items: flex-start; flex-direction: column; }
+  .footer-row { align-items: flex-start; flex-direction: column; gap: 10px; }
 }

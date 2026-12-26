@@ -61,8 +61,8 @@ body::before {
 }
 
 .page-title {
-  margin: 6px 0 10px;
-  font: 650 clamp(28px, 2.8vw, 36px) / 1.12 var(--font-display);
+  margin: 4px 0 8px;
+  font: 650 clamp(27px, 2.5vw, 34px) / 1.12 var(--font-display);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -87,14 +87,14 @@ body::before {
   font-size: 13px;
 }
 
-.page-intro { padding: var(--space-8) 0 var(--space-4); }
+.page-intro { padding: var(--space-6) 0 var(--space-4); }
 .page-intro p { max-width: 600px; }
 .text-link { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-size: 13px; font-weight: 620; white-space: nowrap; }
 .text-link:hover { color: var(--accent); }
 .text-link [data-lucide] { width: 16px; height: 16px; }
 
 @media (max-width: 700px) {
-  .page-intro { padding-top: 26px; }
+  .page-intro { padding-top: var(--space-5); }
   .page-title { font-size: clamp(28px, 7vw, 36px); }
   .page-intro p { font-size: 12px; }
 }

@@ -333,7 +333,7 @@
   }
 }
 
-/* Short entrance cues add orientation without holding up interaction. */
-body:not(.is-play-mode) #main { animation: page-enter 260ms var(--ease-standard) both; }
-@keyframes page-enter { from { opacity: .72; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+/* A short opacity cue keeps fixed popovers anchored to the viewport. */
+body:not(.is-play-mode) #main { animation: page-enter 180ms var(--ease-standard) both; }
+@keyframes page-enter { from { opacity: .82; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { body:not(.is-play-mode) #main { animation: none; } }
