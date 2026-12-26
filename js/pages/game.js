@@ -78,9 +78,28 @@ function playablePage() {
   </div>`;
 }
 
+function observeGameStage(stage) {
+  if (!stage) return null;
+  const update = () => {
+    const rect = stage.getBoundingClientRect();
+    if (rect.width > 0) stage.style.setProperty("--stage-width", `${rect.width}px`);
+    if (rect.height > 0) stage.style.setProperty("--stage-height", `${rect.height}px`);
+  };
+  update();
+  if (!window.ResizeObserver) {
+    window.addEventListener("resize", update);
+    return { disconnect: () => window.removeEventListener("resize", update) };
+  }
+  const observer = new window.ResizeObserver(update);
+  observer.observe(stage);
+  return observer;
+}
+
 function arrangeGameZones(mount) {
-  const gameRoot = mount.querySelector(":scope > .logic-game");
-  if (!gameRoot || gameRoot.querySelector(":scope > .game-zone-top")) return;
+  const gameRoot = mount.firstElementChild?.matches(".logic-game")
+    ? mount.firstElementChild
+    : mount.querySelector(".logic-game");
+  if (!gameRoot || gameRoot.firstElementChild?.classList.contains("game-zone-top")) return;
   const top = document.createElement("div");
   const stage = document.createElement("div");
   const bottom = document.createElement("div");
@@ -92,14 +111,17 @@ function arrangeGameZones(mount) {
   const controls = nodes.filter((node) => node.matches(".logic-topline"));
   const statuses = nodes.filter((node) => node.matches(".game-status"));
   const help = nodes.filter((node) => node.matches(".logic-help"));
-  for (const node of stats) top.append(node);
-  for (const node of controls) top.append(node);
-  for (const node of statuses) top.append(node);
+  for (const node of stats) top.appendChild(node);
+  for (const node of controls) top.appendChild(node);
+  for (const node of statuses) top.appendChild(node);
   for (const node of nodes) {
-    if (![...stats, ...controls, ...statuses, ...help].includes(node)) stage.append(node);
+    if (![...stats, ...controls, ...statuses, ...help].includes(node)) stage.appendChild(node);
   }
-  for (const node of help) bottom.append(node);
-  gameRoot.append(top, stage, bottom);
+  for (const node of help) bottom.appendChild(node);
+  gameRoot.appendChild(top);
+  gameRoot.appendChild(stage);
+  gameRoot.appendChild(bottom);
+  return observeGameStage(stage);
 }
 
 if (!game) {
@@ -163,7 +185,9 @@ if (game?.playable && gameModules[game.id]) {
   const init = module[initializer];
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
   let instance = init(mount);
-  if (game.id !== "snake") arrangeGameZones(mount);
+  let stageObserver = game.id === "snake"
+    ? observeGameStage(mount.querySelector(".snake-zone-stage"))
+    : arrangeGameZones(mount);
   let statsObserver;
   let statValues = new WeakMap();
   const observeStats = () => {
@@ -186,11 +210,14 @@ if (game?.playable && gameModules[game.id]) {
   observeStats();
   recordRecentlyPlayed(game.id);
   if (game.id === "2048") instance.start?.();
-  window.addEventListener("pagehide", () => { statsObserver?.disconnect(); instance.destroy(); });
+  window.addEventListener("pagehide", () => { statsObserver?.disconnect(); stageObserver?.disconnect(); instance.destroy(); });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) {
+      stageObserver?.disconnect();
       instance = init(mount);
-      if (game.id !== "snake") arrangeGameZones(mount);
+      stageObserver = game.id === "snake"
+        ? observeGameStage(mount.querySelector(".snake-zone-stage"))
+        : arrangeGameZones(mount);
       observeStats();
       if (game.id !== "snake") instance.start?.();
     }
