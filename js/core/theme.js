@@ -20,7 +20,7 @@ function applyTheme(theme, persist = true) {
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     "content",
-    theme === "light" ? "#f3f1e9" : "#171918",
+    theme === "light" ? "#ffffff" : "#000000",
   );
   if (persist) saveTheme(theme);
   updateButtons(theme);

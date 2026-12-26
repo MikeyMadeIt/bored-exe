@@ -4,7 +4,7 @@
 
 `js/games/2048-engine.js` keeps a 4×4 board, compacts each row or column, merges each pair at most once per move, adds the merge value to the score, and spawns a 2 or 4 in a free cell. It detects the 2048 tile and the no-moves state. After reaching 2048, the player can keep going or start a new board.
 
-Arrow keys and WASD work from the board; swipe and on-screen direction buttons work on touch screens. New Game resets the board without reloading. The best score is stored as `best2048` in the shared localStorage record.
+Arrow keys and WASD work from the board; swipe works on touch screens. New Game resets the board without reloading. The best score is stored as `best2048` in the shared localStorage record.
 
 ## Reflex
 

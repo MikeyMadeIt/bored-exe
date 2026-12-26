@@ -1,80 +1,38 @@
 # Design system
 
-Bored.exe uses quiet warm neutrals so the original local game artwork supplies most of the color. Ochre is reserved for primary actions and focus; terracotta identifies saved games and destructive states. Dark is the default. The light palette keeps the same hierarchy with warm paper surfaces and darker accent text.
+Bored.exe uses a restrained monochrome interface so the locally drawn game covers and game boards provide their own visual character. Dark mode uses a near-black canvas and charcoal surfaces; light mode uses white with pale gray surfaces. A small amount of contrast marks selection, focus, and game-state changes.
 
-## Color tokens
+## Color and type
 
-| Token              | Dark      | Light     | Use                      |
-| ------------------ | --------- | --------- | ------------------------ |
-| `--ink`            | `#171918` | `#f3f1e9` | Page canvas              |
-| `--surface`        | `#202321` | `#fffdf8` | Cards and dialogs        |
-| `--surface-raised` | `#272b28` | `#f0ede5` | Hover and inset controls |
-| `--surface-soft`   | `#1c1f1d` | `#f8f6f0` | Quiet panels             |
-| `--border`         | `#353a36` | `#ded9ce` | Component boundaries     |
-| `--border-strong`  | `#4a514b` | `#bdb5a6` | Control outlines         |
-| `--text`           | `#ebe9e1` | `#292b26` | Primary text             |
-| `--muted`          | `#a5aaa3` | `#61665e` | Supporting text          |
-| `--accent`         | `#d8ae62` | `#986318` | Main actions             |
-| `--accent-strong`  | `#ebc878` | `#80530f` | Accent text on surfaces  |
-| `--accent-ink`     | `#201b11` | `#fffdf8` | Text on main actions     |
-| `--secondary`      | `#d7886e` | `#a8523d` | Favorite state           |
-| `--info`           | `#87b8c6` | `#356c7b` | Informational state      |
-| `--success`        | `#9dc77a` | `#427449` | Successful outcomes      |
-| `--warning`        | `#d8ae62` | `#80530f` | Caution states           |
-| `--danger`         | `#cf7777` | `#a63e42` | Destructive action       |
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--ink` | `#08090a` | `#ffffff` | Page canvas |
+| `--surface` | `#111213` | `#ffffff` | Cards and dialogs |
+| `--surface-raised` | `#191a1b` | `#f5f5f5` | Hover and inset controls |
+| `--border` | `#28292b` | `#e1e1e1` | Component boundaries |
+| `--border-strong` | `#414345` | `#c7c7c7` | Control outlines |
+| `--text` | `#f2f2f2` | `#171717` | Primary text |
+| `--muted` | `#a1a2a4` | `#666666` | Supporting text |
+| `--accent` | `#f2f2f2` | `#171717` | Primary actions and focus |
 
-Supporting tokens in `css/base/variables.css` cover navigation, inset controls, selected states, notifications, shadows, and the theme transition. Focus rings use the current accent at low opacity. Text colors are chosen for their pairing with their themed surfaces; borders are not used as text. The light button label on its primary accent is 5.0:1; the dark button label on its primary accent is 8.3:1.
+The interface uses the system sans-serif stack so headings, navigation, buttons, game titles, and body copy share one readable style. Page titles are 30–42px, section titles about 20px, card titles 13–14px, and supporting text 10–13px. Game-specific colors remain scoped to the Snake, 2048, and Reflex play surfaces.
 
-The 2048 board uses a quiet clay-to-sage value ramp (`--tile-2` through `--tile-2048`) with dark, high-contrast numerals. Reflex has separate ready, waiting, go, and early-start surface/text tokens so its signal remains clear in both themes.
+## Layout and controls
 
-## Typography
+- Main content is limited to 1120px, with a 248px sidebar on desktop and a 56px mobile header below 980px.
+- Game covers use a consistent 28:19 ratio. Cards prioritize the artwork, then show the title, category, favorite action, and a single game link.
+- Explore uses a full-width search row and one filter dialog at every width. Category, difficulty, and sort options use the same custom keyboard-operable menus; changes apply together or can be cancelled.
+- Play mode hides site navigation, keeps game actions in a compact header, and scales boards to the available viewport. Snake and 2048 accept keyboard and swipe input; Reflex uses its large tap target.
+- Controls are at least 40px, mobile navigation targets are 42–44px, and focus remains visible in both themes.
 
-- Space Grotesk: page, section, game, and card headings.
-- Inter: body copy, navigation, metadata, inputs, and buttons.
-- Display heading: 40–48px desktop; 40–48px mobile, with a shorter line length.
-- Page heading: 32px desktop, 28–32px mobile.
-- Section heading: 20–22px.
-- Card title: 16px.
-- Body: 14–15px; support copy: 12–14px; metadata: 11–12px.
-- Heading line heights stay compact (1.08–1.25); body copy uses 1.5–1.6.
+Radii stay small on cards, menus, and buttons. Shadows are reserved for overlays. Motion is short and optional; reduced-motion settings disable nonessential transitions.
 
-Use `max-width` for paragraphs and let text wrap naturally. The homepage tagline break is intentional; other copy should not use manual line breaks for layout.
+## Theme and persistence
 
-## Spacing and dimensions
+The synchronous `theme-boot.js` script applies the saved theme or system preference before the stylesheet loads. `theme.js` updates the controls, browser theme color, and shared localStorage record when the theme changes.
 
-All layout spacing follows the 4px scale: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--space-4` 16px, `--space-5` 20px, `--space-6` 24px, `--space-8` 32px, `--space-10` 40px, `--space-12` 48px, `--space-16` 64px, and `--space-20` 80px. Use the nearest scale value for component spacing rather than introducing one-off values.
+Favorites use the shared `bored-exe` localStorage record. Every favorite control reflects its saved state, the Favorites page updates immediately, and storage events synchronize other open tabs.
 
-| Element                 | Standard                                                     |
-| ----------------------- | ------------------------------------------------------------ |
-| Desktop sidebar         | 248px wide; 16px side padding                                |
-| Main content            | 1120px maximum width; 32px desktop inset, 20px mobile gutter |
-| Standard button / input | 44px high                                                    |
-| Small button            | 32px high                                                    |
-| Navigation target       | 44px minimum                                                 |
-| Icon button             | 40px; 44px in the mobile header                              |
-| Game art                | 28:19 card ratio, matching the local SVG covers              |
-| Search dialog           | 600px maximum                                                |
-| Confirmation dialog     | 440px maximum                                                |
+## Accessibility
 
-## Radii and icons
-
-Use 4px (`--radius-xs`) for tiny details, 6px (`--radius-sm`) for small labels, 8px (`--radius-md`) for controls, 12px (`--radius-lg`) for cards, 16px (`--radius-xl`) for larger panels, and 20px (`--radius-2xl`) for dialogs. `--radius-full` is reserved for filter chips. Buttons and inputs use 8px.
-
-Lucide is the only interface icon set. Icons use a 1.8px stroke: sidebar 19px, header/action buttons 18–19px, inline 14–16px, and empty-state feature icons 24px. Keep decorative icons secondary to their labels.
-
-## Motion and accessibility
-
-Motion tokens are 120ms fast, 180ms normal, 220ms enter, and 260ms slow. Use the standard easing token for drawer and theme reveal. Cards lift only slightly; buttons move by 1px on press. Dialogs scale in gently. No continuous background motion is used.
-
-The theme toggle stores `dark` or `light` in the shared `bored-exe` localStorage record. With no saved choice, a synchronous pre-style script reads the system preference on every page. The View Transition circular reveal is centered on the clicked toggle and expands to the farthest viewport corner. Browsers without View Transition support switch immediately. The system reduced-motion preference and the saved Reduce motion setting disable nonessential animation.
-
-All controls retain keyboard focus outlines. Drawers and dialogs trap focus, close with Escape, and restore focus to their trigger. Hover effects are supplementary and touch targets remain usable without hover.
-
-## Layout breakpoints
-
-- At 980px and below, the desktop sidebar is replaced by a compact top bar and left-opening drawer.
-- At 700px and below, hero and game detail layouts stack; Explore keeps search beside a filter-sheet trigger.
-- At 420px and below, small home grids stack while the full catalog keeps two columns where space permits.
-- At 360px and below, the mobile header tightens its brand and action spacing for 320px screens.
-
-Snake is laid out around a square board that scales to the content width. The on-screen D-pad and action buttons stay below the board, while the quick rules move below the controls on narrow screens. 2048 uses a square 4×4 tile board with value-specific warm tile colors; Reflex uses a large, high-contrast signal surface. Their game colors have separate light and dark tokens. The game artwork uses a 28:19 cover ratio, matching the shared card image rule.
+Buttons and links retain visible keyboard focus. The navigation drawer and filter dialog close with Escape and return focus to their opening control. Custom dropdowns support arrow keys, Home/End, Enter, and Escape. Game boards expose their keyboard shortcuts and retain swipe input on touch screens.

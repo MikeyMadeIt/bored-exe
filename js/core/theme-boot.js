@@ -1,4 +1,8 @@
 (() => {
+  const gameId = new URLSearchParams(location.search).get("id");
+  if (["snake", "2048", "reflex"].includes(gameId)) {
+    document.documentElement.dataset.playModeBoot = "true";
+  }
   let savedTheme;
   try {
     savedTheme = JSON.parse(localStorage.getItem("bored-exe") || "{}").theme;
@@ -12,6 +16,6 @@
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     "content",
-    theme === "light" ? "#f3f1e9" : "#171918",
+    theme === "light" ? "#ffffff" : "#000000",
   );
 })();

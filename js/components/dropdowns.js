@@ -57,7 +57,8 @@ export function createDropdown(root, { label, options, value, onChange }) {
       event.preventDefault();
       (event.key === "Home" ? choices[0] : choices.at(-1)).focus();
     } else if (event.key === "Tab") {
-      close();
+      event.preventDefault();
+      close(true);
     }
   });
   document.addEventListener("click", (event) => {
@@ -74,6 +75,7 @@ export function createDropdown(root, { label, options, value, onChange }) {
     setValue(nextValue) {
       selected = nextValue;
       render();
+      close();
     },
   };
 }

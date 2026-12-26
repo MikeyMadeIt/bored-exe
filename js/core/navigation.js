@@ -14,7 +14,6 @@ function navGroups(extraClass = "") {
       ${item("Home", "index.html", "house")}
       ${item("Explore games", "explore.html", "compass")}
       ${item("Favorites", "favorites.html", "heart")}
-      ${item("Recently played", "index.html#recently-played", "history", location.hash === "#recently-played")}
     </div>
     <div class="nav-group"><p class="nav-label">Categories</p>
       ${categories.map(([name, icon]) => item(name, `explore.html?category=${encodeURIComponent(name)}`, icon, currentPage === "explore.html" && new URLSearchParams(location.search).get("category") === name)).join("")}

@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#171918" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="Explore the Bored.exe collection of casual browser games." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="assets/branding/bored-mark.svg" type="image/svg+xml" />
@@ -20,13 +20,7 @@
         <h1 class="page-title">Explore games</h1>
         <p>Pick a category, follow a whim, or stare at the options until one speaks to you.</p>
       </header>
-      <section class="catalog-tools" aria-label="Game filters">
-        <div
-          id="category-filters"
-          class="filter-group"
-          role="group"
-          aria-label="Filter games by category"
-        ></div>
+      <section class="catalog-tools" aria-label="Search and filter games">
         <div class="catalog-tool-row">
           <div class="catalog-search-row">
             <label class="search-field">
@@ -55,13 +49,9 @@
               aria-expanded="false"
               aria-controls="catalog-filter-sheet"
             >
-              <span data-lucide="sliders-horizontal" aria-hidden="true"></span
-              ><i data-filter-indicator hidden></i>
+              <span data-lucide="sliders-horizontal" aria-hidden="true"></span>
+              <i data-filter-indicator hidden></i>
             </button>
-          </div>
-          <div class="catalog-tool-actions">
-            <div id="difficulty-filter"></div>
-            <div id="sort-games"></div>
           </div>
         </div>
       </section>
@@ -86,35 +76,16 @@
             </button>
           </div>
           <div class="filter-sheet-fields">
-            <label class="select-field"
-              >Category<select data-mobile-category>
-                <option>All games</option>
-                <option>Arcade</option>
-                <option>Puzzle</option>
-                <option>Brain &amp; Reflex</option>
-              </select></label
-            >
-            <label class="select-field"
-              >Difficulty<select data-mobile-difficulty>
-                <option>Any difficulty</option>
-                <option>Easy</option>
-                <option>Medium</option>
-              </select></label
-            >
-            <label class="select-field"
-              >Sort by<select data-mobile-sort>
-                <option value="featured">Featured</option>
-                <option value="name">A to Z</option>
-                <option value="quick">Quickest round</option>
-                <option value="recent">Recently added</option>
-              </select></label
-            >
+            <div id="filter-category"></div>
+            <div id="filter-difficulty"></div>
+            <div id="filter-sort"></div>
           </div>
           <div class="filter-sheet-actions">
-            <button class="button button-quiet" type="button" data-filter-clear>Clear all</button
-            ><button class="button button-primary" type="button" data-filter-apply>
-              Show games
-            </button>
+            <button class="button button-quiet" type="button" data-filter-clear>Clear filters</button>
+            <div class="filter-sheet-actions-end">
+              <button class="button button-secondary" type="button" data-filter-cancel>Cancel</button>
+              <button class="button button-primary" type="button" data-filter-apply>Show games</button>
+            </div>
           </div>
         </section>
       </div>

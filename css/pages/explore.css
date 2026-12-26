@@ -1,38 +1,18 @@
 .catalog-tools {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-2) 0 var(--space-5);
+  margin: 8px 0 16px;
 }
 
-.catalog-tool-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
+.catalog-tool-row,
 .catalog-search-row {
   display: flex;
-  flex: 1;
+  width: 100%;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
 }
 
-.catalog-filter-open {
-  position: relative;
-  display: none;
-  width: var(--control-height);
-  height: var(--control-height);
-  flex: none;
-  border-color: var(--border);
-  background: var(--control);
-}
-
-.catalog-filter-open > [data-lucide] {
-  width: 18px;
-  height: 18px;
-}
-
+.catalog-search-row .search-field { min-width: 0; flex: 1; }
+.catalog-filter-open { position: relative; }
+.catalog-filter-open > [data-lucide] { width: 18px; height: 18px; }
 .catalog-filter-open i {
   position: absolute;
   top: 7px;
@@ -41,24 +21,11 @@
   height: 7px;
   border: 1px solid var(--surface);
   border-radius: 50%;
-  background: var(--accent-strong);
+  background: var(--text);
 }
 
-.catalog-tool-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.catalog-count {
-  margin: 0 0 var(--space-3);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.catalog-empty {
-  margin-top: var(--space-4);
-}
+.catalog-count { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+.catalog-empty { margin-top: 16px; }
 
 .filter-sheet-backdrop {
   position: fixed;
@@ -66,113 +33,79 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: var(--space-5);
+  padding: 20px;
   background: var(--backdrop);
+  transition: background-color 140ms ease;
 }
+.filter-sheet-backdrop.is-closing { background: transparent; }
 
 .filter-sheet-backdrop[hidden],
-.filter-sheet[hidden] {
-  display: none;
-}
+.filter-sheet[hidden] { display: none; }
 
 .filter-sheet {
-  width: min(100%, 460px);
-  padding: var(--space-6);
+  width: min(100%, 420px);
+  max-height: min(680px, calc(100dvh - 40px));
+  overflow: visible;
+  padding: 20px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
-  animation: dialog-pop var(--duration-enter) var(--ease-standard) both;
+  animation: filter-open var(--duration-enter) var(--ease-standard) both;
 }
+.filter-sheet.is-closing { animation: filter-close 140ms ease both; }
 
 .filter-sheet-head,
-.filter-sheet-actions {
+.filter-sheet-actions,
+.filter-sheet-actions-end {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: 8px;
 }
 
-.filter-sheet-head h2 {
-  margin: 0;
-  font: 600 20px / 1.2 var(--font-display);
-}
+.filter-sheet-head { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.filter-sheet-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.filter-sheet-head .eyebrow { color: var(--muted); font-size: 10px; letter-spacing: 0.08em; }
+.filter-sheet-head .icon-button { width: 36px; height: 36px; }
+.filter-sheet-fields { display: grid; gap: 10px; padding: 16px 0; }
+.filter-sheet-fields .dropdown { width: 100%; min-width: 0; }
+.filter-sheet-fields .dropdown-menu { width: 100%; max-height: min(40dvh, 240px); overflow-y: auto; }
+.filter-sheet-fields .dropdown-trigger { min-height: 46px; border-radius: var(--radius-sm); }
+.filter-sheet-fields .dropdown-label { min-width: 70px; color: var(--muted); font-size: 12px; }
+.filter-sheet-fields .dropdown-value { margin-left: auto; color: var(--text); font-size: 13px; }
+.filter-sheet-fields .dropdown-trigger > [data-lucide] { margin-left: 4px; }
+.filter-sheet-actions { justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); }
+.filter-sheet-actions-end { justify-content: flex-end; }
+.filter-sheet-actions .button { min-height: 40px; font-size: 12px; }
 
-.filter-sheet-fields {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-6) 0;
+@keyframes filter-open {
+  from { opacity: 0; transform: translateY(6px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
-.select-field {
-  display: grid;
-  gap: var(--space-2);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.select-field select {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--control);
-  color: var(--text);
-  font: 500 13px var(--font-body);
-}
-
-.filter-sheet-actions {
-  justify-content: flex-end;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--border);
+@keyframes filter-close {
+  to { opacity: 0; transform: translateY(6px) scale(.99); }
 }
 
 @media (max-width: 700px) {
-  .catalog-tool-row {
-    align-items: center;
-    flex-direction: row;
-  }
-
-  .catalog-search-row {
-    min-width: 0;
-  }
-
-  .catalog-search-row .search-field {
-    min-width: 0;
-  }
-
-  #category-filters,
-  .catalog-tool-actions {
-    display: none;
-  }
-
-  .catalog-filter-open {
-    display: grid;
-    place-items: center;
-  }
-
-  .filter-sheet-backdrop {
-    align-items: end;
-    padding: 0;
-  }
-
+  .catalog-tools { margin-top: 0; }
+  .filter-sheet-backdrop { align-items: end; padding: 0; }
   .filter-sheet {
     width: 100%;
     max-height: min(82dvh, 620px);
     overflow-y: auto;
-    padding: var(--space-5) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    animation: filter-sheet-in var(--duration-enter) var(--ease-standard) both;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 12px 12px 0 0;
+    animation-name: filter-sheet-in;
   }
 }
 
 @keyframes filter-sheet-in {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .filter-sheet { animation: none; }
+  .filter-sheet { animation: none; transition: none; }
+  .filter-sheet-backdrop { transition: none; }
 }

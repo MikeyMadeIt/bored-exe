@@ -20,22 +20,6 @@ if (featured && featureRoot) {
 }
 renderGameCards(
   document.querySelector("#popular-games"),
-  games.filter((game) => game.popular),
-);
-renderGameCards(
-  document.querySelector("#arcade-games"),
-  games.filter((game) => game.category === "Arcade").slice(0, 3),
+  games.filter((game) => game.popular && !game.featured),
 );
 window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
-
-const searchInput = document.querySelector("#home-search");
-const submitSearch = () => {
-  const query = searchInput?.value.trim();
-  if (query) location.href = `explore.html?q=${encodeURIComponent(query)}`;
-};
-searchInput?.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") submitSearch();
-});
-document
-  .querySelector("#home-search-go")
-  ?.addEventListener("click", submitSearch);

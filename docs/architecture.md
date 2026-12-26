@@ -12,9 +12,9 @@ Bored.exe is a static, conventional multi-page site. Each HTML page is a documen
 - `js/games/` holds the catalog registry and separate game engines/presenters. Snake keeps deterministic grid movement and collision logic in `snake-engine.js`; `2048-engine.js` owns 4×4 merging and game-state checks; `2048.js` and `reflex.js` render their games and own input/lifecycle behavior.
 - `js/pages/` contains only page-specific rendering and behavior.
 - `js/services/storage.js` owns localStorage reads and writes for favorites, display settings, the selected theme, Snake/2048 best scores, and Reflex records.
-- `assets/branding/` contains the browser favicon; the shared header/sidebar brand is the text `bored.exe`. `assets/games/` contains distinct local game covers and the Snake emblem.
+- `assets/branding/` contains the browser favicon; the shared header/sidebar brand is the text `bored.exe`. `assets/games/` contains distinct local game covers.
 
-The mobile drawer and search/confirmation overlays are created by shared modules. The drawer locks background scrolling, closes on Escape, outside click, and navigation, and returns focus to its trigger. Search supports `/` and Ctrl/Command+K. Confirmation dialogs trap focus and return focus after closing. Desktop sorting and difficulty use the shared keyboard-operable dropdown; mobile Explore uses a custom filter sheet with category, difficulty, sort, clear, and apply controls.
+The mobile drawer and search/confirmation overlays are created by shared modules. The drawer locks background scrolling, closes on Escape, outside click, and navigation, and returns focus to its trigger. Search supports `/` and Ctrl/Command+K. Confirmation dialogs trap focus and return focus after closing. Explore uses one custom filter dialog with keyboard-operable category, difficulty, and sort menus, plus clear, apply, and cancel actions.
 
 ## Persistence and current scope
 
@@ -22,7 +22,7 @@ Favorites, display preferences, an optional theme choice, Snake/2048 best scores
 
 ## External assets
 
-Space Grotesk and Inter load from Google Fonts. Lucide is loaded from its browser CDN build. Bootstrap was removed because the project does not use its classes or JavaScript; the site has its own small design system and no runtime package dependencies.
+The interface uses a system sans-serif font stack with no remote font request. Lucide is loaded from its browser CDN build. The site has its own small design system and no runtime package dependencies.
 
 ## Add a game
 

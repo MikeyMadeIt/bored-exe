@@ -137,6 +137,8 @@ export function initSnake(container, options = {}) {
 
   function updateOverlay() {
     overlay.hidden = state.status === "running";
+    pauseButton.hidden = state.status !== "running";
+    restartButton.hidden = state.status === "ready" || state.status === "gameover";
     pauseButton.textContent =
       state.status === "running"
         ? "Pause"

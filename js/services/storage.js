@@ -67,13 +67,21 @@ export function saveReflexResult(milliseconds) {
   return getReflexRecords();
 }
 
-export const getFavorites = () => read().favorites;
+export const getFavorites = () => {
+  const favorites = read().favorites;
+  return Array.isArray(favorites)
+    ? [...new Set(favorites.filter((id) => typeof id === "string"))]
+    : [];
+};
 
 export function toggleFavorite(id) {
   const data = read();
-  data.favorites = data.favorites.includes(id)
-    ? data.favorites.filter((item) => item !== id)
-    : [...data.favorites, id];
+  const favorites = Array.isArray(data.favorites)
+    ? [...new Set(data.favorites.filter((item) => typeof item === "string"))]
+    : [];
+  data.favorites = favorites.includes(id)
+    ? favorites.filter((item) => item !== id)
+    : [...favorites, id];
   write(data);
   return data.favorites.includes(id);
 }

@@ -4,26 +4,43 @@ import { createDropdown } from "../components/dropdowns.js";
 
 const grid = document.querySelector("#catalog-grid");
 const search = document.querySelector("#catalog-search");
-const chips = document.querySelector("#category-filters");
-let category = "All games";
+const filterBackdrop = document.querySelector("[data-filter-backdrop]");
+const filterSheet = document.querySelector("[data-filter-sheet]");
+const filterOpen = document.querySelector("[data-filter-open]");
+const params = new URLSearchParams(location.search);
+
+let category = categories.includes(params.get("category"))
+  ? params.get("category")
+  : "All games";
 let difficultyValue = "Any difficulty";
 let sortValue = "featured";
+let draftCategory = category;
+let draftDifficulty = difficultyValue;
+let draftSort = sortValue;
+let returnFocus = null;
+let closeTimer = null;
 
-const difficultyMenu = createDropdown(document.querySelector("#difficulty-filter"), {
-  label: "Difficulty",
-  value: difficultyValue,
-  options: [
-    { label: "Any difficulty", value: "Any difficulty" },
-    { label: "Easy", value: "Easy" },
-    { label: "Medium", value: "Medium" },
-  ],
+const categoryMenu = createDropdown(document.querySelector("#filter-category"), {
+  label: "Category",
+  value: category,
+  options: categories.map((value) => ({ label: value, value })),
   onChange(value) {
-    difficultyValue = value;
-    update();
+    draftCategory = value;
   },
 });
-const sortMenu = createDropdown(document.querySelector("#sort-games"), {
-  label: "Sort",
+const difficultyMenu = createDropdown(document.querySelector("#filter-difficulty"), {
+  label: "Difficulty",
+  value: difficultyValue,
+  options: ["Any difficulty", "Easy", "Medium"].map((value) => ({
+    label: value,
+    value,
+  })),
+  onChange(value) {
+    draftDifficulty = value;
+  },
+});
+const sortMenu = createDropdown(document.querySelector("#filter-sort"), {
+  label: "Sort by",
   value: sortValue,
   options: [
     { label: "Featured", value: "featured" },
@@ -32,27 +49,17 @@ const sortMenu = createDropdown(document.querySelector("#sort-games"), {
     { label: "Recently added", value: "recent" },
   ],
   onChange(value) {
-    sortValue = value;
-    update();
+    draftSort = value;
   },
 });
-
-chips.innerHTML = categories
-  .map(
-    (name, index) =>
-      `<button class="filter-chip" type="button" data-filter="${name}" aria-pressed="${index === 0}">${name}</button>`,
-  )
-  .join("");
 
 function update() {
   const query = search.value.trim().toLowerCase();
   const matches = games
-    .filter(
-      (game) =>
-        (category === "All games" || game.category === category) &&
-        (difficultyValue === "Any difficulty" || game.difficulty === difficultyValue) &&
-        (!query ||
-          `${game.name} ${game.category} ${game.description}`.toLowerCase().includes(query)),
+    .filter((game) =>
+      (category === "All games" || game.category === category) &&
+      (difficultyValue === "Any difficulty" || game.difficulty === difficultyValue) &&
+      (!query || `${game.name} ${game.category} ${game.description}`.toLowerCase().includes(query)),
     )
     .sort((first, second) => {
       if (sortValue === "name") return first.name.localeCompare(second.name);
@@ -63,115 +70,100 @@ function update() {
         Number(Boolean(first.popular || first.featured))
       );
     });
+
   renderGameCards(grid, matches);
   document.querySelector("#result-count").textContent =
     `${matches.length} ${matches.length === 1 ? "game" : "games"} in the collection`;
   document.querySelector("#no-results").hidden = matches.length !== 0;
+
   const activeCount =
     Number(category !== "All games") +
     Number(difficultyValue !== "Any difficulty") +
     Number(sortValue !== "featured");
-  const filterButton = document.querySelector("[data-filter-open]");
   const indicator = document.querySelector("[data-filter-indicator]");
   indicator.hidden = activeCount === 0;
-  filterButton.setAttribute(
+  filterOpen.setAttribute(
     "aria-label",
     activeCount ? `Open game filters, ${activeCount} active` : "Open game filters",
   );
-  document.querySelector("[data-mobile-category]").value = category;
-  document.querySelector("[data-mobile-difficulty]").value = difficultyValue;
-  document.querySelector("[data-mobile-sort]").value = sortValue;
 }
 
-chips.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-filter]");
-  if (!button) return;
-  category = button.dataset.filter;
-  chips.querySelectorAll("[data-filter]").forEach((chip) => {
-    chip.setAttribute("aria-pressed", String(chip === button));
-  });
-  update();
-});
-search.addEventListener("input", update);
-document.querySelector("#clear-search").addEventListener("click", () => {
-  search.value = "";
-  search.focus();
-  update();
-});
-document.querySelector("#no-results-clear").addEventListener("click", () => {
-  category = "All games";
-  search.value = "";
-  difficultyValue = "Any difficulty";
-  sortValue = "featured";
-  difficultyMenu.setValue(difficultyValue);
-  sortMenu.setValue(sortValue);
-  chips.querySelectorAll("[data-filter]").forEach((chip) => {
-    chip.setAttribute("aria-pressed", String(chip.dataset.filter === "All games"));
-  });
-  update();
-});
+function setDraftToApplied() {
+  draftCategory = category;
+  draftDifficulty = difficultyValue;
+  draftSort = sortValue;
+  categoryMenu.setValue(draftCategory);
+  difficultyMenu.setValue(draftDifficulty);
+  sortMenu.setValue(draftSort);
+}
 
-const filterBackdrop = document.querySelector("[data-filter-backdrop]");
-const filterSheet = document.querySelector("[data-filter-sheet]");
-const filterOpen = document.querySelector("[data-filter-open]");
-let returnFocus = null;
 function closeFilters() {
-  if (filterBackdrop.hidden) return;
-  filterBackdrop.hidden = true;
-  filterSheet.hidden = true;
+  if (filterBackdrop.hidden || filterSheet.classList.contains("is-closing")) return;
+  filterSheet.classList.add("is-closing");
+  filterBackdrop.classList.add("is-closing");
   document.body.classList.remove("overlay-open");
   filterOpen.setAttribute("aria-expanded", "false");
-  returnFocus?.focus?.();
+  closeTimer = window.setTimeout(() => {
+    filterBackdrop.hidden = true;
+    filterSheet.hidden = true;
+    filterSheet.classList.remove("is-closing");
+    filterBackdrop.classList.remove("is-closing");
+    closeTimer = null;
+    returnFocus?.focus?.();
+  }, document.documentElement.classList.contains("reduce-motion") ? 0 : 140);
 }
+
 function openFilters() {
+  window.clearTimeout(closeTimer);
+  closeTimer = null;
+  filterSheet.classList.remove("is-closing");
+  filterBackdrop.classList.remove("is-closing");
   returnFocus = document.activeElement;
+  setDraftToApplied();
   filterBackdrop.hidden = false;
   filterSheet.hidden = false;
   document.body.classList.add("overlay-open");
   filterOpen.setAttribute("aria-expanded", "true");
-  document.querySelector("[data-filter-close]").focus();
+  document.querySelector("#filter-category .dropdown-trigger").focus();
 }
+
 filterOpen.addEventListener("click", openFilters);
 filterBackdrop.addEventListener("click", (event) => {
-  if (event.target === filterBackdrop || event.target.closest("[data-filter-close]"))
+  if (
+    event.target === filterBackdrop ||
+    event.target.closest("[data-filter-close], [data-filter-cancel]")
+  ) {
     closeFilters();
-  if (event.target.closest("[data-filter-apply]")) {
-    category = document.querySelector("[data-mobile-category]").value;
-    difficultyValue = document.querySelector("[data-mobile-difficulty]").value;
-    sortValue = document.querySelector("[data-mobile-sort]").value;
-    difficultyMenu.setValue(difficultyValue);
-    sortMenu.setValue(sortValue);
-    chips
-      .querySelectorAll("[data-filter]")
-      .forEach((chip) =>
-        chip.setAttribute("aria-pressed", String(chip.dataset.filter === category)),
-      );
-    update();
-    closeFilters();
+    return;
   }
   if (event.target.closest("[data-filter-clear]")) {
-    category = "All games";
-    difficultyValue = "Any difficulty";
-    sortValue = "featured";
-    search.value = "";
-    difficultyMenu.setValue(difficultyValue);
-    sortMenu.setValue(sortValue);
-    chips
-      .querySelectorAll("[data-filter]")
-      .forEach((chip) =>
-        chip.setAttribute("aria-pressed", String(chip.dataset.filter === category)),
-      );
-    update();
+    draftCategory = "All games";
+    draftDifficulty = "Any difficulty";
+    draftSort = "featured";
+    categoryMenu.setValue(draftCategory);
+    difficultyMenu.setValue(draftDifficulty);
+    sortMenu.setValue(draftSort);
+    return;
   }
+  if (!event.target.closest("[data-filter-apply]")) return;
+  category = draftCategory;
+  difficultyValue = draftDifficulty;
+  sortValue = draftSort;
+  update();
+  closeFilters();
 });
+
 document.addEventListener("keydown", (event) => {
   if (filterBackdrop.hidden) return;
   if (event.key === "Escape") {
     event.preventDefault();
     closeFilters();
-  }
-  if (event.key === "Tab") {
-    const focusables = [...filterSheet.querySelectorAll("button, select")];
+  } else if (event.key === "Tab" && !event.target.closest(".dropdown-menu")) {
+    const focusables = [
+      ...filterSheet.querySelectorAll(
+        "[data-filter-close], .dropdown-trigger, [data-filter-clear], [data-filter-cancel], [data-filter-apply]",
+      ),
+    ];
     const first = focusables[0];
     const last = focusables.at(-1);
     if (event.shiftKey && document.activeElement === first) {
@@ -184,14 +176,20 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-const params = new URLSearchParams(location.search);
 search.value = params.get("q") || "";
-const initialCategory = params.get("category");
-if (categories.includes(initialCategory)) {
-  category = initialCategory;
-  chips
-    .querySelector(`[data-filter="${CSS.escape(category)}"]`)
-    ?.setAttribute("aria-pressed", "true");
-  chips.querySelector('[data-filter="All games"]')?.setAttribute("aria-pressed", "false");
-}
+search.addEventListener("input", update);
+document.querySelector("#clear-search").addEventListener("click", () => {
+  search.value = "";
+  update();
+  search.focus();
+});
+document.querySelector("#no-results-clear").addEventListener("click", () => {
+  category = "All games";
+  difficultyValue = "Any difficulty";
+  sortValue = "featured";
+  search.value = "";
+  setDraftToApplied();
+  update();
+});
+
 update();

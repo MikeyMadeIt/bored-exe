@@ -4,8 +4,8 @@
   "description": "Too bored? Run a game.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#171918",
-  "theme_color": "#171918",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "assets/branding/bored-mark.svg",

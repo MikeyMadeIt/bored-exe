@@ -10,7 +10,7 @@ Serve this folder so the browser can load ES modules:
 python -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>. There is no build step or install command. Google Fonts and Lucide load from CDNs; the artwork and application code are local. The site has no backend, accounts, or remote data storage.
+Then visit <http://localhost:8000>. There is no build step or install command. Lucide loads from its CDN; the artwork and application code are local. The site has no backend, accounts, or remote data storage.
 
 ## Pages
 

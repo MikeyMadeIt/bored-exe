@@ -135,7 +135,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   background: var(--menu-surface);
-  box-shadow: 0 16px 40px #0006;
+  box-shadow: var(--shadow-pop);
 }
 
 .dropdown-option {

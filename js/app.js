@@ -3,7 +3,7 @@ import { initTheme } from "./core/theme.js";
 import { initSearch } from "./components/search.js";
 import { notify } from "./components/notifications.js";
 import { getGame } from "./games/registry.js";
-import { getSettings, toggleFavorite } from "./services/storage.js";
+import { getSettings, isFavorite, toggleFavorite } from "./services/storage.js";
 
 function applySettings() {
   const settings = getSettings();
@@ -20,18 +20,41 @@ function initFavoriteActions() {
     if (!button) return;
     const game = getGame(button.dataset.favorite);
     const saved = toggleFavorite(button.dataset.favorite);
-    button.setAttribute("aria-pressed", String(saved));
-    button.setAttribute(
-      "aria-label",
-      `${saved ? "Remove" : "Add"} ${game?.name || "game"} ${saved ? "from" : "to"} favorites`,
-    );
-    button.innerHTML =
-      button.id === "detail-favorite"
-        ? `<span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span>`
-        : '<span data-lucide="heart" aria-hidden="true"></span>';
+    syncFavoriteButtons(button.dataset.favorite, saved, game?.name || "game");
+    button.classList.remove("is-animating");
+    void button.offsetWidth;
+    button.classList.add("is-animating");
     window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
     document.dispatchEvent(new CustomEvent("favorites:change"));
     notify(saved ? "Saved to your favorites" : "Removed from your favorites");
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== "bored-exe" && event.key !== null) return;
+    document.querySelectorAll("[data-favorite]").forEach((button) => {
+      const game = getGame(button.dataset.favorite);
+      syncFavoriteButtons(
+        button.dataset.favorite,
+        isFavorite(button.dataset.favorite),
+        game?.name || "game",
+      );
+    });
+    window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
+    document.dispatchEvent(new CustomEvent("favorites:change"));
+  });
+}
+
+function syncFavoriteButtons(id, saved, name) {
+  document.querySelectorAll("[data-favorite]").forEach((button) => {
+    if (button.dataset.favorite !== id) return;
+    button.setAttribute("aria-pressed", String(saved));
+    button.setAttribute(
+      "aria-label",
+      `${saved ? "Remove" : "Add"} ${name} ${saved ? "from" : "to"} favorites`,
+    );
+    if (button.id === "detail-favorite") {
+      button.innerHTML = `<span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span>`;
+    }
   });
 }
 

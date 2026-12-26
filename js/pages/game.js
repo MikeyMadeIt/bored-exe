@@ -8,7 +8,7 @@ else document.title = "Game not found · bored.exe";
 
 function favoriteButton() {
   const saved = isFavorite(game.id);
-  return `<button class="button button-secondary detail-favorite" id="detail-favorite" type="button" data-favorite="${game.id}" aria-pressed="${saved}"><span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span></button>`;
+  return `<button class="button button-secondary detail-favorite" id="detail-favorite" type="button" data-favorite="${game.id}" aria-label="${saved ? "Remove" : "Add"} ${game.name} ${saved ? "from" : "to"} favorites" aria-pressed="${saved}"><span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span></button>`;
 }
 
 function snakePage() {
@@ -28,8 +28,6 @@ function snakePage() {
         <canvas class="snake-board" role="img" aria-label="Snake game board. Use arrow keys or WASD to steer." aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D Space" tabindex="0"></canvas>
         <div class="snake-overlay" data-snake-overlay>
           <div class="snake-overlay-card">
-            <img class="snake-emblem" src="assets/games/snake-emblem.svg" alt="" width="56" height="56">
-            <p class="eyebrow">Snake / Arcade 01</p>
             <h2 data-snake-overlay-title></h2>
             <p data-snake-overlay-copy></p>
             <p class="snake-final-score" data-snake-final-score hidden></p>
