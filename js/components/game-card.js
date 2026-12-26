@@ -16,7 +16,7 @@ export function gameCard(game) {
   const saved = isFavorite(game.id);
   const title = escapeHtml(game.name);
   const art = escapeHtml(game.art);
-  const cardLabel = game.playable ? `Play ${game.name}` : `View ${game.name} details`;
+  const cardLabel = game.playable ? `Open ${game.name}` : `View ${game.name} details`;
   return `<article class="game-card">
     <a class="game-card-link" href="game.html?id=${encodeURIComponent(game.id)}" aria-label="${escapeHtml(cardLabel)}">
       <span class="game-card-art">

@@ -19,6 +19,8 @@
   --danger-hover: #fa9287;
   --danger-ink: #20110f;
   --canvas-inset: #090b0a;
+  --ambient-grid: #ffffff09;
+  --ambient-wash: #c8ed7308;
   --control: #111412;
   --menu-surface: #141915;
   --menu-hover: #222821;
@@ -120,6 +122,8 @@
   --danger-hover: #8e2a23;
   --danger-ink: #ffffff;
   --canvas-inset: #f5f7f2;
+  --ambient-grid: #19201908;
+  --ambient-wash: #4d721808;
   --control: #ffffff;
   --menu-surface: #ffffff;
   --menu-hover: #f0f4ed;

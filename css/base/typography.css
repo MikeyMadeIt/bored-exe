@@ -1,4 +1,6 @@
 body {
+  position: relative;
+  isolation: isolate;
   background: var(--ink);
   color: var(--text);
   font-family: var(--font-body);
@@ -6,6 +8,25 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -25%;
+  background-image:
+    radial-gradient(ellipse at 72% 8%, var(--ambient-wash), transparent 48%),
+    linear-gradient(var(--ambient-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ambient-grid) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  content: "";
+  pointer-events: none;
+  animation: ambient-breathe 28s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-breathe {
+  from { opacity: .55; }
+  to { opacity: .95; }
 }
 
 .eyebrow {
@@ -52,4 +73,8 @@ body {
   .page-intro { padding-top: 26px; }
   .page-title { font-size: clamp(28px, 7vw, 36px); }
   .page-intro p { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
 }

@@ -1,6 +1,6 @@
 @media (max-width: 980px) {
   .site-sidebar { display: none; }
-  .mobile-header { position: sticky; z-index: 40; top: 0; display: flex; height: calc(58px + env(safe-area-inset-top)); align-items: center; justify-content: space-between; padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); border-bottom: 1px solid var(--border); background: var(--sidebar); }
+  .mobile-header { position: sticky; z-index: 40; top: 0; display: flex; height: calc(58px + env(safe-area-inset-top)); align-items: center; justify-content: space-between; padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); border-bottom: 1px solid var(--border); background: var(--sidebar); box-shadow: 0 5px 16px #0000000a; }
   .mobile-header-actions { display: flex; gap: 5px; }
   .mobile-header .brand { font-size: 18px; }
   .mobile-header .icon-button { width: 42px; height: 42px; }

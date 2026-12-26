@@ -276,11 +276,6 @@
   }
 }
 
-:root[data-compact-cards="true"] .game-card-body {
-  padding: var(--space-2) var(--space-3);
-}
-
-
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
