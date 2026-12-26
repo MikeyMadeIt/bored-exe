@@ -9,10 +9,15 @@
     <link rel="icon" href="assets/branding/bored-mark.svg" type="image/svg+xml" />
     <script src="js/core/theme-boot.js"></script>
     <link rel="stylesheet" href="css/main.css" />
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script async src="https://unpkg.com/lucide@latest"></script>
     <title>About — Bored.exe</title>
   </head>
   <body data-page="about">
+    <div class="app-loader" data-app-loader aria-hidden="true">
+      <div class="app-loader-brand">bored<span>.</span>exe</div>
+      <div class="app-loader-caption">Waking up the game shelf</div>
+      <div class="app-loader-track" aria-hidden="true"></div>
+    </div>
     <div data-site-header></div>
     <main id="main" class="container-site">
       <header class="page-intro">
@@ -48,9 +53,9 @@
         </div>
         <h2>Where things stand</h2>
         <p>
-          The current version is a foundation: 12 game listings, original local artwork, a
-          searchable catalog, and local favorites. Nine game listings remain previews. Recently
-          played history is not tracked yet.
+          The collection has 12 game listings, original local artwork, a searchable catalog, and
+          local favorites. Three games are ready to play; the remaining listings are previews.
+          Recently played games are kept on this device.
         </p>
         <a class="button button-primary" href="explore.html"
           ><span data-lucide="gamepad-2" aria-hidden="true">&#8203;</span> Browse the collection</a

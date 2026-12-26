@@ -53,23 +53,48 @@ function syncFavoriteButtons(id, saved, name) {
       `${saved ? "Remove" : "Add"} ${name} ${saved ? "from" : "to"} favorites`,
     );
     if (button.id === "detail-favorite") {
-      button.innerHTML = `<span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span>`;
+      button.innerHTML = button.dataset.favoriteCompact === "true"
+        ? '<span data-lucide="heart" aria-hidden="true"></span>'
+        : `<span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span>`;
     }
   });
 }
 
-initNavigation();
-initTheme();
-initSearch();
-initFavoriteActions();
-applySettings();
+function dismissLoader() {
+  const loader = document.querySelector("[data-app-loader]");
+  if (!loader) return;
+  loader.classList.add("is-hidden");
+  loader.setAttribute("aria-hidden", "true");
+  window.setTimeout(() => loader.remove(), 240);
+}
 
-const page = document.body.dataset.page;
-const pageModules = {
-  home: "./pages/home.js",
-  explore: "./pages/explore.js",
-  game: "./pages/game.js",
-  favorites: "./pages/favorites.js",
-  settings: "./pages/settings.js",
-};
-if (pageModules[page]) await import(pageModules[page]);
+async function boot() {
+  try {
+    initNavigation();
+    initTheme();
+    initSearch();
+    initFavoriteActions();
+    applySettings();
+
+    const pageModules = {
+      home: "./pages/home.js",
+      explore: "./pages/explore.js",
+      game: "./pages/game.js",
+      favorites: "./pages/favorites.js",
+      settings: "./pages/settings.js",
+    };
+    const pageModule = pageModules[document.body.dataset.page];
+    if (pageModule) await import(pageModule);
+    window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
+  } catch (error) {
+    console.error("Bored.exe could not finish initializing this page.", error);
+  } finally {
+    dismissLoader();
+  }
+}
+
+window.addEventListener("load", () => {
+  window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
+}, { once: true });
+
+boot();

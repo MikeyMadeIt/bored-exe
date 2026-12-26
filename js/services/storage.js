@@ -1,19 +1,39 @@
 const KEY = "bored-exe";
 const defaults = {
   favorites: [],
+  recentlyPlayed: [],
   settings: { compactCards: false, reduceMotion: false },
 };
+let memoryData = null;
 
 function read() {
   try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
+    const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    const data = saved && typeof saved === "object" ? saved : {};
+    return {
+      ...defaults,
+      ...data,
+      favorites: Array.isArray(data.favorites) ? data.favorites : [],
+      recentlyPlayed: Array.isArray(data.recentlyPlayed) ? data.recentlyPlayed : [],
+      settings: { ...defaults.settings, ...(data.settings || {}) },
+    };
   } catch {
-    return structuredClone(defaults);
+    return memoryData || {
+      ...defaults,
+      favorites: [],
+      recentlyPlayed: [],
+      settings: { ...defaults.settings },
+    };
   }
 }
 
 function write(data) {
-  localStorage.setItem(KEY, JSON.stringify(data));
+  memoryData = data;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch {
+    // Keep this page usable when browser storage is unavailable or full.
+  }
   return data;
 }
 
@@ -74,6 +94,24 @@ export const getFavorites = () => {
     : [];
 };
 
+export const getRecentlyPlayed = () => {
+  const ids = read().recentlyPlayed;
+  return Array.isArray(ids)
+    ? [...new Set(ids.filter((id) => typeof id === "string"))].slice(0, 6)
+    : [];
+};
+
+export function recordRecentlyPlayed(id) {
+  if (typeof id !== "string" || !id) return getRecentlyPlayed();
+  const data = read();
+  const recent = Array.isArray(data.recentlyPlayed)
+    ? data.recentlyPlayed.filter((item) => typeof item === "string" && item !== id)
+    : [];
+  data.recentlyPlayed = [id, ...recent].slice(0, 6);
+  write(data);
+  return data.recentlyPlayed;
+}
+
 export function toggleFavorite(id) {
   const data = read();
   const favorites = Array.isArray(data.favorites)
@@ -96,4 +134,16 @@ export function saveSettings(settings) {
   return data.settings;
 }
 
-export const clearData = () => localStorage.removeItem(KEY);
+export function clearData() {
+  memoryData = {
+    ...defaults,
+    favorites: [],
+    recentlyPlayed: [],
+    settings: { ...defaults.settings },
+  };
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // The in-memory defaults still take effect for this page.
+  }
+}

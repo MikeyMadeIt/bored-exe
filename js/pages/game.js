@@ -1,14 +1,14 @@
 import { getGame } from "../games/registry.js";
-import { isFavorite } from "../services/storage.js";
+import { isFavorite, recordRecentlyPlayed } from "../services/storage.js";
 
 const game = getGame(new URLSearchParams(location.search).get("id"));
 const root = document.querySelector("#game-details");
 if (game) document.title = `${game.name} · bored.exe`;
 else document.title = "Game not found · bored.exe";
 
-function favoriteButton() {
+function favoriteButton(compact = false) {
   const saved = isFavorite(game.id);
-  return `<button class="button button-secondary detail-favorite" id="detail-favorite" type="button" data-favorite="${game.id}" aria-label="${saved ? "Remove" : "Add"} ${game.name} ${saved ? "from" : "to"} favorites" aria-pressed="${saved}"><span data-lucide="heart" aria-hidden="true"></span><span>${saved ? "Saved" : "Save game"}</span></button>`;
+  return `<button class="${compact ? "icon-button" : "button button-secondary"} detail-favorite" id="detail-favorite" type="button" data-favorite="${game.id}"${compact ? ' data-favorite-compact="true"' : ""} aria-label="${saved ? "Remove" : "Add"} ${game.name} ${saved ? "from" : "to"} favorites" aria-pressed="${saved}"><span data-lucide="heart" aria-hidden="true"></span>${compact ? "" : `<span>${saved ? "Saved" : "Save game"}</span>`}</button>`;
 }
 
 function snakePage() {
@@ -16,7 +16,7 @@ function snakePage() {
     <header class="play-mode-bar">
       <a class="play-mode-exit" href="explore.html" aria-label="Exit Snake and return to Explore"><span data-lucide="arrow-left" aria-hidden="true"></span><span>Explore</span></a>
       <div class="play-mode-heading"><span class="eyebrow">Arcade</span><h1>Snake</h1></div>
-      <div class="play-mode-actions">${favoriteButton()}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
+      <div class="play-mode-actions">${favoriteButton(true)}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
     </header>
     <section class="snake-game" data-snake-game aria-label="Snake game">
       <div class="snake-scorebar">
@@ -68,7 +68,7 @@ function playablePage() {
     <header class="play-mode-bar">
       <a class="play-mode-exit" href="explore.html" aria-label="Exit ${game.name} and return to Explore"><span data-lucide="arrow-left" aria-hidden="true"></span><span>Explore</span></a>
       <div class="play-mode-heading"><span class="eyebrow">${game.category}</span><h1>${game.name}</h1></div>
-      <div class="play-mode-actions">${favoriteButton()}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
+      <div class="play-mode-actions">${favoriteButton(true)}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
     </header>
     <section class="new-game-main" data-game-mount aria-label="${game.name} game"></section>
   </div>`;
@@ -114,6 +114,7 @@ if (game?.playable && gameModules[game.id]) {
   const init = module.initSnake || module.init2048 || module.initReflex;
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
   let instance = init(mount);
+  recordRecentlyPlayed(game.id);
   if (game.id !== "snake") instance.start?.();
   window.addEventListener("pagehide", () => instance.destroy());
   window.addEventListener("pageshow", (event) => {

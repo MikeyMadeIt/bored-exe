@@ -67,7 +67,8 @@ body.is-play-mode #main.container-site {
 .play-mode-heading h1 { font-size: 17px; font-weight: 650; line-height: 1.2; letter-spacing: -.035em; }
 .play-mode-actions { justify-content: flex-end; }
 .play-mode-actions .button { min-height: 40px; padding-inline: 12px; font-size: 12px; }
-.play-mode-actions .detail-favorite[aria-pressed="true"] { color: var(--secondary); }
+.play-mode-actions .detail-favorite { border-color: transparent; background: transparent; color: var(--muted); }
+.play-mode-actions .detail-favorite:hover, .play-mode-actions .detail-favorite[aria-pressed="true"] { border-color: transparent; background: transparent; color: var(--secondary); }
 .play-fullscreen { width: 40px; height: 40px; }
 .play-mode > .snake-game,
 .play-mode > .new-game-main { width: 100%; margin: auto; }
@@ -202,7 +203,7 @@ body.is-play-mode #main.container-site {
   .play-mode-heading .eyebrow { display: none; }
   .play-mode-heading h1 { font-size: 16px; }
   .play-mode-actions { gap: 4px; }
-  .play-mode-actions .detail-favorite { width: 40px; height: 40px; overflow: hidden; padding: 0; font-size: 0; }
+  .play-mode-actions .detail-favorite { width: 40px; height: 40px; padding: 0; }
   .play-mode-actions .detail-favorite [data-lucide] { width: 18px; height: 18px; flex: none; }
   .snake-game { padding: 10px; }
   .snake-board-wrap { width: min(100%, 82vw, calc(100dvh - 190px)); }

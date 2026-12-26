@@ -24,6 +24,30 @@ body::before {
   animation: ambient-breathe 28s ease-in-out infinite alternate;
 }
 
+.app-loader {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 13px;
+  padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+  background: var(--ink);
+  color: var(--text);
+  pointer-events: none;
+  animation: loader-safety 1ms 2800ms forwards;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+.app-loader.is-hidden { visibility: hidden; opacity: 0; animation: none; }
+.app-loader-brand { font: 680 25px / 1 var(--font-display); letter-spacing: -.075em; }
+.app-loader-brand span { color: var(--accent); }
+.app-loader-caption { color: var(--muted); font: 10px / 1.2 var(--font-mono); letter-spacing: .04em; }
+.app-loader-track { position: relative; width: 116px; height: 2px; overflow: hidden; background: var(--border); }
+.app-loader-track::after { position: absolute; inset: 0 auto 0 0; width: 36%; background: var(--accent); content: ""; animation: loader-sweep 850ms var(--ease-standard) infinite alternate; }
+@keyframes loader-safety { to { visibility: hidden; opacity: 0; } }
+@keyframes loader-sweep { to { transform: translateX(180%); } }
+
 @keyframes ambient-breathe {
   from { opacity: .55; }
   to { opacity: .95; }
@@ -77,4 +101,5 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
+  .app-loader-track::after { width: 100%; animation: none; }
 }
