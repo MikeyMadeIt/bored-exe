@@ -1,5 +1,5 @@
 .catalog-tools {
-  margin: 8px 0 16px;
+  margin: 10px 0 18px;
 }
 
 .catalog-tool-row,
@@ -7,7 +7,7 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .catalog-search-row .search-field { min-width: 0; flex: 1; }
@@ -48,7 +48,7 @@
   overflow: visible;
   padding: 20px;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-pop);
   animation: filter-open var(--duration-enter) var(--ease-standard) both;
@@ -61,7 +61,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .filter-sheet-head { padding-bottom: 14px; border-bottom: 1px solid var(--border); }

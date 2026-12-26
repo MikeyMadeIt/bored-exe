@@ -1,38 +1,40 @@
 # Design system
 
-Bored.exe uses a restrained monochrome interface so the locally drawn game covers and game boards provide their own visual character. Dark mode uses a near-black canvas and charcoal surfaces; light mode uses white with pale gray surfaces. A small amount of contrast marks selection, focus, and game-state changes.
+Bored.exe uses an ink-and-lime identity with warm orange reserved for favorite feedback and a clear blue for informational states. Dark mode uses near-black green charcoal surfaces; light mode uses clean white and soft gray-green surfaces. Contrast, rather than glow or gradients, carries hierarchy.
 
 ## Color and type
 
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |
-| `--ink` | `#08090a` | `#ffffff` | Page canvas |
-| `--surface` | `#111213` | `#ffffff` | Cards and dialogs |
-| `--surface-raised` | `#191a1b` | `#f5f5f5` | Hover and inset controls |
-| `--border` | `#28292b` | `#e1e1e1` | Component boundaries |
-| `--border-strong` | `#414345` | `#c7c7c7` | Control outlines |
-| `--text` | `#f2f2f2` | `#171717` | Primary text |
-| `--muted` | `#a1a2a4` | `#666666` | Supporting text |
-| `--accent` | `#f2f2f2` | `#171717` | Primary actions and focus |
+| `--ink` | `#090b0a` | `#ffffff` | Page canvas |
+| `--surface` | `#111412` | `#ffffff` | Cards and dialogs |
+| `--surface-raised` | `#191d1a` | `#f4f6f1` | Hover and inset controls |
+| `--border` | `#282e29` | `#e1e6df` | Component boundaries |
+| `--border-strong` | `#3b463e` | `#c6d0c4` | Control outlines |
+| `--text` | `#f3f5ef` | `#192019` | Primary text |
+| `--muted` | `#a2aaa2` | `#5e685e` | Supporting text |
+| `--accent` | `#c8ed73` | `#4d7218` | Main action, selection, focus |
+| `--secondary` | `#ffa16e` | `#a54a21` | Favorite feedback |
+| `--info` | `#8fc8ee` | `#27698f` | Informational feedback |
 
-The interface uses the system sans-serif stack so headings, navigation, buttons, game titles, and body copy share one readable style. Page titles are 30–42px, section titles about 20px, card titles 13–14px, and supporting text 10–13px. Game-specific colors remain scoped to the Snake, 2048, and Reflex play surfaces.
+A system sans-serif stack keeps all interface copy consistent; a system monospace is reserved for compact labels. Page titles scale from 28–40px, section titles from 18–22px, and card titles from 13–15px. The 12 covers use distinct gameplay subjects and colors inside a common 28:19 frame.
 
 ## Layout and controls
 
-- Main content is limited to 1120px, with a 248px sidebar on desktop and a 56px mobile header below 980px.
-- Game covers use a consistent 28:19 ratio. Cards prioritize the artwork, then show the title, category, favorite action, and a single game link.
-- Explore uses a full-width search row and one filter dialog at every width. Category, difficulty, and sort options use the same custom keyboard-operable menus; changes apply together or can be cancelled.
-- Play mode hides site navigation, keeps game actions in a compact header, and scales boards to the available viewport. Snake and 2048 accept keyboard and swipe input; Reflex uses its large tap target.
-- Controls are at least 40px, mobile navigation targets are 42–44px, and focus remains visible in both themes.
+- Main content caps at 1220px, with a 248px desktop sidebar and a safe-area-aware mobile header below 980px.
+- The catalog uses an auto-filling grid: four columns at normal desktop widths, two on narrow screens and tablets, and one at the smallest phone widths.
+- Explore uses a full-width search row and a custom filter dialog. Category, difficulty, and sort changes are staged until Apply; Clear, Cancel, outside click, and Escape are supported.
+- Play mode hides site navigation and uses separate board arrangements for Snake, 2048, and Reflex. Snake and 2048 support keyboard and swipe input; Reflex uses its large touch target.
+- Controls remain at least 40px, mobile navigation targets at least 40px, and focus remains visible in both themes.
 
-Radii stay small on cards, menus, and buttons. Shadows are reserved for overlays. Motion is short and optional; reduced-motion settings disable nonessential transitions.
+Radii stay modest. Shadows are reserved for overlays. Entrance and interaction motion is short, with reduced-motion support for both OS preference and saved settings.
 
 ## Theme and persistence
 
-The synchronous `theme-boot.js` script applies the saved theme or system preference before the stylesheet loads. `theme.js` updates the controls, browser theme color, and shared localStorage record when the theme changes.
+The synchronous `theme-boot.js` script applies theme, compact-card, and reduced-motion settings before styles load. `theme.js` updates controls, browser theme color, and the shared localStorage record.
 
-Favorites use the shared `bored-exe` localStorage record. Every favorite control reflects its saved state, the Favorites page updates immediately, and storage events synchronize other open tabs.
+Favorites use the shared `bored-exe` localStorage record. Favorite controls mirror saved state and browser storage events synchronize other open tabs.
 
 ## Accessibility
 
-Buttons and links retain visible keyboard focus. The navigation drawer and filter dialog close with Escape and return focus to their opening control. Custom dropdowns support arrow keys, Home/End, Enter, and Escape. Game boards expose their keyboard shortcuts and retain swipe input on touch screens.
+Buttons and links retain visible keyboard focus. The navigation drawer and filter dialog close with Escape and return focus. Custom dropdowns support arrow keys, Home/End, Enter, and Escape. Game boards expose keyboard shortcuts and preserve swipe input on touch screens.

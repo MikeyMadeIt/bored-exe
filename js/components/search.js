@@ -47,11 +47,18 @@ export function initSearch() {
             (
               game,
             ) => `<a class="search-result" href="game.html?id=${encodeURIComponent(game.id)}">
-              <img src="assets/games/${escapeHtml(game.art)}.svg" alt="" loading="lazy"><span><strong>${escapeHtml(game.name)}</strong><small>${escapeHtml(game.category)} · ${escapeHtml(game.difficulty)} · ${game.playable ? "play now" : "coming soon"}</small></span>
+              <span class="search-result-art"><img src="assets/games/${escapeHtml(game.art)}.svg" alt="" loading="lazy"><span data-lucide="gamepad-2" aria-hidden="true"></span></span><span><strong>${escapeHtml(game.name)}</strong><small>${escapeHtml(game.category)} · ${escapeHtml(game.difficulty)} · ${game.playable ? "play now" : "coming soon"}</small></span>
             </a>`,
           )
           .join("")
       : `<p class="search-empty">No games match that search. Try a category or another title.</p>`;
+    results.querySelectorAll(".search-result-art img").forEach((image) => {
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        image.closest(".search-result-art")?.classList.add("is-missing");
+      }, { once: true });
+    });
+    window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
   };
 
   const close = () => {

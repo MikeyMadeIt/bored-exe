@@ -1,93 +1,16 @@
-.button {
-  display: inline-flex;
-  min-height: var(--control-height);
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform var(--duration-fast) ease,
-    background var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
-}
-
-.button:active {
-  transform: translateY(1px) scale(0.99);
-}
-
-.button-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-.button-primary:hover {
-  background: var(--accent-strong);
-  color: var(--accent-ink);
-}
-
-.button-secondary {
-  border-color: var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-}
-
-.button-secondary:hover {
-  border-color: var(--control-hover-border);
-  background: var(--surface-raised);
-}
-
-.button-quiet {
-  border-color: transparent;
-  background: transparent;
-  color: var(--muted);
-}
-
-.button-quiet:hover {
-  background: var(--surface-raised);
-  color: var(--text);
-}
-
-.button-small {
-  min-height: 32px;
-  padding-inline: var(--space-3);
-  font-size: 12px;
-}
-
-.button [data-lucide] {
-  width: 17px;
-  height: 17px;
-  stroke-width: 1.9;
-}
-
-.icon-button {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-}
-
-.icon-button:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-raised);
-}
-
-.icon-button [data-lucide] {
-  width: 19px;
-  height: 19px;
-}
-
-.theme-toggle {
-  color: var(--accent-strong);
-}
+.button { display: inline-flex; min-height: var(--control-height); align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid transparent; border-radius: var(--radius-md); font-size: 13px; font-weight: 650; line-height: 1.2; cursor: pointer; transition: transform var(--duration-fast) ease, background var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease; }
+.button:active { transform: translateY(1px) scale(.99); }
+.button-primary { background: var(--accent); color: var(--accent-ink); }
+.button-primary:hover { background: var(--accent-strong); color: var(--accent-ink); }
+.button-secondary { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+.button-secondary:hover { border-color: var(--accent); background: var(--surface-raised); }
+.button-quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.button-quiet:hover { background: var(--surface-raised); color: var(--text); }
+.button-small { min-height: 34px; padding-inline: 12px; font-size: 12px; }
+.button [data-lucide] { width: 17px; height: 17px; stroke-width: 1.9; }
+.icon-button { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color var(--duration-fast) ease, background var(--duration-fast) ease, color var(--duration-fast) ease; }
+.icon-button:hover { border-color: var(--border-strong); background: var(--surface-raised); color: var(--accent); }
+.icon-button [data-lucide] { width: 19px; height: 19px; }
+.theme-toggle { color: var(--accent); }
+.button-danger { background: var(--danger); color: var(--danger-ink); }
+.button-danger:hover { background: var(--danger-hover); color: var(--danger-ink); }

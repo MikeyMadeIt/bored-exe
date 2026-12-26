@@ -177,12 +177,10 @@
   background: var(--surface-raised);
 }
 
-.search-result img {
-  width: 58px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-}
+.search-result-art { position: relative; display: grid; width: 58px; height: 38px; flex: none; place-items: center; overflow: hidden; border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--accent); }
+.search-result-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.search-result-art > [data-lucide] { width: 18px; height: 18px; }
+.search-result-art:not(.is-missing) > [data-lucide] { display: none; }
 
 .search-result strong {
   font: 600 13px var(--font-display);
@@ -282,10 +280,6 @@
   padding: var(--space-2) var(--space-3);
 }
 
-:root[data-compact-cards="true"] .game-card-description {
-  min-height: 0;
-  margin-bottom: var(--space-2);
-}
 
 .reduce-motion *,
 .reduce-motion *::before,
@@ -343,3 +337,8 @@
     opacity: 0;
   }
 }
+
+/* Short entrance cues add orientation without holding up interaction. */
+body:not(.is-play-mode) #main { animation: page-enter 260ms var(--ease-standard) both; }
+@keyframes page-enter { from { opacity: .72; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { body:not(.is-play-mode) #main { animation: none; } }
