@@ -133,9 +133,9 @@ body.is-play-mode #main.container-site {
 }
 .logic-topline,
 .logic-scoreline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
-.logic-topline { flex: 0 0 auto; }
+.logic-topline { flex: 0 0 auto; order: 1; }
 .logic-kicker { margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; }
-.logic-scoreline { justify-content: flex-start; gap: 24px; margin: 6px 0; }
+.logic-scoreline { justify-content: flex-start; gap: 24px; margin: 2px 0 6px; }
 .logic-score,
 .reflex-stat { display: grid; gap: 2px; }
 .logic-score strong,
@@ -147,7 +147,7 @@ body.is-play-mode #main.container-site {
   aspect-ratio: 1;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(5px, 1.2vw, 9px);
-  margin: 0 auto;
+  margin: auto;
   padding: clamp(6px, 1.4vw, 10px);
   border-radius: var(--radius-sm);
   background: var(--tile-board);
@@ -168,14 +168,14 @@ body.is-play-mode #main.container-site {
 .tile-one-thousand { background: var(--tile-1024); font-size: clamp(13px, 3.2vw, 23px); }
 .tile-two-thousand { background: var(--tile-2048); font-size: clamp(13px, 3.2vw, 23px); }
 .tile-large { background: var(--accent); color: var(--accent-ink); font-size: clamp(13px, 3.2vw, 23px); }
-.logic-help { flex: 0 0 auto; max-width: 760px; margin: 0 auto; padding-top: 8px; color: var(--muted); font-size: 11px; text-align: center; }
+.logic-help { flex: 0 0 auto; order: 10; max-width: 760px; margin: 0 auto; padding-top: 8px; color: var(--muted); font-size: 11px; text-align: center; }
 .logic-result { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 16px; border-radius: inherit; background: var(--snake-overlay); text-align: center; }
 .logic-result[hidden] { display: none; }
 .logic-result-card { width: min(100%, 310px); padding: 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
 .logic-result-card h2 { margin: 6px 0; font-size: 21px; font-weight: 600; line-height: 1.2; }
 .logic-result-card > p:not(.eyebrow) { margin: 0 0 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.reflex-stats { display: flex; gap: 28px; margin: 18px 0 12px; }
+.reflex-stats { display: flex; gap: 28px; margin: 2px 0 6px; }
 .reflex-pad {
   display: grid;
   flex: 1 1 auto;
@@ -206,7 +206,7 @@ body.is-play-mode #main.container-site {
 
 .arcade-game, .puzzle-game, .memory-game, .strategy-game { width: 100%; margin-inline: auto; }
 .arcade-actions { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
-.arcade-scoreline, .match-stats { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 18px; margin: 6px 0; color: var(--muted); font-size: 11px; }
+.arcade-scoreline, .match-stats { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 18px; margin: 2px 0 6px; color: var(--muted); font-size: 11px; }
 .arcade-scoreline b, .match-stats b { margin-left: 4px; color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
 .game-status { min-height: 20px; margin: 8px 0; color: var(--muted); font-size: 12px; text-align: center; }
 .arcade-board { position: relative; width: min(100%, 1000px, calc((100dvh - 155px) * 18 / 11)); aspect-ratio: 18 / 11; overflow: hidden; margin: auto; border: 1px solid var(--border-strong); border-radius: 10px; background: #111712; touch-action: none; }
@@ -268,10 +268,13 @@ body.is-play-mode #main.container-site {
 .connect-cell.is-winning { outline: 3px solid #fff8d7; outline-offset: -3px; }
 
 .play-mode-bar { flex: 0 0 auto; }
-.logic-scoreline, .arcade-scoreline, .match-stats, .reflex-stats { flex: 0 0 auto; justify-content: flex-start; margin: 6px 0; }
+.logic-scoreline, .arcade-scoreline, .match-stats, .reflex-stats { flex: 0 0 auto; order: 0; justify-content: flex-start; margin: 2px 0 6px; }
 .arcade-scoreline > span, .match-stats > span { white-space: nowrap; }
 .arcade-scoreline > [role="status"] { flex: 1 1 120px; white-space: normal; }
 .game-status { flex: 0 0 auto; margin: 4px 0; }
+.arcade-board, .mine-board, .sudoku-board, .word-layout, .sequence-board, .match-board, .mole-board, .ttt-board, .connect-board, .reflex-pad, .type-play-area { order: 3; }
+.sudoku-numbers { order: 4; }
+.reflex-feedback { order: 4; }
 .type-play-area { display: grid; flex: 1 1 auto; min-height: 0; align-content: center; justify-items: center; width: 100%; }
 .type-progress { width: min(100%, 850px); height: 4px; overflow: hidden; margin-bottom: 10px; border-radius: 4px; background: var(--surface-raised); }
 .type-progress span { display: block; width: 0; height: 100%; background: var(--accent); transition: width 100ms linear; }
@@ -330,7 +333,7 @@ body.is-play-mode #main.container-site {
   .snake-game { padding: 0; }
   .snake-board-wrap { width: min(100%, 82dvh, calc(100dvh - 155px)); }
   .snake-key-hint { font-size: 10px; }
-  .logic-scoreline { gap: 14px; margin: 6px 0; }
+  .logic-scoreline { gap: 14px; margin: 2px 0 6px; }
   .logic-score strong { font-size: 18px; }
   .logic-scoreline > p { max-width: 38%; font-size: 10px; }
   .tile-cell { font-size: clamp(18px, 7vw, 32px); }
