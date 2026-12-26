@@ -12,14 +12,14 @@ function favoriteButton(compact = false) {
 }
 
 function snakePage() {
-  return `<div class="play-mode">
-    <header class="play-mode-bar">
+  return `<div class="game-page game-page-snake">
+    <header class="game-header play-mode-bar">
       <a class="play-mode-exit" href="explore.html" aria-label="Exit Snake and return to Explore"><span data-lucide="arrow-left" aria-hidden="true"></span><span>Explore</span></a>
       <div class="play-mode-heading"><span class="eyebrow">Arcade</span><h1>Snake</h1></div>
       <div class="play-mode-actions">${favoriteButton(true)}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
     </header>
-    <section class="snake-game" data-snake-game aria-label="Snake game">
-      <div class="snake-zone-top">
+    <section class="snake-game game-player" data-snake-game aria-label="Snake game">
+      <section class="snake-zone-top game-stats" aria-label="Scores and controls">
         <div class="snake-scorebar">
           <div class="snake-score"><span>Score</span><strong data-snake-score>00</strong></div>
           <span class="snake-state" data-snake-status role="status" aria-live="polite">Ready</span>
@@ -32,10 +32,10 @@ function snakePage() {
           </div>
         </div>
       </div>
-      <div class="snake-zone-stage">
+      <section class="snake-zone-stage game-stage" aria-label="Game board">
         <div class="snake-board-wrap">
           <canvas class="snake-board" role="img" aria-label="Snake game board. Use arrow keys or WASD to steer." aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D Space" tabindex="0"></canvas>
-          <div class="snake-overlay" data-snake-overlay>
+          <div class="snake-overlay game-overlay" data-snake-overlay>
             <div class="snake-overlay-card">
               <h2 data-snake-overlay-title></h2>
               <p data-snake-overlay-copy></p>
@@ -44,8 +44,8 @@ function snakePage() {
             </div>
           </div>
         </div>
-      </div>
-      <div class="snake-zone-bottom"><p class="snake-key-hint">Swipe to steer · Arrow keys or WASD · Space to pause</p></div>
+      </section>
+      <footer class="snake-zone-bottom game-information"><p class="snake-key-hint">Swipe to steer · Arrow keys or WASD · Space to pause</p></footer>
     </section>
   </div>`;
 }
@@ -68,8 +68,8 @@ function placeholderPage() {
 }
 
 function playablePage() {
-  return `<div class="play-mode">
-    <header class="play-mode-bar">
+  return `<div class="game-page">
+    <header class="game-header play-mode-bar">
       <a class="play-mode-exit" href="explore.html" aria-label="Exit ${game.name} and return to Explore"><span data-lucide="arrow-left" aria-hidden="true"></span><span>Explore</span></a>
       <div class="play-mode-heading"><span class="eyebrow">${game.category}</span><h1>${game.name}</h1></div>
       <div class="play-mode-actions">${favoriteButton(true)}<button class="icon-button play-fullscreen" data-fullscreen-toggle type="button" aria-label="Enter fullscreen"><span data-lucide="maximize" aria-hidden="true"></span></button></div>
@@ -100,22 +100,32 @@ function arrangeGameZones(mount) {
     ? mount.firstElementChild
     : mount.querySelector(".logic-game");
   if (!gameRoot || gameRoot.firstElementChild?.classList.contains("game-zone-top")) return;
-  const top = document.createElement("div");
-  const stage = document.createElement("div");
-  const bottom = document.createElement("div");
-  top.className = "game-zone-top";
-  stage.className = "game-zone-stage";
-  bottom.className = "game-zone-bottom";
+  const top = document.createElement("section");
+  const stage = document.createElement("section");
+  const bottom = document.createElement("footer");
+  top.className = "game-zone-top game-stats";
+  top.setAttribute("aria-label", "Scores and controls");
+  stage.className = "game-zone-stage game-stage";
+  stage.setAttribute("aria-label", "Game board");
+  bottom.className = "game-zone-bottom game-information";
   const nodes = [...gameRoot.children];
   const stats = nodes.filter((node) => node.matches(".logic-scoreline, .arcade-scoreline, .match-stats, .reflex-stats"));
   const controls = nodes.filter((node) => node.matches(".logic-topline"));
-  const statuses = nodes.filter((node) => node.matches(".game-status"));
+  const statuses = nodes.filter((node) => node.matches(".game-status, .reflex-feedback"));
   const help = nodes.filter((node) => node.matches(".logic-help"));
   for (const node of stats) top.appendChild(node);
   for (const node of controls) top.appendChild(node);
   for (const node of statuses) top.appendChild(node);
+  const board = document.createElement("div");
+  board.className = "game-board";
   for (const node of nodes) {
-    if (![...stats, ...controls, ...statuses, ...help].includes(node)) stage.appendChild(node);
+    if (![...stats, ...controls, ...statuses, ...help].includes(node)) board.appendChild(node);
+  }
+  stage.appendChild(board);
+  const overlays = [...stage.querySelectorAll(".snake-overlay, .arcade-overlay, .logic-result")];
+  for (const overlay of overlays) {
+    overlay.classList.add("game-overlay");
+    stage.appendChild(overlay);
   }
   for (const node of help) bottom.appendChild(node);
   gameRoot.appendChild(top);
@@ -138,13 +148,13 @@ if (fullscreenButton) {
   fullscreenButton.addEventListener("click", async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await root.querySelector(".play-mode")?.requestFullscreen();
+      else await root.querySelector(".game-page")?.requestFullscreen();
     } catch {
       fullscreenButton.hidden = true;
     }
   });
   document.addEventListener("fullscreenchange", () => {
-    const active = document.fullscreenElement === root.querySelector(".play-mode");
+    const active = document.fullscreenElement === root.querySelector(".game-page");
     fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "Enter fullscreen");
     fullscreenButton.innerHTML = `<span data-lucide="${active ? "minimize" : "maximize"}" aria-hidden="true"></span>`;
     window.lucide?.createIcons({ attrs: { "stroke-width": 1.8 } });
@@ -184,6 +194,10 @@ if (game?.playable && gameModules[game.id]) {
   }[game.id];
   const init = module[initializer];
   const mount = root.querySelector(game.id === "snake" ? "[data-snake-game]" : "[data-game-mount]");
+  if (game.id === "snake") {
+    const stage = mount.querySelector(".snake-zone-stage");
+    stage.appendChild(mount.querySelector(".snake-overlay"));
+  }
   let instance = init(mount);
   let stageObserver = game.id === "snake"
     ? observeGameStage(mount.querySelector(".snake-zone-stage"))
